@@ -266,12 +266,13 @@ oscillator example.</p>
 </section>
 <section id="building-this-documentation">
 <h2>Building this documentation<a class="headerlink" href="#building-this-documentation" title="Link to this heading"></a></h2>
-<p>From the StarV root directory, with Python 3.11 (for example the <code class="docutils literal notranslate"><span class="pre">starv</span></code> Conda environment above):</p>
+<p>From the StarV root directory, with Python 3.11 or 3.12 (for example the <code class="docutils literal notranslate"><span class="pre">starv</span></code> Conda environment above):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/requirements.txt
 sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
 </pre></div>
 </div>
-<p>Newer Python versions (3.12, 3.13) fail to install the pinned NumPy/SciPy versions.</p>
+<p>Python 3.13 and newer do not work: NumPy 1.26 and SciPy 1.13, which the artifact pins, have no
+pre-built packages for them, and newer SciPy versions removed <code class="docutils literal notranslate"><span class="pre">scipy.integrate.simps</span></code>, which StarV uses.</p>
 </section>
 </section>
 
