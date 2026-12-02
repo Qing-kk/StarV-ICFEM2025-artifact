@@ -1,0 +1,17 @@
+gurobipy==11.0.2
+glpk
+pycddlib<=2.1.8
+polytope
+pypoman==1.1.1
+tabulate
+matplotlib
+numpy<=1.26.4
+scipy>=1.11,<1.13.1
+ipyparallel
+torchvision
+plotly==5.14.1
+onnx
+onnx2pytorch
+onnxruntime
+scikit-learn
+pandas==2.2.3

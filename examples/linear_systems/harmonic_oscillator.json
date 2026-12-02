@@ -1,0 +1,17 @@
+{
+  "name": "Harmonic oscillator (Example 1 of the ICFEM 2025 paper)",
+  "model": {
+    "A": [[0, 1], [-1, 0]],
+    "B": [[1, 0], [0, 1]]
+  },
+  "initial_state": {"lb": [-6, 0], "ub": [-5, 1]},
+  "inputs": {"lb": [0.5, 0.5], "ub": [0.5, 0.5]},
+  "outputs": {"x": 0, "y": 1},
+  "time_step": 0.7853981633974483,
+  "steps": 4,
+  "specifications": {
+    "phi1": "EVENTUALLY[0,4] x >= 4",
+    "phi2": "ALWAYS[1,2] ( x <= 4 OR ( EVENTUALLY[2,3] x >= 4 ) )"
+  },
+  "krylov": {"m": 2, "target_error": 1e-6, "method": "arnoldi", "projection": "output"}
+}

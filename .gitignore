@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.egg-info/
+docs/_build/
+artifacts/ICFEM2025_Massive_LS_ProbStarTL/results/
+artifacts/ICFEM2025_Massive_LS_ProbStarTL/*.png
+artifacts/ICFEM2025_Massive_LS_ProbStarTL/*.tex
+gurobi.lic
+*.tar

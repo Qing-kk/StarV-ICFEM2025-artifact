@@ -1,0 +1,23 @@
+{
+  "name": "MNA5 circuit (10,913 states, 9 inputs; Table 3 of the ICFEM 2025 paper)",
+  "model": {"file": "StarV/util/data/lodes/MNA_5.mat", "A": "A", "B": "B"},
+  "initial_state": {
+    "default": [0, 0],
+    "ranges": [{"index": "0:10", "interval": [0.0002, 0.00025]}]
+  },
+  "inputs": {
+    "ranges": [
+      {"index": "0:5", "interval": [0.1, 0.1]},
+      {"index": "5:9", "interval": [0.2, 0.2]}
+    ]
+  },
+  "outputs": {"y1": 0, "y2": 1},
+  "time_step": 0.1,
+  "steps": 200,
+  "specifications": {
+    "phi1": "EVENTUALLY[0,200] y1 >= 0.1 OR y2 >= 0.15",
+    "phi2": "ALWAYS[0,200] y1 <= 0.1",
+    "phi3": "EVENTUALLY[100,200] ( y1 <= 0.1 OR ( ALWAYS[100,200] y1 >= 0.1 ) )"
+  },
+  "krylov": {"m": 10, "target_error": 1e-6, "method": "arnoldi", "projection": "output"}
+}

@@ -1,0 +1,3 @@
+python3 ./artifacts/ICFEM2025_Massive_LS_ProbStarTL/ICFEM2025_Harmonic_Tab1.py
+python3 ./artifacts/ICFEM2025_Massive_LS_ProbStarTL/ICFEM2025_Harmonic_Fig1.py
+python3 ./artifacts/ICFEM2025_Massive_LS_ProbStarTL/ICFEM2025_Run_All_Benchmarks.py
