@@ -113,7 +113,11 @@ oscillator example.
 
 ## Building this documentation
 
+From the StarV root directory, with Python 3.11 (for example the `starv` Conda environment above):
+
 ```bash
 pip install -r docs/requirements.txt
 sphinx-build -b html docs docs/_build/html
 ```
+
+Newer Python versions (3.12, 3.13) fail to install the pinned NumPy/SciPy versions.

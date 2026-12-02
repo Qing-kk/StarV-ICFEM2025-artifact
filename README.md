@@ -286,13 +286,17 @@ rod is `tutorials/probstar_temporal_logic/tutorial_verify_your_own_system.py`.
 
 * **Sphinx documentation** (`docs/`): installation, a quick-start tutorial, the architecture of the
   tool, a guide to reproducing the ICFEM 2025 results, and the **API reference** generated from the
-  docstrings of every module. Build it locally with
+  docstrings of every module. Build it locally from the StarV root directory (the folder that contains
+  this README) with Python 3.11, e.g. in the `starv` Conda environment of Option C or in a new one:
 
   ```bash
+  conda create -n starv-docs python=3.11 && conda activate starv-docs   # skip if `starv` is active
   pip install -r docs/requirements.txt
   sphinx-build -b html docs docs/_build/html
-  xdg-open docs/_build/html/index.html
+  xdg-open docs/_build/html/index.html      # macOS: open docs/_build/html/index.html
   ```
+
+  Newer Python versions (3.12, 3.13) fail to install the pinned NumPy/SciPy versions.
 
   A pre-built copy (`StarV-ICFEM2025-artifact-docs.zip`) is distributed next to the source archive on Zenodo, and
   the sources include a `.readthedocs.yaml` so the same documentation can be hosted on Read the Docs.
