@@ -9,8 +9,8 @@
 Properties of Massive Linear Systems.* ICFEM 2025, LNCS 16229, pp. 305–328.
 [doi:10.1007/978-981-95-4213-0_17](https://doi.org/10.1007/978-981-95-4213-0_17)
 (a copy is included: `Quantitative_Verification_for_Temporal_Properties_of_Massive_Linear_Systems.pdf`)
-**Documentation:** `docs/` (Sphinx; user guide + API reference, see [Documentation](#documentation)) and the
-user manual `manual.pdf`
+**Documentation:** online at <https://qing-kk.github.io/StarV-ICFEM2025-artifact/> (user guide + API reference, built with Sphinx from `docs/`;
+see [Documentation](#documentation)) and the user manual `manual.pdf`
 **Source code:** <https://github.com/V2A2/StarV> · **Archive:** <https://doi.org/10.5281/zenodo.20127281>
 
 This artifact is a snapshot of the **StarV** verification tool together with the scripts, benchmark
@@ -284,9 +284,9 @@ rod is `tutorials/probstar_temporal_logic/tutorial_verify_your_own_system.py`.
 
 ## Documentation
 
-* **Sphinx documentation** (`docs/`): installation, a quick-start tutorial, the architecture of the
-  tool, a guide to reproducing the ICFEM 2025 results, and the **API reference** generated from the
-  docstrings of every module. Build it locally from the StarV root directory (the folder that contains
+* **Sphinx documentation**, online at <https://qing-kk.github.io/StarV-ICFEM2025-artifact/> (sources in `docs/`): installation, a quick-start
+  tutorial, the architecture of the tool, a guide to reproducing the ICFEM 2025 results, and the
+  **API reference** generated from the docstrings of every module. Build it locally from the StarV root directory (the folder that contains
   this README) with Python 3.11, e.g. in the `starv` Conda environment of Option C or in a new one:
 
   ```bash
@@ -298,8 +298,9 @@ rod is `tutorials/probstar_temporal_logic/tutorial_verify_your_own_system.py`.
 
   Newer Python versions (3.12, 3.13) fail to install the pinned NumPy/SciPy versions.
 
-  A pre-built copy (`StarV-ICFEM2025-artifact-docs.zip`) is distributed next to the source archive on Zenodo, and
-  the sources include a `.readthedocs.yaml` so the same documentation can be hosted on Read the Docs.
+  A pre-built copy (`StarV-ICFEM2025-artifact-docs.zip`) is distributed next to the source archive on
+  Zenodo. The online site is served by GitHub Pages from the `gh-pages` branch of the repository; the
+  sources also include a `.readthedocs.yaml` for Read the Docs.
 * **User manual** (`manual.pdf`): the supported set representations, layers, networks and the
   ProbStarTL verification workflow, with code examples that match the scripts in `tutorials/`.
 * **Paper**: the algorithms are described in the ICFEM 2025 paper included in the root directory.
