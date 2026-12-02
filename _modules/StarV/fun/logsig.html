@@ -1,0 +1,1102 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.fun.logsig &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.fun.logsig</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.fun.logsig</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">LogSig Class (Log-sigmoid transfer function or Sigmoid function)</span>
+<span class="sd">Sung Woo Choi, 04/08/2023</span>
+
+<span class="sd">"""</span>
+
+<span class="c1"># !/usr/bin/python3</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparsestar</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+
+<div class="viewcode-block" id="LogSig">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LogSig</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    LogSig Class for reachability   </span>
+<span class="sd">    Author: Sung Woo Choi</span>
+<span class="sd">    Date: 04/08/2023</span>
+
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="LogSig.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.evaluate">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="LogSig.f">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.f">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">))</span></div>
+
+    
+<div class="viewcode-block" id="LogSig.df">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.df">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">df</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Derivative of logsig(x)"""</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">f</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">f</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="LogSig.getConstraints_primary">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints_primary">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getConstraints_primary</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Gets two sigmoid line constraints on upper bounds and lower bounds"""</span>
+        
+        <span class="n">yl</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">yu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">dyl</span>  <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">dyu</span> <span class="o">=</span>  <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">Dl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">Du</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+        <span class="c1"># map0 = np.where(l == u)[0]</span>
+        <span class="c1"># Dl[map0] = 0</span>
+        <span class="c1"># Du[map0] = 0</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="c1"># constraint 3: y &gt;= (y(u) - y(l)) * (x - l) / (u - l) + y(l);</span>
+        <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>
+        <span class="c1"># constraint 1: y &lt;= y'(l) * (x - l) + y(l)</span>
+        <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>     
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">u</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="c1"># constraint 1: y &gt;= y'(l) * (x - l) + y(l)</span>
+        <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+        <span class="c1"># constraint 3: y &lt;= (y(u) - y(l)) * (x -l) / (u - l) + y(l);</span>
+        <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">dyl</span><span class="p">[</span><span class="n">map1</span><span class="p">],</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>
+        <span class="c1"># constraint 1: y &gt;= min(y'(l), y'(u)) * (x - l) + y(l)</span>
+        <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span>
+        <span class="c1"># constraint 2: y &lt;= min(y'(l), y'(u)) * (x - u) + y(u) </span>
+        <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span>
+
+        <span class="n">gl</span> <span class="o">=</span> <span class="n">yl</span> <span class="o">-</span> <span class="n">Dl</span><span class="o">*</span><span class="n">l</span>
+        <span class="n">gu</span> <span class="o">=</span> <span class="n">yu</span> <span class="o">-</span> <span class="n">Du</span><span class="o">*</span><span class="n">u</span>
+        <span class="n">Du</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">Du</span><span class="p">)</span>
+        <span class="n">Dl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">Dl</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Dl</span><span class="p">,</span> <span class="n">Du</span><span class="p">,</span> <span class="n">gl</span><span class="p">,</span> <span class="n">gu</span></div>
+
+    
+<div class="viewcode-block" id="LogSig.getConstraints_primary2">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints_primary2">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getConstraints_primary2</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Gets two sigmoid line constraints"""</span>
+        <span class="n">yl</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">yu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">dyl</span>  <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">dyu</span> <span class="o">=</span>  <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">Dl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">Du</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">gl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">gu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="c1"># constraint 2: y &lt;= y'(u) * (x - u) + y(u)</span>
+        <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+        <span class="n">gu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> 
+        <span class="c1"># constraint 3: y &gt;= (y(u) - y(l)) * (x - l) / (u - l) + y(l);</span>
+        <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>
+        <span class="n">gl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>  <span class="o">-</span> <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">*</span><span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> 
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">u</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="c1"># constraint 2: y &gt;= y'(u) * (x - u) + y(u) </span>
+        <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+        <span class="n">gl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>  <span class="o">-</span> <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> 
+        <span class="c1"># constraint 3: y &lt;= (y(u) - y(l)) * (x -l) / (u - l) + y(l);</span>
+        <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>
+        <span class="n">gu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> 
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">dmin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">dyl</span><span class="p">[</span><span class="n">map1</span><span class="p">],</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>
+        <span class="n">gux</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+        <span class="n">guy</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">gux</span> <span class="o">+</span> <span class="mf">0.5</span>  
+        <span class="n">glx</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+        <span class="n">gly</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">glx</span> <span class="o">+</span> <span class="mf">0.5</span>
+
+        <span class="n">mu</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">guy</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">gux</span><span class="p">)</span>
+        <span class="n">ml</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">gly</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">glx</span><span class="p">)</span>
+        
+        <span class="c1"># constraint 3: y[index] &gt;= m_l * (x[index] - u) + y_u</span>
+        <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">mu</span>
+        <span class="c1"># constraint 4: y[index] &lt;= m_u * (x[index] - l) + y_l</span>
+        <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">ml</span>
+        <span class="n">gl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">Dl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">*</span><span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+        <span class="n">gu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">Du</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+
+        <span class="n">Du</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">Du</span><span class="p">)</span>
+        <span class="n">Dl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">Dl</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Dl</span><span class="p">,</span> <span class="n">Du</span><span class="p">,</span> <span class="n">gl</span><span class="p">,</span> <span class="n">gu</span></div>
+
+    
+<div class="viewcode-block" id="LogSig.getConstraints_secondary">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints_secondary">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getConstraints_secondary</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Gets tangent line constraints on upper bounds and lower bounds"""</span>
+        
+        <span class="n">yl</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">yu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">dyl</span>  <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">dyu</span> <span class="o">=</span>  <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">D1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">D2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">g1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">g2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+        <span class="c1"># l &gt;= 0</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="c1"># constraint 2: y &lt;= y'(u) * (x - u) + y(u) </span>
+        <span class="n">D1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+        <span class="n">g1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">D1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> 
+        <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+        <span class="c1"># constraint 4: y &lt;= y'(xo)*(x - xo) + y(xo)</span>
+        <span class="c1">#xo = (u[map1]**2 - l[map1]**2) / (2*(u[map1] - l[map1]))</span>
+        <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">+</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>
+        <span class="n">D2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+        <span class="n">g2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span> <span class="o">-</span> <span class="n">D2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">*</span><span class="n">xo</span> 
+
+        <span class="c1"># u &lt;= 0</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">u</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="c1"># constraint 2: y &gt;= y'(u) * (x - u) + y(u)</span>
+        <span class="n">D1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+        <span class="n">g1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">+</span> <span class="n">D1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> 
+        <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+        <span class="c1"># constraint 4: y &gt;= y'(xo)*(x - xo) + y(xo) </span>
+        <span class="c1"># xo = (u[map1]**2 - l[map1]**2) / (2*(u[map1] - l[map1]))</span>
+        <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">+</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>        
+        <span class="n">D2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+        <span class="n">g2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span> <span class="o">-</span> <span class="n">D2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">*</span><span class="n">xo</span> 
+
+        <span class="c1"># l &lt; 0 &amp; u &gt; 0</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">dmin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">dyl</span><span class="p">[</span><span class="n">map1</span><span class="p">],</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">])</span>
+        <span class="n">gux</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+        <span class="n">guy</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">gux</span> <span class="o">+</span> <span class="mf">0.5</span>  
+        <span class="n">glx</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+        <span class="n">gly</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">glx</span> <span class="o">+</span> <span class="mf">0.5</span>
+
+        <span class="n">mu</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">guy</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">gux</span><span class="p">)</span>
+        <span class="n">ml</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">gly</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">glx</span><span class="p">)</span>
+        
+        <span class="c1"># constraint 3: y[index] &gt;= m_l * (x[index] - u) + y_u</span>
+        <span class="n">D1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">mu</span>
+        <span class="c1"># constraint 4: y[index] &lt;= m_u * (x[index] - l) + y_l</span>
+        <span class="n">D2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">ml</span>
+        <span class="n">g1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">D1</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">*</span><span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+        <span class="n">g2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">D2</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+
+        <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">D1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">D2</span><span class="p">)))</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">D</span><span class="p">,</span> <span class="n">g</span></div>
+
+
+    <span class="c1"># @staticmethod</span>
+    <span class="c1"># def getConstraints(l, u):</span>
+    <span class="c1">#     yl = LogSig.f(l)</span>
+    <span class="c1">#     yu = LogSig.f(u)</span>
+    <span class="c1">#     dyl  = LogSig.df(l)</span>
+    <span class="c1">#     dyu =  LogSig.df(u)</span>
+
+    <span class="c1">#     n = len(l)</span>
+    <span class="c1">#     pl = np.zeros(n)</span>
+    <span class="c1">#     pu = np.zeros(n)</span>
+    <span class="c1">#     sl = np.zeros(n)</span>
+    <span class="c1">#     su = np.zeros(n)</span>
+    <span class="c1">#     Sl = np.zeros(n)</span>
+    <span class="c1">#     Su = np.zeros(n)</span>
+
+    <span class="c1">#     ##################</span>
+
+    <span class="c1">#     map1 = np.where((l &gt;= 0) &amp; (l != u))[0]</span>
+    <span class="c1">#     # constraint 2: y &lt;= y'(u) * (x - u) + y(u)</span>
+    <span class="c1">#     su[map1] = dyl[map1]</span>
+    <span class="c1">#     Pu[map1] = yl[map1] - su[map1] *l[map1] </span>
+    <span class="c1">#     # constraint 3: y &gt;= (y(u) - y(l)) * (x - l) / (u - l) + y(l);</span>
+    <span class="c1">#     sl[map1] = (yu[map1] - yl[map1]) / (u[map1] - l[map1])</span>
+    <span class="c1">#     Pl[map1] = yl[map1]  - sl[map1] *l[map1] </span>
+
+    <span class="c1">#     map2 = np.where((u &lt;= 0) &amp; (l != u))[0]</span>
+    <span class="c1">#     # constraint 2: y &gt;= y'(u) * (x - u) + y(u) </span>
+    <span class="c1">#     sl[map2] = dyu[map2]</span>
+    <span class="c1">#     Pl[map2] = yu[map2]  - sl[map2] *u[map2] </span>
+    <span class="c1">#     # constraint 3: y &lt;= (y(u) - y(l)) * (x -l) / (u - l) + y(l);</span>
+    <span class="c1">#     su[map2] = (yu[map2] - yl[map2]) / (u[map2] - l[map2])</span>
+    <span class="c1">#     Pu[map2] = yu[map2] - su[map2] *u[map2] </span>
+
+    <span class="c1">#     map3 = np.where((l &lt; 0) &amp; (u &gt; 0))[0]</span>
+    <span class="c1">#     dmin = np.minimum(dyl[map3], dyu[map3])</span>
+    <span class="c1">#     gux = (yu[map3] - dmin * u[map3] - 0.5) / (0.25 - dmin)</span>
+    <span class="c1">#     guy = 0.25 * gux + 0.5  </span>
+    <span class="c1">#     glx = (yl[map3] - dmin * l[map3] - 0.5) / (0.25 - dmin)</span>
+    <span class="c1">#     gly = 0.25 * glx + 0.5</span>
+
+    <span class="c1">#     mu = (yl[map3] - guy) / (l[map3] - gux)</span>
+    <span class="c1">#     ml = (yu[map3] - gly) / (u[map3] - glx)</span>
+        
+    <span class="c1">#     # constraint 3: y[index] &gt;= m_l * (x[index] - u) + y_u</span>
+    <span class="c1">#     sl[map3] = mu</span>
+    <span class="c1">#     # constraint 4: y[index] &lt;= m_u * (x[index] - l) + y_l</span>
+    <span class="c1">#     su[map3] = ml</span>
+    <span class="c1">#     Pl[map3] = yl[map3] - sl[map3]*l[map3]</span>
+    <span class="c1">#     Pu[map3] = yu[map3] - su[map3]*u[map3]</span>
+
+    <span class="c1">#     SU = np.diag(su)</span>
+    <span class="c1">#     SL = np.diag(sl)</span>
+    <span class="c1">#     return Dl, Du, gl, gu</span>
+    <span class="c1">#     #############</span>
+
+    <span class="c1">#     map0 = np.where(l == u)[0]</span>
+    <span class="c1">#     pl[map0] = 0</span>
+    <span class="c1">#     pu[map0] = 0</span>
+
+    <span class="c1">#     bl = np.zeros(n - len(map0))</span>
+    <span class="c1">#     bu = np.zeros(n - len(map0))</span>
+
+    <span class="c1">#     map1 = np.where((l &gt;= 0) &amp; (l != u))[0]</span>
+    <span class="c1">#     # constraint 3: y &gt;= (y(u) - y(l)) * (x - l) / (u - l) + y(l);</span>
+    <span class="c1">#     pl[map1] = (yu[map1] - yl[map1]) / (u[map1] - l[map1])</span>
+    <span class="c1">#     # constraint 1: y &lt;= y'(l) * (x - l) + y(l)</span>
+    <span class="c1">#     pu[map1] = dyu[map1]     </span>
+
+    <span class="c1">#     map2 = np.where((u &lt;= 0) &amp; (l != u))[0]</span>
+    <span class="c1">#     # constraint 1: y &gt;= y'(l) * (x - l) + y(l)</span>
+    <span class="c1">#     pl[map2] = dyl[map2]</span>
+    <span class="c1">#     # constraint 3: y &lt;= (y(u) - y(l)) * (x -l) / (u - l) + y(l);</span>
+    <span class="c1">#     pu[map2] = (yu[map2] - yl[map2]) / (u[map2] - l[map2])</span>
+
+    <span class="c1">#     map3 = np.where((l &lt; 0) &amp; (u &gt; 0))[0]</span>
+    <span class="c1">#     m = np.minimum(dyl[map3], dyu[map3])</span>
+    <span class="c1">#     # constraint 1: y &gt;= min(y'(l), y'(u)) * (x - l) + y(l)</span>
+    <span class="c1">#     pl[map3] = m</span>
+    <span class="c1">#     # constraint 2: y &lt;= min(y'(l), y'(u)) * (x - u) + y(u) </span>
+    <span class="c1">#     pu[map3] = m</span>
+
+    <span class="c1">#     PU = np.diag(au)</span>
+    <span class="c1">#     PL = np.diag(al)</span>
+    <span class="c1">#     Pl = yl - pl*l</span>
+    <span class="c1">#     Pu = yu - pu*u</span>
+
+    <span class="c1">#     return [PL, PU, pl, pu], [SL, SU, sl ,su]</span>
+
+
+<div class="viewcode-block" id="LogSig.optimal_iter_approx_upper">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.optimal_iter_approx_upper">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">optimal_iter_approx_upper</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="nb">iter</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">xi</span> <span class="o">=</span> <span class="n">u</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">iter</span><span class="p">):</span>
+            <span class="n">yi</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">4</span><span class="o">*</span><span class="p">(</span>  <span class="p">(</span><span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span> <span class="o">-</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">l</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">xi</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>  <span class="p">)</span>  <span class="p">)</span>  <span class="p">)</span>
+            <span class="n">xi</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">yi</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="n">xi</span> </div>
+
+    
+<div class="viewcode-block" id="LogSig.optimal_iter_approx_lower">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.optimal_iter_approx_lower">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">optimal_iter_approx_lower</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="nb">iter</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">xi</span> <span class="o">=</span> <span class="n">l</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">iter</span><span class="p">):</span>
+            <span class="n">yi</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span>  <span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">4</span><span class="o">*</span><span class="p">(</span>  <span class="p">(</span><span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span> <span class="o">-</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">xi</span> <span class="o">-</span> <span class="n">u</span><span class="p">)</span>  <span class="p">)</span>  <span class="p">)</span>  <span class="p">)</span>
+            <span class="n">xi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">yi</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="n">xi</span></div>
+
+
+<div class="viewcode-block" id="LogSig.getConstraints_optimal">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints_optimal">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getConstraints_optimal</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+        <span class="n">yl</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">yu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">dyl</span>  <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">dyu</span> <span class="o">=</span>  <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">al</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">au</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">gl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">gu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+        <span class="nb">map</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+        <span class="c1"># constraint 2: y &lt;= y'(xo)*(x - xo) + y(xo)</span>
+        <span class="n">xo</span> <span class="o">=</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span><span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">-</span> <span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span><span class="o">*</span><span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span><span class="o">-</span><span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">]))</span>
+        <span class="n">dyo</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+        <span class="n">au</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">dyo</span>
+        <span class="n">gu</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span> <span class="o">-</span> <span class="n">dyo</span><span class="o">*</span><span class="n">xo</span>
+        <span class="c1"># constraint 3: y &gt;= (y(u) - y(l)) * (x - l) / (u - l) + y(l);</span>
+        <span class="n">al</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">-</span> <span class="n">yl</span><span class="p">[</span><span class="nb">map</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">-</span> <span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">])</span>
+        <span class="n">gl</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span>  <span class="o">-</span> <span class="n">al</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">*</span><span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> 
+
+        <span class="nb">map</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">u</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+        <span class="c1"># constraint 2: y &gt;= y'(xo)*(x - xo) + y(xo) </span>
+        <span class="c1"># xo = (u[map]*u[map] - l[map]*l[map]) / (2*(u[map]-l[map]))</span>
+        <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">+</span> <span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">])</span>
+        <span class="n">dyo</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+        <span class="n">al</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">dyo</span>
+        <span class="n">gl</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span> <span class="o">-</span> <span class="n">dyo</span><span class="o">*</span><span class="n">xo</span>
+        <span class="c1"># constraint 3: y &lt;= (y(u) - y(l)) * (x -l) / (u - l) + y(l);</span>
+        <span class="n">au</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">-</span> <span class="n">yl</span><span class="p">[</span><span class="nb">map</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">-</span> <span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">])</span>
+        <span class="n">gu</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">-</span> <span class="n">au</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> 
+
+        <span class="nb">map</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">ou</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">optimal_iter_approx_upper</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">])</span>
+        <span class="n">ol</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">optimal_iter_approx_lower</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="nb">map</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="nb">map</span><span class="p">])</span>
+
+        <span class="c1"># constraint 3: y[index] &gt;= y'(xol) * (x[index] - xol) + y(xol)</span>
+        <span class="n">al</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">ol</span><span class="p">)</span>
+        <span class="n">gl</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">ol</span><span class="p">)</span> <span class="o">-</span> <span class="n">al</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span><span class="o">*</span><span class="n">ol</span>
+        <span class="c1"># constraint 4: y[index] &lt;= y'(xou) * (x[index] - xou) + y(xou)</span>
+        <span class="n">au</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">ou</span><span class="p">)</span>
+        <span class="n">gu</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">ou</span><span class="p">)</span> <span class="o">-</span> <span class="n">au</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span><span class="o">*</span><span class="n">ou</span>
+
+        <span class="n">Du</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">au</span><span class="p">)</span>
+        <span class="n">Dl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">al</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Dl</span><span class="p">,</span> <span class="n">Du</span><span class="p">,</span> <span class="n">gl</span><span class="p">,</span> <span class="n">gu</span></div>
+
+    
+
+<div class="viewcode-block" id="LogSig.reachApprox_sparse">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.reachApprox_sparse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachApprox_sparse</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">opt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">0.98</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">),</span> <span class="s1">'error: input set is not a SparseStar set'</span>
+
+        <span class="n">N</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">dim</span>
+
+        <span class="n">l</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getRanges</span><span class="p">(</span><span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s1">'logsig'</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="n">delta</span><span class="p">)</span>
+        <span class="n">l</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">yl</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">yu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">dyl</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">dyu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+        <span class="c1">## l != u</span>
+        <span class="n">map0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">map0</span><span class="p">)</span>
+        <span class="n">A0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+            <span class="n">A0</span><span class="p">[</span><span class="n">map0</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">new_A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">A0</span><span class="p">))</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span> <span class="o">==</span> <span class="n">u</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">new_A</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">new_A</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">nv</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">nVars</span> <span class="o">+</span> <span class="n">m</span>
+
+        <span class="c1">## l &gt; 0 &amp; l != u</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">map_</span> <span class="o">=</span> <span class="n">map0</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">l_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">u_</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yl_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yu_</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyl_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+
+            <span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="n">I</span><span class="o">.</span><span class="n">nZVars</span><span class="p">))</span>
+
+            <span class="c1"># constraint 1: y &lt;= y'(l) * (x - l) + y(l)</span>
+            <span class="n">C11</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dyl_</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d11</span> <span class="o">=</span> <span class="n">dyl_</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map_</span><span class="p">)</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+
+            <span class="c1"># constraint 2: y &lt;= y'(u) * (x - u) + y(u) </span>
+            <span class="n">C12</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dyu_</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d12</span> <span class="o">=</span> <span class="n">dyu_</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map_</span><span class="p">)</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yu_</span>
+
+            <span class="c1"># constraint 3: y &gt;= (y(u) - y(l)) * (x - l) / (u - l) + y(l);</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">yl_</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">C13</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">g</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d13</span> <span class="o">=</span> <span class="o">-</span><span class="n">g</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map_</span><span class="p">)</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+            <span class="c1"># constraint 4: y &lt;= y'(xo)*(x - xo) + y(xo)</span>
+            <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u_</span> <span class="o">+</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="c1"># xo = (u_*u_ - l_*l_) / (2*(u_ - l_))</span>
+            <span class="n">dyo</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+            <span class="n">C14</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dyo</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d14</span> <span class="o">=</span> <span class="n">dyo</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map_</span><span class="p">)</span> <span class="o">-</span> <span class="n">xo</span><span class="p">)</span> <span class="o">+</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+
+            <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C11</span><span class="p">,</span> <span class="n">C12</span><span class="p">,</span> <span class="n">C13</span><span class="p">,</span> <span class="n">C14</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d11</span><span class="p">,</span> <span class="n">d12</span><span class="p">,</span> <span class="n">d13</span><span class="p">,</span> <span class="n">d14</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="c1">## u &lt;= 0 &amp; l != u</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">map_</span> <span class="o">=</span> <span class="n">map0</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">l_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">u_</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yl_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yu_</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyl_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+
+            <span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="n">I</span><span class="o">.</span><span class="n">nZVars</span><span class="p">))</span>
+
+            <span class="c1"># constraint 1: y &gt;= y'(l) * (x - l) + y(l)</span>
+            <span class="n">C21</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dyl_</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d21</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyl_</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map_</span><span class="p">)</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># constraint 2: y &gt;= y'(u) * (x - u) + y(u)</span>
+            <span class="n">C22</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dyu_</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d22</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyu_</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map_</span><span class="p">)</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yu_</span>
+
+            <span class="c1"># constraint 3: y &lt;= (y(u) - y(l)) * (x -l) / (u - l) + y(l);</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">yl_</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">C23</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">g</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d23</span> <span class="o">=</span> <span class="n">g</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map_</span><span class="p">)</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+
+            <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+            <span class="c1"># constraint 4: y &gt;= y'(xo)*(x - xo) + y(xo) </span>
+            <span class="c1"># xo = (u_*u_ - l_*l_) / (2*(u_ - l_))</span>
+            <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u_</span> <span class="o">+</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">dyo</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+            <span class="n">C24</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dyo</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d24</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyo</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map_</span><span class="p">)</span> <span class="o">-</span> <span class="n">xo</span><span class="p">)</span> <span class="o">-</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+
+            <span class="n">C2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C21</span><span class="p">,</span> <span class="n">C22</span><span class="p">,</span> <span class="n">C23</span><span class="p">,</span> <span class="n">C24</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d21</span><span class="p">,</span> <span class="n">d22</span><span class="p">,</span> <span class="n">d23</span><span class="p">,</span> <span class="n">d24</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">l_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">u_</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">yl_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">yu_</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">dyl_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+
+            <span class="n">dmin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">dyl_</span><span class="p">,</span> <span class="n">dyu_</span><span class="p">)</span>
+            <span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="n">I</span><span class="o">.</span><span class="n">nZVars</span><span class="p">))</span>
+
+            <span class="c1"># constraint 1: y &gt;= min(y'(l), y'(u)) * (x - l) + y(l)</span>
+            <span class="n">C31</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dmin</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d31</span> <span class="o">=</span> <span class="o">-</span><span class="n">dmin</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map1</span><span class="p">)</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># constraint 2: y &lt;= min(y'(l), y'(u)) * (x - u) + y(u) </span>
+            <span class="n">C32</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dmin</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d32</span> <span class="o">=</span> <span class="n">dmin</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map1</span><span class="p">)</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yu_</span>
+
+            <span class="k">if</span> <span class="n">opt</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">xou</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">optimal_iter_approx_upper</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">xol</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">optimal_iter_approx_lower</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">dxou</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xou</span><span class="p">)</span>
+                <span class="n">dxol</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xol</span><span class="p">)</span>
+                
+                <span class="c1"># constraint 3: y[index] &gt;= y'(xol)*(x - xol) + y(xol)</span>
+                <span class="n">C33</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dxol</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+                <span class="n">d33</span> <span class="o">=</span> <span class="o">-</span><span class="n">dxol</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map1</span><span class="p">)</span> <span class="o">-</span> <span class="n">xol</span><span class="p">)</span> <span class="o">-</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xol</span><span class="p">)</span>
+                
+                <span class="c1"># constraint 4: y[index] &lt;= y'(xou)*(x - xou) + y(xou)</span>
+                <span class="n">C34</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dxou</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+                <span class="n">d34</span> <span class="o">=</span> <span class="n">dxou</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map1</span><span class="p">)</span> <span class="o">-</span> <span class="n">xou</span><span class="p">)</span> <span class="o">+</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xou</span><span class="p">)</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">gux</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">u_</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+                <span class="n">guy</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">gux</span> <span class="o">+</span> <span class="mf">0.5</span> 
+                <span class="n">glx</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl_</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">l_</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+                <span class="n">gly</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">glx</span> <span class="o">+</span> <span class="mf">0.5</span>
+
+                <span class="n">mu</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl_</span> <span class="o">-</span> <span class="n">guy</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">l_</span> <span class="o">-</span> <span class="n">gux</span><span class="p">)</span>
+                <span class="n">ml</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">gly</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">glx</span><span class="p">)</span>
+                
+                <span class="c1"># constraint 3: y[index] &gt;= m_l * (x[index] - u) + y_u</span>
+                <span class="n">C33</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">ml</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+                <span class="n">d33</span> <span class="o">=</span> <span class="o">-</span><span class="n">ml</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map1</span><span class="p">)</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yu_</span>
+
+                <span class="c1"># constraint 4: y[index] &lt;= m_u * (x[index] - l) + y_l</span>
+                <span class="n">C34</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">mu</span><span class="o">*</span><span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+                <span class="n">d34</span> <span class="o">=</span> <span class="n">mu</span><span class="o">*</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map1</span><span class="p">)</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+
+            <span class="n">C3</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C31</span><span class="p">,</span> <span class="n">C32</span><span class="p">,</span> <span class="n">C33</span><span class="p">,</span> <span class="n">C34</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d31</span><span class="p">,</span> <span class="n">d32</span><span class="p">,</span> <span class="n">d33</span><span class="p">,</span> <span class="n">d34</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C3</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">d</span><span class="p">):</span>
+            <span class="n">C0</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">))))</span> 
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">d</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C0</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">nVars</span><span class="o">+</span><span class="n">m</span><span class="p">))</span>
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C0</span><span class="p">,</span> <span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">,</span> <span class="n">C3</span><span class="p">))</span>
+        <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">))</span>
+
+        <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">yl</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)))</span>
+        <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">yu</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)))</span>
+        <span class="n">new_pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">pred_depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">)))</span>
+        
+        <span class="n">S</span> <span class="o">=</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">new_A</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">,</span> <span class="n">new_pred_depth</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">DR</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">pred_depth</span> <span class="o">&gt;=</span> <span class="n">DR</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'Applying depth reduction </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">DR</span><span class="p">))</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">depthReduction</span><span class="p">(</span><span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+
+    <span class="c1"># used for GRU and LSTM ( logsigXtansig, (1-logsig)Xtansig, losigXidentity )</span>
+<div class="viewcode-block" id="LogSig.getConstraints">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getConstraints</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">A0</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">nZVars</span><span class="p">,</span><span class="n">opt</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+
+        <span class="n">N</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">l</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">yl</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">yu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">dyl</span>  <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="n">dyu</span> <span class="o">=</span>  <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        
+        <span class="c1">## l != u</span>
+        <span class="n">map0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">nv</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">A0</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        
+        <span class="c1">## l &gt; 0 &amp; l != u</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">map_</span> <span class="o">=</span> <span class="n">map0</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">l_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">u_</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yl_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yu_</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyl_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+
+            <span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="n">nZVars</span><span class="p">))</span>
+
+            <span class="c1"># constraint 1: y &lt;= y'(l) * (x - l) + y(l)</span>
+            <span class="n">C11</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dyl_</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d11</span> <span class="o">=</span> <span class="n">dyl_</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+
+            <span class="c1"># constraint 2: y &lt;= y'(u) * (x - u) + y(u) </span>
+            <span class="n">C12</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dyu_</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d12</span> <span class="o">=</span> <span class="n">dyu_</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yu_</span>
+
+            <span class="c1"># constraint 3: y &gt;= (y(u) - y(l)) * (x - l) / (u - l) + y(l);</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">yl_</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">C13</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">g</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:],</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d13</span> <span class="o">=</span> <span class="o">-</span><span class="n">g</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+            <span class="c1"># constraint 4: y &lt;= y'(xo)*(x - xo) + y(xo)</span>
+            <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u_</span> <span class="o">+</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="c1"># xo = (u_*u_ - l_*l_) / (2*(u_ - l_))</span>
+            <span class="n">dyo</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+            <span class="n">C14</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dyo</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d14</span> <span class="o">=</span> <span class="n">dyo</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span> <span class="o">-</span> <span class="n">xo</span><span class="p">)</span> <span class="o">+</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+
+            <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C11</span><span class="p">,</span> <span class="n">C12</span><span class="p">,</span> <span class="n">C13</span><span class="p">,</span> <span class="n">C14</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d11</span><span class="p">,</span> <span class="n">d12</span><span class="p">,</span> <span class="n">d13</span><span class="p">,</span> <span class="n">d14</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="c1">## u &lt;= 0 &amp; l != u</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">map_</span> <span class="o">=</span> <span class="n">map0</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">l_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">u_</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yl_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yu_</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyl_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+
+            <span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">map_</span><span class="p">),</span> <span class="n">nZVars</span><span class="p">))</span>
+
+            <span class="c1"># constraint 1: y &gt;= y'(l) * (x - l) + y(l)</span>
+            <span class="n">C21</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dyl_</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:],</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d21</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyl_</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># constraint 2: y &gt;= y'(u) * (x - u) + y(u)</span>
+            <span class="n">C22</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dyu_</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:],</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d22</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyu_</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yu_</span>
+
+            <span class="c1"># constraint 3: y &lt;= (y(u) - y(l)) * (x -l) / (u - l) + y(l);</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">yl_</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">C23</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">g</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d23</span> <span class="o">=</span> <span class="n">g</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+
+            <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+            <span class="c1"># constraint 4: y &gt;= y'(xo)*(x - xo) + y(xo) </span>
+            <span class="c1"># xo = (u_*u_ - l_*l_) / (2*(u_ - l_))</span>
+            <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u_</span> <span class="o">+</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">dyo</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+            <span class="n">C24</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dyo</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:],</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d24</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyo</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span> <span class="o">-</span> <span class="n">xo</span><span class="p">)</span> <span class="o">-</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+
+            <span class="n">C2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C21</span><span class="p">,</span> <span class="n">C22</span><span class="p">,</span> <span class="n">C23</span><span class="p">,</span> <span class="n">C24</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d21</span><span class="p">,</span> <span class="n">d22</span><span class="p">,</span> <span class="n">d23</span><span class="p">,</span> <span class="n">d24</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">l_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">u_</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">yl_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">yu_</span> <span class="o">=</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">dyl_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+
+            <span class="n">dmin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">dyl_</span><span class="p">,</span> <span class="n">dyu_</span><span class="p">)</span>
+            <span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="n">nZVars</span><span class="p">))</span>
+
+            <span class="c1"># constraint 1: y &gt;= min(y'(l), y'(u)) * (x - l) + y(l)</span>
+            <span class="n">C31</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dmin</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:],</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d31</span> <span class="o">=</span> <span class="o">-</span><span class="n">dmin</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># constraint 2: y &lt;= min(y'(l), y'(u)) * (x - u) + y(u) </span>
+            <span class="n">C32</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dmin</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+            <span class="n">d32</span> <span class="o">=</span> <span class="n">dmin</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yu_</span>
+
+            <span class="k">if</span> <span class="n">opt</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">xou</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">optimal_iter_approx_upper</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">xol</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">optimal_iter_approx_lower</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">dxou</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xou</span><span class="p">)</span>
+                <span class="n">dxol</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xol</span><span class="p">)</span>
+
+                <span class="c1"># constraint 3: y[index] &gt;= y'(xol)*(x - xol) + y(xol)</span>
+                <span class="n">C33</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">dxol</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:],</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+                <span class="n">d33</span> <span class="o">=</span> <span class="o">-</span><span class="n">dxol</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">xol</span><span class="p">)</span> <span class="o">-</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xol</span><span class="p">)</span>
+
+                <span class="c1"># constraint 4: y[index] &lt;= y'(xou)*(x - xou) + y(xou)</span>
+                <span class="n">C34</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">dxou</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+                <span class="n">d34</span> <span class="o">=</span> <span class="n">dxou</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">xou</span><span class="p">)</span> <span class="o">+</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xou</span><span class="p">)</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">gux</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">u_</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+                <span class="n">guy</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">gux</span> <span class="o">+</span> <span class="mf">0.5</span> 
+                <span class="n">glx</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl_</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">l_</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+                <span class="n">gly</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">glx</span> <span class="o">+</span> <span class="mf">0.5</span>
+
+                <span class="n">mu</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl_</span> <span class="o">-</span> <span class="n">guy</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">l_</span> <span class="o">-</span> <span class="n">gux</span><span class="p">)</span>
+                <span class="n">ml</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">gly</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">glx</span><span class="p">)</span>
+
+                <span class="c1"># constraint 3: y[index] &gt;= m_l * (x[index] - u) + y_u</span>
+                <span class="n">C33</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">ml</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:],</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+                <span class="n">d33</span> <span class="o">=</span> <span class="o">-</span><span class="n">ml</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yu_</span>
+
+                <span class="c1"># constraint 4: y[index] &lt;= m_u * (x[index] - l) + y_l</span>
+                <span class="n">C34</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">mu</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]))</span>
+                <span class="n">d34</span> <span class="o">=</span> <span class="n">mu</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+
+            <span class="n">C3</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C31</span><span class="p">,</span> <span class="n">C32</span><span class="p">,</span> <span class="n">C33</span><span class="p">,</span> <span class="n">C34</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d31</span><span class="p">,</span> <span class="n">d32</span><span class="p">,</span> <span class="n">d33</span><span class="p">,</span> <span class="n">d34</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C3</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">,</span> <span class="n">C3</span><span class="p">))</span>
+        <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">yl</span><span class="p">[</span><span class="n">map0</span><span class="p">],</span> <span class="n">yu</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span></div>
+
+    
+
+<div class="viewcode-block" id="LogSig.reachApprox_star">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.reachApprox_star">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachApprox_star</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">opt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+        
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">Star</span><span class="p">),</span> <span class="s1">'error: input set is not a SparseStar set'</span>
+
+        <span class="n">N</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">dim</span>
+
+        <span class="n">l</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getRanges</span><span class="p">(</span><span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">)</span>
+        <span class="n">yl</span><span class="p">,</span> <span class="n">yu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">l</span><span class="p">),</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">dyl</span><span class="p">,</span> <span class="n">dyu</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">l</span><span class="p">),</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+        <span class="c1">## l != u</span>
+        <span class="n">map0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span> <span class="o">!=</span> <span class="n">u</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">map0</span><span class="p">)</span>
+        <span class="n">V0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+            <span class="n">V0</span><span class="p">[</span><span class="n">map0</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">new_V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">]),</span> <span class="n">V0</span><span class="p">])</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span> <span class="o">==</span> <span class="n">u</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">new_V</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">new_V</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">nv</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">nVars</span> <span class="o">+</span> <span class="n">m</span>
+
+        <span class="c1">## l &gt; 0 &amp; l != u</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">map_</span> <span class="o">=</span> <span class="n">map0</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">l_</span><span class="p">,</span> <span class="n">u_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map_</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yl_</span><span class="p">,</span> <span class="n">yu_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map_</span><span class="p">],</span> <span class="n">yu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyl_</span><span class="p">,</span> <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map_</span><span class="p">],</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">c1</span><span class="p">,</span> <span class="n">V1</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span>
+            <span class="n">V2</span> <span class="o">=</span> <span class="n">V0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]</span>
+
+            <span class="c1"># constraint 1: y &lt;= y'(l) * (x - l) + y(l)</span>
+            <span class="n">C11</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">dyl_</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+            <span class="n">d11</span> <span class="o">=</span> <span class="n">dyl_</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+            
+            <span class="c1"># constraint 2: y &lt;= y'(u) * (x - u) + y(u)</span>
+            <span class="n">C12</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">dyu_</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+            <span class="n">d12</span> <span class="o">=</span> <span class="n">dyu_</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yu_</span>
+            
+            <span class="c1"># constraint 3: y &gt;= (y(u) - y(l)) * (x - l) / (u - l) + y(l);</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">yl_</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">C13</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">g</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">V2</span><span class="p">])</span>
+            <span class="n">d13</span> <span class="o">=</span> <span class="o">-</span><span class="n">g</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+            <span class="c1"># constraint 4: y &lt;= y'(xo)*(x - xo) + y(xo)</span>
+            <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u_</span> <span class="o">+</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="c1"># xo = (u_*u_ - l_*l_) / (2*(u_ - l_))</span>
+            <span class="n">dyo</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+            <span class="n">C14</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">dyo</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+            <span class="n">d14</span> <span class="o">=</span> <span class="n">dyo</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">xo</span><span class="p">)</span> <span class="o">+</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+
+            <span class="n">C1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C11</span><span class="p">,</span> <span class="n">C12</span><span class="p">,</span> <span class="n">C13</span><span class="p">,</span> <span class="n">C14</span><span class="p">))</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">d11</span><span class="p">,</span> <span class="n">d12</span><span class="p">,</span> <span class="n">d13</span><span class="p">,</span> <span class="n">d14</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="c1">## u &lt;= 0 &amp; l != u</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">map0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">map_</span> <span class="o">=</span> <span class="n">map0</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">l_</span><span class="p">,</span> <span class="n">u_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map_</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">yl_</span><span class="p">,</span> <span class="n">yu_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map_</span><span class="p">],</span> <span class="n">yu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">dyl_</span><span class="p">,</span> <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map_</span><span class="p">],</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+            <span class="n">c1</span><span class="p">,</span> <span class="n">V1</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span>
+            <span class="n">V2</span> <span class="o">=</span> <span class="n">V0</span><span class="p">[</span><span class="n">map_</span><span class="p">,</span> <span class="p">:]</span>
+
+            <span class="c1"># constraint 1: y &gt;= y'(l) * (x - l) + y(l)</span>
+            <span class="n">C21</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">dyl_</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">V2</span><span class="p">])</span>
+            <span class="n">d21</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyl_</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># constraint 2: y &gt;= y'(u) * (x - u) + y(u)</span>
+            <span class="n">C22</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">dyu_</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">V2</span><span class="p">])</span>
+            <span class="n">d22</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyu_</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yu_</span>
+
+            <span class="c1"># constraint 3: y &lt;= (y(u) - y(l)) * (x -l) / (u - l) + y(l);</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">yl_</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">C23</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">g</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+            <span class="n">d23</span> <span class="o">=</span> <span class="n">g</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+
+            <span class="c1"># xo = (u*u - l*l) / (2*(u-l))</span>
+            <span class="c1"># constraint 4: y &gt;= y'(xo)*(x - xo) + y(xo) </span>
+            <span class="c1"># xo = (u_*u_ - l_*l_) / (2*(u_ - l_))</span>
+            <span class="n">xo</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u_</span> <span class="o">+</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">dyo</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+            <span class="n">C24</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">dyo</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">V2</span><span class="p">])</span>
+            <span class="n">d24</span> <span class="o">=</span> <span class="o">-</span><span class="n">dyo</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">xo</span><span class="p">)</span> <span class="o">-</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xo</span><span class="p">)</span>
+
+            <span class="n">C2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C21</span><span class="p">,</span> <span class="n">C22</span><span class="p">,</span> <span class="n">C23</span><span class="p">,</span> <span class="n">C24</span><span class="p">))</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">d21</span><span class="p">,</span> <span class="n">d22</span><span class="p">,</span> <span class="n">d23</span><span class="p">,</span> <span class="n">d24</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">):</span>
+            <span class="n">l_</span><span class="p">,</span> <span class="n">u_</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">map1</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">yl_</span><span class="p">,</span> <span class="n">yu_</span> <span class="o">=</span> <span class="n">yl</span><span class="p">[</span><span class="n">map1</span><span class="p">],</span> <span class="n">yu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">dyl_</span><span class="p">,</span> <span class="n">dyu_</span> <span class="o">=</span> <span class="n">dyl</span><span class="p">[</span><span class="n">map1</span><span class="p">],</span> <span class="n">dyu</span><span class="p">[</span><span class="n">map1</span><span class="p">]</span>
+            <span class="n">c1</span><span class="p">,</span> <span class="n">V1</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span>
+            <span class="n">V2</span> <span class="o">=</span> <span class="n">V0</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="p">:]</span>
+
+            <span class="n">dmin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">dyl_</span><span class="p">,</span> <span class="n">dyu_</span><span class="p">)</span>
+
+            <span class="c1"># constraint 1: y &gt;= min(y'(l), y'(u)) * (x - l) + y(l)</span>
+            <span class="n">C31</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">dmin</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">V2</span><span class="p">])</span>
+            <span class="n">d31</span> <span class="o">=</span> <span class="o">-</span><span class="n">dmin</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yl_</span>
+
+            <span class="c1"># constraint 2: y &lt;= min(y'(l), y'(u)) * (x - u) + y(u)</span>
+            <span class="n">C32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">dmin</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+            <span class="n">d32</span> <span class="o">=</span> <span class="n">dmin</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yu_</span>
+
+            <span class="k">if</span> <span class="n">opt</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">xou</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">optimal_iter_approx_upper</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">xol</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">optimal_iter_approx_lower</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">dxou</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xou</span><span class="p">)</span>
+                <span class="n">dxol</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">xol</span><span class="p">)</span>
+
+                <span class="c1"># constraint 3: y[index] &gt;= y'(xol)*(x[index] - xol) + y(xol)</span>
+                <span class="n">C33</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">dxol</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">V2</span><span class="p">])</span>
+                <span class="n">d33</span> <span class="o">=</span> <span class="o">-</span><span class="n">dxol</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">xol</span><span class="p">)</span> <span class="o">-</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xol</span><span class="p">)</span>
+                
+                <span class="c1"># constraint 4: y[index] &lt;= y'(xou)*(x[index] - xou) + y(xou)</span>
+                <span class="n">C34</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">dxou</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+                <span class="n">d34</span> <span class="o">=</span> <span class="n">dxou</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">xou</span><span class="p">)</span> <span class="o">+</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xou</span><span class="p">)</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">gux</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">u_</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+                <span class="n">guy</span> <span class="o">=</span> <span class="n">gux</span> 
+                <span class="n">glx</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl_</span> <span class="o">-</span> <span class="n">dmin</span> <span class="o">*</span> <span class="n">l_</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">dmin</span><span class="p">)</span>
+                <span class="n">gly</span> <span class="o">=</span> <span class="n">glx</span>
+
+                <span class="n">mu</span> <span class="o">=</span> <span class="p">(</span><span class="n">yl_</span> <span class="o">-</span> <span class="n">guy</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">l_</span> <span class="o">-</span> <span class="n">gux</span><span class="p">)</span>
+                <span class="n">ml</span> <span class="o">=</span> <span class="p">(</span><span class="n">yu_</span> <span class="o">-</span> <span class="n">gly</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u_</span> <span class="o">-</span> <span class="n">glx</span><span class="p">)</span>
+                
+                <span class="c1"># constraint 3: y[index] &gt;= m_l * (x[index] - u) + y_u</span>
+                <span class="n">C33</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">ml</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">V2</span><span class="p">])</span>
+                <span class="n">d33</span> <span class="o">=</span> <span class="o">-</span><span class="n">ml</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">u_</span><span class="p">)</span> <span class="o">-</span> <span class="n">yu_</span>
+
+                <span class="c1"># constraint 4: y[index] &lt;= m_u * (x[index] - l) + y_l</span>
+                <span class="n">C34</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">mu</span><span class="o">*</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+                <span class="n">d34</span> <span class="o">=</span> <span class="n">mu</span><span class="o">*</span><span class="p">(</span><span class="n">c1</span> <span class="o">-</span> <span class="n">l_</span><span class="p">)</span> <span class="o">+</span> <span class="n">yl_</span>
+
+            <span class="n">C3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C31</span><span class="p">,</span> <span class="n">C32</span><span class="p">,</span> <span class="n">C33</span><span class="p">,</span> <span class="n">C34</span><span class="p">))</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">d31</span><span class="p">,</span> <span class="n">d32</span><span class="p">,</span> <span class="n">d33</span><span class="p">,</span> <span class="n">d34</span><span class="p">))</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">d</span><span class="p">):</span>
+            <span class="n">C0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">])])</span> 
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">d</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">nVars</span><span class="o">+</span><span class="n">m</span><span class="p">])</span>
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="n">new_C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C0</span><span class="p">,</span> <span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">,</span> <span class="n">C3</span><span class="p">))</span>
+        <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">))</span>
+
+        <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">yl</span><span class="p">[</span><span class="n">map0</span><span class="p">]))</span>
+        <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">yu</span><span class="p">[</span><span class="n">map0</span><span class="p">]))</span>
+        
+        <span class="k">return</span> <span class="n">Star</span><span class="p">(</span><span class="n">new_V</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">)</span></div>
+
+    
+    
+<div class="viewcode-block" id="LogSig.reach">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.reach">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">opt</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">0.98</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reachApprox_sparse</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="n">opt</span><span class="o">=</span><span class="n">opt</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="n">delta</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reachApprox_star</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">opt</span><span class="o">=</span><span class="n">opt</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown input set'</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

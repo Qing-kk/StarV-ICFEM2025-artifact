@@ -1,0 +1,1354 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.fun.logsigXtansig &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.fun.logsigXtansig</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.fun.logsigXtansig</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">logsigXtansig Class (logsig(x) * tansig(y), where x in X, y in Y, X and Y are star sets)</span>
+<span class="sd">Sung Woo Choi, 04/11/2023</span>
+
+<span class="sd">"""</span>
+
+<span class="c1"># !/usr/bin/python3</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">linprog</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">block_diag</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparsestar</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.fun.logsig</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogSig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.fun.tansig</span><span class="w"> </span><span class="kn">import</span> <span class="n">TanSig</span>
+
+<span class="c1"># from prover.relaxation import *</span>
+
+<div class="viewcode-block" id="LogsigXTansig">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LogsigXTansig</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    LogsigXTansig Class for reachability</span>
+<span class="sd">    Author: Sung Woo Choi</span>
+<span class="sd">    Date: 04/11/2023</span>
+
+<span class="sd">    """</span>
+    <span class="n">u_</span> <span class="o">=</span> <span class="mi">0</span> <span class="c1"># index for upper bound case</span>
+    <span class="n">l_</span> <span class="o">=</span> <span class="mi">1</span> <span class="c1"># index for lower bound case</span>
+
+    <span class="n">x_</span> <span class="o">=</span> <span class="mi">0</span> <span class="c1"># index for x-coordinate constraint</span>
+    <span class="n">y_</span> <span class="o">=</span> <span class="mi">1</span> <span class="c1"># index for y-coordinate constraint</span>
+    <span class="n">z_</span> <span class="o">=</span> <span class="mi">2</span> <span class="c1"># index for z-coordinate constraint</span>
+
+    <span class="n">dzx_</span> <span class="o">=</span> <span class="mi">3</span> <span class="c1"># grandient on x-coordinate</span>
+    <span class="n">dzy_</span> <span class="o">=</span> <span class="mi">4</span> <span class="c1"># grandient on y-coordinate</span>
+
+    <span class="n">iux_</span> <span class="o">=</span> <span class="mi">5</span> <span class="c1"># intersection line on x-coordinate for upper bound case</span>
+    <span class="n">iuy_</span> <span class="o">=</span> <span class="mi">6</span> <span class="c1"># intersection line on y-coordinate for upper bound case</span>
+
+    <span class="n">ilx_</span> <span class="o">=</span> <span class="mi">7</span> <span class="c1"># intersection line on x-coordinate for lower bound case</span>
+    <span class="n">ily_</span> <span class="o">=</span> <span class="mi">8</span> <span class="c1"># intersection line on y-coordinate for lower bound case</span>
+    
+    <span class="n">num_of_points</span> <span class="o">=</span> <span class="mi">4</span>
+
+    <span class="n">z_max</span> <span class="o">=</span> <span class="n">num_of_points</span><span class="o">-</span><span class="mi">1</span>   
+    <span class="n">z_min</span> <span class="o">=</span> <span class="mi">0</span> 
+
+<div class="viewcode-block" id="LogsigXTansig.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.evaluate">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">)</span></div>
+
+		
+<div class="viewcode-block" id="LogsigXTansig.f">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.f">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="LogsigXTansig.gf">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.gf">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Gradient of x*y"""</span>
+        <span class="k">return</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">TanSig</span><span class="o">.</span><span class="n">df</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> </div>
+
+    
+<div class="viewcode-block" id="LogsigXTansig.getX">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.getX">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getX</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">bound</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">bound</span> <span class="o">==</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">u_</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_max</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_min</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">iuy_</span><span class="p">]</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">x_</span> <span class="p">:</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">dzy_</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">elif</span> <span class="n">bound</span> <span class="o">==</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">l_</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_min</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_max</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">ily_</span><span class="p">]</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">x_</span> <span class="p">:</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">dzy_</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown bound; should be u_ or l_'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="LogsigXTansig.getY">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.getY">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getY</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">bound</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">bound</span> <span class="o">==</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">u_</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_max</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_min</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">iux_</span><span class="p">]</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">x_</span> <span class="p">:</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">dzy_</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">elif</span> <span class="n">bound</span> <span class="o">==</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">l_</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_min</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_max</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">ilx_</span><span class="p">]</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">x_</span> <span class="p">:</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">dzy_</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown bound; should be u_ or l_'</span><span class="p">)</span></div>
+
+        
+<div class="viewcode-block" id="LogsigXTansig.getO">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.getO">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getO</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">rtype</span><span class="o">=</span><span class="s1">'index'</span><span class="p">):</span>
+        <span class="c1"># get opposite point</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">num_of_points</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">x_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">p</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">x_</span><span class="p">]</span> <span class="ow">and</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">y_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">p</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">y_</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s1">'index'</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s1">'row'</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:])</span></div>
+
+    
+<div class="viewcode-block" id="LogsigXTansig.getConstraints">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.getConstraints">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getConstraints</span><span class="p">(</span><span class="n">xl</span><span class="p">,</span> <span class="n">xu</span><span class="p">,</span> <span class="n">yl</span><span class="p">,</span> <span class="n">yu</span><span class="p">):</span>
+        
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">xl</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">        lower bound, xl, should be a floating point number'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">xu</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">        upper bound, xu, should be a floating point number'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">yl</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">        lower bound, yl, should be a floating point number'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">yu</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">        upper bound, yu, should be a floating point number'</span>
+
+        <span class="n">u_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">u_</span>
+        <span class="n">l_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">l_</span>
+    
+        <span class="n">x_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">x_</span>
+        <span class="n">y_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">y_</span>
+        <span class="n">z_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_</span>
+        <span class="n">dzx_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">dzx_</span>
+        <span class="n">dzy_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">dzy_</span>
+        <span class="n">iux_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">iux_</span>
+        <span class="n">iuy_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">iuy_</span>
+        <span class="n">ilx_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">ilx_</span>
+        <span class="n">ily_</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">ily_</span>
+        
+        <span class="n">z_max</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_max</span>
+        <span class="n">z_min</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">z_min</span>
+    
+        <span class="n">num_of_points</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">num_of_points</span>
+
+        <span class="n">pz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">num_of_points</span><span class="p">,</span> <span class="n">num_of_points</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+
+        <span class="n">pz</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">y_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">xl</span><span class="p">,</span> <span class="n">yl</span><span class="p">]</span>
+        <span class="n">pz</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">y_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">xu</span><span class="p">,</span> <span class="n">yu</span><span class="p">]</span>
+        <span class="n">pz</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">y_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">xu</span><span class="p">,</span> <span class="n">yl</span><span class="p">]</span>
+        <span class="n">pz</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">y_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">xl</span><span class="p">,</span> <span class="n">yu</span><span class="p">]</span>
+
+        <span class="n">pz</span><span class="p">[:,</span>  <span class="n">z_</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">pz</span><span class="p">[:,</span> <span class="n">x_</span><span class="p">],</span> <span class="n">pz</span><span class="p">[:,</span><span class="n">y_</span><span class="p">])</span>
+        <span class="n">pz</span><span class="p">[:,</span> <span class="n">dzx_</span><span class="p">:</span><span class="n">dzy_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">gf</span><span class="p">(</span><span class="n">pz</span><span class="p">[:,</span> <span class="n">x_</span><span class="p">],</span> <span class="n">pz</span><span class="p">[:,</span> <span class="n">y_</span><span class="p">])))</span>
+
+        <span class="c1"># sort z-coordinate points in ascending order</span>
+        <span class="n">z_sorted_i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">pz</span><span class="p">[:,</span> <span class="n">z_</span><span class="p">])</span>
+        <span class="n">pzs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">pz</span><span class="p">[</span><span class="n">z_sorted_i</span><span class="p">,</span> <span class="p">:],</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">num_of_points</span><span class="p">,</span> <span class="n">num_of_points</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)])</span>
+
+        <span class="n">tan_i</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># index for tangent line</span>
+        <span class="c1">#####################################################################</span>
+        <span class="c1">#                       Upper bound case</span>
+        <span class="c1">#####################################################################</span>
+
+        <span class="n">max2min_i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="c1"># upper bound case for finding slopes from global maximum to other points</span>
+        <span class="c1"># for i in range(z_max-1, z_min-1, -1):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_max</span><span class="p">):</span>
+            <span class="n">z_max_range</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="c1"># slope in z-coordinate</span>
+            <span class="n">x_max_range</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">x_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">x_</span><span class="p">]</span>
+            <span class="n">y_max_range</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">y_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">y_</span><span class="p">]</span>
+            <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">iux_</span><span class="p">]</span> <span class="o">=</span> <span class="n">z_max_range</span> <span class="o">/</span> <span class="n">x_max_range</span> <span class="k">if</span> <span class="n">x_max_range</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="c1"># slope in x-coordinate</span>
+            <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">iuy_</span><span class="p">]</span> <span class="o">=</span> <span class="n">z_max_range</span> <span class="o">/</span> <span class="n">y_max_range</span> <span class="k">if</span> <span class="n">y_max_range</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="c1"># slope in y-coordinate</span>
+
+            <span class="c1"># pzs[i, iux_] = z_max_range / x_max_range # slope in x-coordinate</span>
+            <span class="c1"># pzs[i, iuy_] = z_max_range / y_max_range # slope in y-coordinate</span>
+            <span class="k">if</span> <span class="n">x_max_range</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">y_max_range</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">iux_</span><span class="p">]</span> <span class="o">/=</span> <span class="mf">2.0</span>
+                <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">iuy_</span><span class="p">]</span> <span class="o">/=</span> <span class="mf">2.0</span>
+                <span class="n">max2min_i</span> <span class="o">=</span> <span class="n">i</span> <span class="c1"># index for intersection between z_max and z_min</span>
+
+        <span class="c1"># finding minimal slopes among tangent lines and intersection lines</span>
+        <span class="n">ux</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">:</span><span class="n">z_max</span><span class="p">,</span> <span class="n">iux_</span><span class="p">],</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">dzx_</span><span class="p">])))</span>
+        <span class="n">uy</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">:</span><span class="n">z_max</span><span class="p">,</span> <span class="n">iuy_</span><span class="p">],</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">dzy_</span><span class="p">])))</span>
+        <span class="n">us</span> <span class="o">=</span> <span class="p">[</span><span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">]</span> <span class="c1"># upper bound slope [x-; y-] coordinates</span>
+        <span class="n">us_i</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ux</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">uy</span><span class="p">)]</span>
+        
+        <span class="k">if</span> <span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">==</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pzs</span><span class="p">[</span><span class="n">max2min_i</span><span class="p">,</span> <span class="n">iux_</span><span class="p">]))</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pzs</span><span class="p">[</span><span class="n">max2min_i</span><span class="p">,</span> <span class="n">iuy_</span><span class="p">])):</span>
+            <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*=</span> <span class="mf">2.0</span>
+            <span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+
+            <span class="c1"># In x-axis, if optimal slope is not tangent line</span>
+            <span class="k">if</span> <span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tan_i</span><span class="p">:</span>
+                <span class="c1"># print('U case 1 (a) --------------------------------------\n')</span>
+                <span class="n">px</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getX</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">px</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">)</span>
+                <span class="n">po</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">max2min_i</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">z_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+
+                <span class="n">px_inter_y</span> <span class="o">=</span> <span class="p">[(</span><span class="n">px</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)]</span>
+                <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]],</span> <span class="n">px_inter_y</span><span class="p">,</span> <span class="n">px</span><span class="p">[</span><span class="n">dzy_</span><span class="p">])))</span>
+                <span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># print('U case 1 (b) --------------------------------------\n')</span>
+                <span class="n">py</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getY</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">po</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">max2min_i</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">z_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">new_z</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span><span class="n">xl</span><span class="p">)</span> <span class="o">-</span> <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">new_z</span> <span class="o">&lt;</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">]:</span>
+                    <span class="n">z_range</span> <span class="o">=</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span>
+                    <span class="n">x_slope</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">z_range</span> <span class="o">+</span> <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span><span class="o">*</span><span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">)</span>
+                    <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]],</span> <span class="n">x_slope</span><span class="p">,</span> <span class="n">py</span><span class="p">[</span><span class="n">dzx_</span><span class="p">])))</span>
+                    <span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]],</span> <span class="n">py</span><span class="p">[</span><span class="n">dzx_</span><span class="p">])))</span>
+                    <span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+
+        <span class="k">elif</span> <span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pzs</span><span class="p">[</span><span class="n">max2min_i</span><span class="p">,</span> <span class="n">iux_</span><span class="p">]))</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">==</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pzs</span><span class="p">[</span><span class="n">max2min_i</span><span class="p">,</span> <span class="n">iuy_</span><span class="p">])):</span>
+            <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*=</span> <span class="mf">2.0</span>
+            <span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+
+            <span class="c1"># In y-axis, if optimal slope is not tangent line</span>
+            <span class="k">if</span> <span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tan_i</span><span class="p">:</span>
+                <span class="c1"># print('U case 2 (a) -------------------------------------- \n') #+</span>
+                <span class="n">py</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getY</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">py</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)</span>
+                <span class="n">po</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">max2min_i</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">z_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+
+                <span class="n">py_inter_x</span> <span class="o">=</span> <span class="p">[(</span><span class="n">py</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">)]</span>
+                <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]],</span> <span class="n">py_inter_x</span><span class="p">,</span> <span class="n">py</span><span class="p">[</span><span class="n">dzx_</span><span class="p">])))</span>
+                <span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+            
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># print('U case 2 (b) -------------------------------------- \n') #+</span>
+                <span class="n">px</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getX</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+                <span class="n">po</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">max2min_i</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">z_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">new_z</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">)</span> <span class="o">-</span> <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">new_z</span> <span class="o">&lt;</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">]:</span>
+                    <span class="n">z_range</span> <span class="o">=</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span>
+                    <span class="n">y_slope</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">z_range</span> <span class="o">+</span> <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span><span class="o">*</span><span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)</span>
+                    <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]],</span> <span class="n">y_slope</span><span class="p">,</span> <span class="n">px</span><span class="p">[</span><span class="n">dzy_</span><span class="p">])))</span>
+                    <span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]],</span> <span class="n">px</span><span class="p">[</span><span class="n">dzy_</span><span class="p">])))</span>
+                    <span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+
+        <span class="k">elif</span> <span class="p">(</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tan_i</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">max2min_i</span><span class="p">):</span>
+            <span class="c1"># print('U case 3 ------------------------------------------\n')</span>
+            <span class="n">px</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getX</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+            <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]],</span> <span class="n">px</span><span class="p">[</span><span class="n">dzy_</span><span class="p">])))</span>
+            <span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+
+        <span class="k">elif</span> <span class="p">(</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tan_i</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">max2min_i</span><span class="p">):</span>
+            <span class="c1"># print('U case 4 ------------------------------------------ +\n') #+</span>
+            <span class="n">py</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getY</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">u_</span><span class="p">)</span>
+            <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]],</span> <span class="n">py</span><span class="p">[</span><span class="n">dzx_</span><span class="p">])))</span>
+            <span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># print('U case 5 ------------------------------------------ \n')</span>
+            <span class="k">pass</span>
+
+        <span class="c1">#####################################################################</span>
+        <span class="c1">#                       Lower bound case</span>
+        <span class="c1">#####################################################################</span>
+        <span class="n">min2max_i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="c1"># combine lower bound pzs with upper bound pzs</span>
+        <span class="c1"># lower bound case for finding slopes from global minimum to other points</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">z_min</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">z_max</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="c1">#            print('i: ', i)</span>
+            <span class="n">z_min_range</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="c1"># slope in z-coordinate</span>
+            <span class="n">x_min_range</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">x_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">x_</span><span class="p">]</span>
+            <span class="n">y_min_range</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">y_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">y_</span><span class="p">]</span>
+            <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">ilx_</span><span class="p">]</span> <span class="o">=</span> <span class="n">z_min_range</span> <span class="o">/</span> <span class="n">x_min_range</span> <span class="k">if</span> <span class="n">x_min_range</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="c1"># slope in x-coordinate</span>
+            <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">ily_</span><span class="p">]</span> <span class="o">=</span> <span class="n">z_min_range</span> <span class="o">/</span> <span class="n">y_min_range</span> <span class="k">if</span> <span class="n">y_min_range</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="c1"># slope in y-coordinate</span>
+            <span class="k">if</span> <span class="n">x_min_range</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">y_min_range</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">ilx_</span><span class="p">]</span> <span class="o">/=</span> <span class="mf">2.0</span>
+                <span class="n">pzs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">ily_</span><span class="p">]</span> <span class="o">/=</span> <span class="mf">2.0</span>
+                <span class="n">min2max_i</span> <span class="o">=</span> <span class="n">i</span>
+
+        <span class="c1"># finding minimal slopes among tangent lines and intersection lines</span>
+        <span class="n">lx</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="o">+</span><span class="mi">1</span><span class="p">:</span><span class="n">z_max</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">ilx_</span><span class="p">],</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">dzx_</span><span class="p">])))</span>
+        <span class="n">ly</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="o">+</span><span class="mi">1</span><span class="p">:</span><span class="n">z_max</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">ily_</span><span class="p">],</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">dzy_</span><span class="p">])))</span>
+        <span class="n">ls</span> <span class="o">=</span> <span class="p">[</span><span class="n">lx</span><span class="p">,</span> <span class="n">ly</span><span class="p">]</span> <span class="c1"># lower bound slope [x-; y-] coordinates</span>
+        <span class="n">ls_i</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">lx</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ly</span><span class="p">)]</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]])</span> <span class="o">==</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pzs</span><span class="p">[</span><span class="n">min2max_i</span><span class="p">,</span> <span class="n">ilx_</span><span class="p">]))</span> <span class="o">&amp;</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]])</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pzs</span><span class="p">[</span><span class="n">min2max_i</span><span class="p">,</span> <span class="n">ily_</span><span class="p">])):</span>
+            <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*=</span> <span class="mf">2.0</span>
+            <span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+
+            <span class="c1"># In x-axis, if optimal slope is not tangent line</span>
+            <span class="k">if</span> <span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tan_i</span><span class="p">:</span>
+                <span class="c1"># print('L case 1 (a) -------------------------------------- +\n')</span>
+                <span class="n">px</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getX</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">l_</span><span class="p">)</span>
+                <span class="n">px</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">+</span> <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">)</span>
+                <span class="n">po</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">min2max_i</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">z_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+
+                <span class="n">px_inter_y</span> <span class="o">=</span> <span class="p">[(</span><span class="n">px</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)]</span>
+                <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]],</span> <span class="n">px_inter_y</span><span class="p">,</span> <span class="n">px</span><span class="p">[</span><span class="n">dzy_</span><span class="p">])))</span>
+                <span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+            
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># print('L case 1 (b) --------------------------------------\n')</span>
+                <span class="n">py</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getY</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">l_</span><span class="p">)</span>
+                <span class="n">po</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">min2max_i</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">z_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">new_z</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">+</span> <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">)</span> <span class="o">+</span> <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">new_z</span> <span class="o">&gt;</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">]:</span>
+                    <span class="n">z_range</span> <span class="o">=</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span>
+                    <span class="n">x_slope</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">z_range</span> <span class="o">+</span> <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">)</span>
+                    <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]],</span> <span class="n">x_slope</span><span class="p">,</span> <span class="n">py</span><span class="p">[</span><span class="n">dzx_</span><span class="p">])))</span>
+                    <span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]],</span> <span class="n">py</span><span class="p">[</span><span class="n">dzx_</span><span class="p">])))</span>
+                    <span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+
+        <span class="k">elif</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]])</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pzs</span><span class="p">[</span><span class="n">min2max_i</span><span class="p">,</span> <span class="n">ilx_</span><span class="p">]))</span> <span class="o">&amp;</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]])</span> <span class="o">==</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pzs</span><span class="p">[</span><span class="n">min2max_i</span><span class="p">,</span> <span class="n">ily_</span><span class="p">])):</span>
+            <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*=</span> <span class="mf">2.0</span>
+            <span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+                                 
+            <span class="c1"># In y-axis, if optimal solution is not tangent line</span>
+            <span class="k">if</span> <span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tan_i</span><span class="p">:</span>
+                <span class="c1"># print('L case 2 (a) -------------------------------------- \n') #+</span>
+                <span class="n">py</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getY</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">l_</span><span class="p">)</span>
+                <span class="n">py</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">+</span> <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)</span>
+                <span class="n">po</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">min2max_i</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">z_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+
+                <span class="n">py_inter_x</span> <span class="o">=</span> <span class="p">(</span><span class="n">py</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">)</span>
+                <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]],</span> <span class="n">py_inter_x</span><span class="p">,</span> <span class="n">py</span><span class="p">[</span><span class="n">dzx_</span><span class="p">])))</span>
+                <span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># print('L case 2 (b) -------------------------------------- \n') #+</span>
+                <span class="n">px</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getX</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">l_</span><span class="p">)</span>
+                <span class="n">po</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">min2max_i</span><span class="p">,</span> <span class="n">x_</span><span class="p">:</span><span class="n">z_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">new_z</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">+</span> <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span><span class="n">xl</span><span class="p">)</span> <span class="o">+</span> <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">new_z</span> <span class="o">&gt;</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">]:</span>
+                    <span class="n">z_range</span> <span class="o">=</span> <span class="n">po</span><span class="p">[</span><span class="n">z_</span><span class="p">]</span> <span class="o">-</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span>
+                    <span class="n">y_slope</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">z_range</span> <span class="o">+</span> <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xu</span> <span class="o">-</span> <span class="n">xl</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">yu</span> <span class="o">-</span> <span class="n">yl</span><span class="p">)</span>
+                    <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]],</span> <span class="n">y_slope</span><span class="p">,</span> <span class="n">px</span><span class="p">[</span><span class="n">dzy_</span><span class="p">])))</span>
+                    <span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]],</span> <span class="n">px</span><span class="p">[</span><span class="n">dzy_</span><span class="p">])))</span>
+                    <span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+
+        <span class="k">elif</span> <span class="p">(</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tan_i</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">min2max_i</span><span class="p">):</span>
+            <span class="c1"># print('L case 3 ------------------------------------------ \n') #+</span>
+            <span class="n">px</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getX</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]],</span> <span class="n">px</span><span class="p">[</span><span class="n">dzy_</span><span class="p">])))</span>
+            <span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">])</span>
+
+        <span class="k">elif</span> <span class="p">(</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tan_i</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]</span> <span class="o">!=</span> <span class="n">min2max_i</span><span class="p">):</span>
+            <span class="c1"># print('L case 4 ------------------------------------------\n')</span>
+            <span class="n">py</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getY</span><span class="p">(</span><span class="n">pzs</span><span class="p">,</span> <span class="n">l_</span><span class="p">)</span>
+            <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]],</span> <span class="n">py</span><span class="p">[</span><span class="n">dzx_</span><span class="p">])))</span>
+            <span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># print('L case 5 ------------------------------------------ \n')</span>
+            <span class="k">pass</span>
+
+        <span class="c1"># upper linear constraints on x-coordinate and y-coordinate</span>
+        <span class="k">if</span> <span class="n">z_sorted_i</span><span class="p">[</span><span class="n">z_max</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">Ux</span> <span class="o">=</span> <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span>
+            <span class="n">Uy</span> <span class="o">=</span> <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span>
+        <span class="k">elif</span> <span class="n">z_sorted_i</span><span class="p">[</span><span class="n">z_max</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">Ux</span> <span class="o">=</span> <span class="o">-</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span>
+            <span class="n">Uy</span> <span class="o">=</span> <span class="o">-</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span>
+        <span class="k">elif</span> <span class="n">z_sorted_i</span><span class="p">[</span><span class="n">z_max</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">Ux</span> <span class="o">=</span> <span class="o">-</span><span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span>
+            <span class="n">Uy</span> <span class="o">=</span> <span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span>
+        <span class="k">elif</span> <span class="n">z_sorted_i</span><span class="p">[</span><span class="n">z_max</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">Ux</span> <span class="o">=</span> <span class="n">us</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span>
+            <span class="n">Uy</span> <span class="o">=</span> <span class="o">-</span><span class="n">us</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">us_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown point'</span><span class="p">)</span>
+        <span class="n">Ub</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">+</span> <span class="n">Ux</span><span class="o">*</span><span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">x_</span><span class="p">]</span> <span class="o">+</span> <span class="n">Uy</span><span class="o">*</span><span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">y_</span><span class="p">]</span>
+    
+        <span class="c1"># lower linear constraints on x-coordinate and y-coordinate</span>
+        <span class="k">if</span> <span class="n">z_sorted_i</span><span class="p">[</span><span class="n">z_min</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">Lx</span> <span class="o">=</span> <span class="o">-</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span>
+            <span class="n">Ly</span> <span class="o">=</span> <span class="o">-</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span>
+        <span class="k">elif</span> <span class="n">z_sorted_i</span><span class="p">[</span><span class="n">z_min</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">Lx</span> <span class="o">=</span> <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span>
+            <span class="n">Ly</span> <span class="o">=</span> <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span>
+        <span class="k">elif</span> <span class="n">z_sorted_i</span><span class="p">[</span><span class="n">z_min</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">Lx</span> <span class="o">=</span> <span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span>
+            <span class="n">Ly</span> <span class="o">=</span> <span class="o">-</span><span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span>
+        <span class="k">elif</span> <span class="n">z_sorted_i</span><span class="p">[</span><span class="n">z_min</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">Lx</span> <span class="o">=</span> <span class="o">-</span><span class="n">ls</span><span class="p">[</span><span class="n">x_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">x_</span><span class="p">]]</span>
+            <span class="n">Ly</span> <span class="o">=</span> <span class="n">ls</span><span class="p">[</span><span class="n">y_</span><span class="p">][</span><span class="n">ls_i</span><span class="p">[</span><span class="n">y_</span><span class="p">]]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown point'</span><span class="p">)</span>
+        <span class="n">Lb</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span> <span class="o">+</span> <span class="n">Lx</span><span class="o">*</span><span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">x_</span><span class="p">]</span> <span class="o">+</span> <span class="n">Ly</span><span class="o">*</span><span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">y_</span><span class="p">]</span>
+
+        <span class="n">zmax</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_max</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span>
+        <span class="n">zmin</span> <span class="o">=</span> <span class="n">pzs</span><span class="p">[</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">Ux</span><span class="p">,</span> <span class="n">Uy</span><span class="p">,</span> <span class="n">Ub</span><span class="p">,</span> <span class="n">Lx</span><span class="p">,</span> <span class="n">Ly</span><span class="p">,</span> <span class="n">Lb</span><span class="p">,</span> <span class="n">zmax</span><span class="p">,</span> <span class="n">zmin</span></div>
+
+    
+
+<div class="viewcode-block" id="LogsigXTansig.multiStep_sparse">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.multiStep_sparse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">multiStep_sparse</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">),</span> <span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">        both input sets should be SparseStar sets'</span>
+        
+        <span class="k">assert</span> <span class="n">X</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="n">H</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: dimension of two input sets should be equivalent'</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">dim</span>
+
+        <span class="n">nVars</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">nVars</span> <span class="o">+</span> <span class="n">H</span><span class="o">.</span><span class="n">nVars</span>
+        <span class="n">nZVars</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">nZVars</span> <span class="o">+</span> <span class="n">H</span><span class="o">.</span><span class="n">nZVars</span>     
+
+        <span class="n">xl</span><span class="p">,</span> <span class="n">xu</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">getRanges</span><span class="p">(</span><span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">)</span>
+        <span class="n">hl</span><span class="p">,</span> <span class="n">hu</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">getRanges</span><span class="p">(</span><span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">)</span>
+
+        <span class="n">map0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">xl</span> <span class="o">!=</span> <span class="n">xu</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">hl</span> <span class="o">!=</span> <span class="n">hu</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">m0</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">map0</span><span class="p">)</span>
+        
+        <span class="n">zmin0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">zmax0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+        
+        <span class="k">if</span> <span class="n">m0</span> <span class="o">==</span> <span class="n">N</span><span class="p">:</span>
+            <span class="n">A0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+            <span class="n">A1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">A0</span><span class="p">])</span>        
+            <span class="n">m</span> <span class="o">=</span> <span class="n">N</span>
+            <span class="n">nv</span> <span class="o">=</span> <span class="n">nVars</span> <span class="o">+</span> <span class="n">m</span>
+            
+        <span class="k">else</span><span class="p">:</span>               
+
+            <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">xl</span> <span class="o">==</span> <span class="n">xu</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">hl</span> <span class="o">==</span> <span class="n">hu</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">m1</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">m1</span> <span class="o">==</span> <span class="n">N</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">d</span><span class="p">):</span>
+                    <span class="n">new_A</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xl</span><span class="p">,</span> <span class="n">hl</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="c1">#LogsigXTansig.f(xl, hl)[:, None] * H.A</span>
+                    <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">new_A</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">new_A</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xl</span><span class="p">,</span> <span class="n">hl</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="c1">#LogsigXTansig.f(xl, hl)[:, None] * X.A</span>
+                    <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">new_A</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span>
+                    
+            <span class="n">map2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">xl</span> <span class="o">==</span> <span class="n">xu</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">hl</span> <span class="o">!=</span> <span class="n">hu</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">m2</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">map2</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">m2</span> <span class="o">==</span> <span class="n">N</span><span class="p">:</span>
+                <span class="n">TH</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                <span class="n">new_A</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xl</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">TH</span><span class="o">.</span><span class="n">A</span>
+                <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">new_A</span><span class="p">,</span> <span class="n">TH</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">TH</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">TH</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">TH</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">TH</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span>
+
+            <span class="n">map3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">xl</span> <span class="o">!=</span> <span class="n">xu</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">hl</span> <span class="o">==</span> <span class="n">hu</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">m3</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">map3</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">m3</span> <span class="o">==</span> <span class="n">N</span><span class="p">:</span>
+                <span class="c1">#sigmoid(X) * tanh(H)</span>
+                <span class="n">SX</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                <span class="n">new_A</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">hl</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">SX</span><span class="o">.</span><span class="n">A</span>
+                <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">new_A</span><span class="p">,</span> <span class="n">SX</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">SX</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">SX</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">SX</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">SX</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span>
+            
+                
+            <span class="n">map4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">map0</span><span class="p">,</span> <span class="n">map2</span><span class="p">,</span> <span class="n">map3</span><span class="p">])</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">map4</span><span class="p">)</span>
+            <span class="n">nv</span> <span class="o">=</span> <span class="n">nVars</span> <span class="o">+</span> <span class="n">m</span>
+            
+            <span class="n">A1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+                <span class="n">A0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+                    <span class="n">A0</span><span class="p">[</span><span class="n">map4</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+                <span class="n">A1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">A1</span><span class="p">,</span> <span class="n">A0</span><span class="p">))</span>
+                
+            <span class="k">if</span> <span class="n">m1</span><span class="p">:</span>
+                <span class="n">A1</span><span class="p">[</span><span class="n">map1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xl</span><span class="p">[</span><span class="n">map1</span><span class="p">],</span> <span class="n">hl</span><span class="p">[</span><span class="n">map1</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span>
+            
+            <span class="k">if</span> <span class="n">m2</span><span class="p">:</span>
+                <span class="n">X02</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">m2</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">nVars</span><span class="p">]),</span> <span class="n">H</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map2</span><span class="p">)])</span>
+                <span class="n">C02</span><span class="p">,</span> <span class="n">d02</span><span class="p">,</span> <span class="n">yl02</span><span class="p">,</span> <span class="n">yu02</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">getConstraints</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map2</span><span class="p">),</span> <span class="n">X02</span><span class="p">,</span> <span class="n">A1</span><span class="p">[</span><span class="n">map2</span><span class="p">,</span> <span class="mi">1</span><span class="p">:],</span> <span class="n">hl</span><span class="p">[</span><span class="n">map2</span><span class="p">],</span> <span class="n">hu</span><span class="p">[</span><span class="n">map2</span><span class="p">],</span> <span class="n">nZVars</span><span class="p">)</span>
+                <span class="n">A1</span><span class="p">[</span><span class="n">map2</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">xl</span><span class="p">[</span><span class="n">map2</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span>
+                <span class="n">zmin0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">zmin0</span><span class="p">,</span> <span class="n">yl02</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)])</span>
+                <span class="n">zmax0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">zmax0</span><span class="p">,</span> <span class="n">yu02</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">C02</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+                <span class="n">d02</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+                            
+            <span class="k">if</span> <span class="n">m3</span><span class="p">:</span>
+                <span class="c1">#should it be np.zeros([m3, H.nIVars])</span>
+                <span class="n">X03</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">X</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">m3</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">nVars</span><span class="p">])])</span>
+                <span class="n">C03</span><span class="p">,</span> <span class="n">d03</span><span class="p">,</span> <span class="n">yl03</span><span class="p">,</span> <span class="n">yu03</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">getConstraints</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map3</span><span class="p">),</span> <span class="n">X03</span><span class="p">,</span> <span class="n">A1</span><span class="p">[</span><span class="n">map3</span><span class="p">,</span> <span class="mi">1</span><span class="p">:],</span> <span class="n">xl</span><span class="p">[</span><span class="n">map3</span><span class="p">],</span> <span class="n">xu</span><span class="p">[</span><span class="n">map3</span><span class="p">],</span> <span class="n">nZVars</span><span class="p">)</span>
+                <span class="n">A1</span><span class="p">[</span><span class="n">map3</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">hl</span><span class="p">[</span><span class="n">map3</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span>
+                <span class="n">zmin0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">zmin0</span><span class="p">,</span> <span class="n">yl03</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)])</span>
+                <span class="n">zmax0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">zmax0</span><span class="p">,</span> <span class="n">yu03</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">C03</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+                <span class="n">d03</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+        
+        <span class="n">XC1</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="n">X</span><span class="o">.</span><span class="n">nZVars</span><span class="p">]</span>
+        <span class="n">XC2</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="n">X</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">X</span><span class="o">.</span><span class="n">nVars</span><span class="p">]</span>
+
+        <span class="n">HC1</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="n">H</span><span class="o">.</span><span class="n">nZVars</span><span class="p">]</span>
+        <span class="n">HC2</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="n">H</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">H</span><span class="o">.</span><span class="n">nVars</span><span class="p">]</span>
+
+        <span class="n">C1_</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">block_diag</span><span class="p">((</span><span class="n">XC1</span><span class="p">,</span> <span class="n">HC1</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="n">C2_</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">block_diag</span><span class="p">((</span><span class="n">XC2</span><span class="p">,</span> <span class="n">HC2</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        
+        <span class="n">C0</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">C1_</span><span class="p">,</span> <span class="n">C2_</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="n">C2_</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">m</span><span class="p">))])</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="n">d0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">X</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">d</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">m0</span> <span class="o">!=</span> <span class="n">N</span><span class="p">:</span>
+            <span class="n">C0</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">C0</span><span class="p">,</span> <span class="n">C02</span><span class="p">,</span> <span class="n">C03</span><span class="p">])</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">d0</span><span class="p">,</span> <span class="n">d02</span><span class="p">,</span> <span class="n">d03</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">m0</span><span class="p">:</span>
+            <span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="n">m0</span><span class="p">,</span> <span class="n">nZVars</span><span class="p">))</span>
+
+            <span class="n">Ux</span><span class="p">,</span> <span class="n">Uh</span><span class="p">,</span> <span class="n">Ub</span><span class="p">,</span> <span class="n">Lx</span><span class="p">,</span> <span class="n">Lh</span><span class="p">,</span> <span class="n">Lb</span><span class="p">,</span> <span class="n">zmax</span><span class="p">,</span> <span class="n">zmin</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">m0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+            
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m0</span><span class="p">):</span>
+                <span class="n">Ux</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">Uh</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">Ub</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">Lx</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">Lh</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">Lb</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">zmax</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">zmin</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">getConstraints</span><span class="p">(</span><span class="n">xl</span><span class="p">[</span><span class="n">map0</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">xu</span><span class="p">[</span><span class="n">map0</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">hl</span><span class="p">[</span><span class="n">map0</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">hu</span><span class="p">[</span><span class="n">map0</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+
+            <span class="n">C11</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">Lx</span><span class="o">*</span><span class="n">X</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map0</span><span class="p">),</span> <span class="o">-</span><span class="n">Lh</span><span class="o">*</span><span class="n">H</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map0</span><span class="p">),</span> <span class="o">-</span><span class="n">A0</span><span class="p">[</span><span class="n">map0</span><span class="p">]))</span>
+            <span class="n">d11</span> <span class="o">=</span> <span class="n">Lx</span><span class="o">*</span><span class="n">X</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map0</span><span class="p">)</span> <span class="o">+</span> <span class="n">Lh</span><span class="o">*</span><span class="n">H</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map0</span><span class="p">)</span> <span class="o">-</span> <span class="n">Lb</span>
+
+            <span class="n">C12</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">Ux</span><span class="o">*</span><span class="n">X</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map0</span><span class="p">),</span> <span class="n">Uh</span><span class="o">*</span><span class="n">H</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">map0</span><span class="p">),</span> <span class="n">A0</span><span class="p">[</span><span class="n">map0</span><span class="p">]))</span>
+            <span class="n">d12</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">Ux</span><span class="o">*</span><span class="n">X</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map0</span><span class="p">)</span> <span class="o">+</span> <span class="n">Uh</span><span class="o">*</span><span class="n">H</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">map0</span><span class="p">))</span> <span class="o">+</span> <span class="n">Ub</span>
+
+            <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C11</span><span class="p">,</span> <span class="n">C12</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d11</span><span class="p">,</span> <span class="n">d12</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+            <span class="n">zmin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+            <span class="n">zmax</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">))</span>
+
+        <span class="n">new_A</span> <span class="o">=</span> <span class="n">A1</span>
+        <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">C0</span><span class="p">,</span> <span class="n">C1</span><span class="p">))</span>
+        <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="p">))</span>
+
+
+        <span class="n">new_pred_lb</span> <span class="o">=</span>    <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">X</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">X</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>          <span class="n">H</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">H</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                                    <span class="n">X</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="n">X</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">X</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span>    <span class="n">H</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="n">H</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">H</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        <span class="n">new_pred_ub</span> <span class="o">=</span>    <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">X</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">X</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>          <span class="n">H</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">H</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                                    <span class="n">X</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="n">X</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">X</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span>    <span class="n">H</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="n">H</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">H</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        <span class="n">new_pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">X</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">X</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>       <span class="n">H</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">H</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                                    <span class="n">X</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="n">X</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">X</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span> <span class="n">H</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="n">H</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">H</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        
+        <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">zmin</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">zmin0</span><span class="p">])</span>
+        <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">new_pred_ub</span><span class="p">,</span> <span class="n">zmax</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">zmax0</span><span class="p">])</span>
+        <span class="n">new_pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">new_pred_depth</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">)])</span>
+
+        <span class="n">S</span> <span class="o">=</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">new_A</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">,</span> <span class="n">new_pred_depth</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">DR</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">depthReduction</span><span class="p">(</span><span class="n">DR</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+    <span class="c1"># def multiStepLogsigXTansig_sparse(I, X, H, lp_solver='gurobi', DR=0, RF=0.0):</span>
+
+    <span class="c1">#     assert isinstance(I, SparseStar) and isinstance(X, SparseStar) and isinstance(H, SparseStar), 'error: \</span>
+    <span class="c1">#     both input sets should be SparseStar sets'</span>
+
+    <span class="c1">#     N = I.dim</span>
+
+    <span class="c1">#     xl, xu = X.getRanges(lp_solver=lp_solver, RF=RF)</span>
+    <span class="c1">#     hl, hu = H.getRanges(lp_solver=lp_solver, RF=RF)</span>
+    <span class="c1">#     xl = xl.reshape(N, 1)</span>
+    <span class="c1">#     xu = xu.reshape(N, 1)</span>
+    <span class="c1">#     hl = hl.reshape(N, 1)</span>
+    <span class="c1">#     hu = hu.reshape(N, 1)</span>
+
+    <span class="c1">#     ## l != u</span>
+    <span class="c1">#     map0 = np.where((xl != xu) &amp; (hl != hu))[0]</span>
+    <span class="c1">#     m = len(map0)</span>
+    <span class="c1">#     A0 = np.zeros((N, m))</span>
+    <span class="c1">#     for i in range(m):</span>
+    <span class="c1">#         A0[map0[i], i] = 1</span>
+    <span class="c1">#     new_A = np.hstack((np.zeros((N, 1)), A0))</span>
+
+    <span class="c1">#     map1 = np.where((xl == xu) &amp; (hl == hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         zl = LogsigXTansig.f(xl[map1], hl[map1]).reshape(-1)</span>
+    <span class="c1">#         new_A[map1, 0] = zl</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = 0</span>
+
+    <span class="c1">#     map1 = np.where((xl == xu) &amp; (hl != hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         new_A[map1, 0] = xl[map1] * H.c(map1).reshape(-1)</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = xl[map1] * I.X(map1)</span>
+
+    <span class="c1">#     map1 = np.where((xl != xu) &amp; (hl == hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         new_A[map1, 0] = hl[map1] * X.c(map1).reshape(-1)</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = hl[map1] * I.X(map1)</span>
+
+    <span class="c1">#     nv = I.nVars + m</span>
+    <span class="c1">#     if len(map0):</span>
+    <span class="c1">#         Z = sp.csc_matrix((len(map0), I.nZVars))</span>
+
+    <span class="c1">#         # Ux, Uh, Ub = np.zeros((m, 1)), np.zeros((m, 1)), np.zeros((m, 1))</span>
+    <span class="c1">#         # Lx, Lh, Lb = np.zeros((m, 1)), np.zeros((m, 1)), np.zeros((m, 1))</span>
+    <span class="c1">#         # Zl, Zu = np.zeros((m, 1)), np.zeros((m, 1))</span>
+
+    <span class="c1">#         Ux, Uh, Ub, Lx, Lh, Lb, Zu, Zl = [np.zeros((m, 1)) for _ in range(8)]</span>
+            
+    <span class="c1">#         for i in range(m):</span>
+    <span class="c1">#             Ux[i], Uh[i], Ub[i], Lx[i], Lh[i], Lb[i], Zu[i], Zl[i] = LogsigXTansig.getConstraints(xl[map0[i]].item(), xu[map0[i]].item(), hl[map0[i]].item(), hu[map0[i]].item())</span>
+
+    <span class="c1">#         C11 = sp.hstack((Z, -Lx*X.X(map0), -Lh*H.X(map0), -A0[map0]))</span>
+    <span class="c1">#         d11 = Lx*X.c(map0) + Lh*H.c(map0) - Lb</span>
+
+    <span class="c1">#         C12 = sp.hstack((Z, Ux*X.X(map0), Uh*H.X(map0), A0[map0]))</span>
+    <span class="c1">#         d12 = -(Ux*X.c(map0) + Uh*H.c(map0)) + Ub</span>
+
+    <span class="c1">#         C1 = sp.vstack((C11, C12)).tocsc()</span>
+    <span class="c1">#         d1 = np.vstack((d11, d12)).reshape(-1)</span>
+    <span class="c1">#     else:</span>
+    <span class="c1">#         C1 = sp.csc_matrix((0, nv))</span>
+    <span class="c1">#         d1 = np.empty((0))</span>
+    <span class="c1">#         Zl = np.empty((0))</span>
+    <span class="c1">#         Zu = np.empty((0))</span>
+        
+    <span class="c1">#     n = I.C.shape[0]</span>
+    <span class="c1">#     if len(I.d):</span>
+    <span class="c1">#         C0 = sp.hstack((I.C, sp.csc_matrix((n, m)))) </span>
+    <span class="c1">#         d0 = I.d</span>
+    <span class="c1">#     else:</span>
+    <span class="c1">#         C0 = sp.csc_matrix((0, I.nVars+m))</span>
+    <span class="c1">#         d0 = np.empty((0))</span>
+            
+    <span class="c1">#     new_C = sp.vstack((C0, C1))</span>
+    <span class="c1">#     new_d = np.hstack((d0, d1))</span>
+
+    <span class="c1">#     new_pred_lb = np.hstack((I.pred_lb, Zl.reshape(-1)))</span>
+    <span class="c1">#     new_pred_ub = np.hstack((I.pred_ub, Zu.reshape(-1)))</span>
+    <span class="c1">#     new_pred_depth = np.hstack((I.pred_depth+1, np.zeros(m)))</span>
+        
+    <span class="c1">#     S = SparseStar(new_A, new_C, new_d, new_pred_lb, new_pred_ub, new_pred_depth)</span>
+    <span class="c1">#     if DR &gt; 0:</span>
+    <span class="c1">#         S = S.depthReduction(DR)</span>
+    <span class="c1">#     return S</span>
+    
+    <span class="c1"># def multiStepLogsigXTansig_sparse_prover(I, X, H, DR=0, RF=0.0, lp_solver='gurobi', pool=None):</span>
+
+    <span class="c1">#     assert isinstance(I, SparseStar) and isinstance(X, SparseStar) and isinstance(H, SparseStar), 'error: \</span>
+    <span class="c1">#     both input sets should be SparseStar sets'</span>
+
+    <span class="c1">#     N = I.dim</span>
+
+    <span class="c1">#     xl, xu = X.getRanges(lp_solver=lp_solver, RF=RF)</span>
+    <span class="c1">#     hl, hu = H.getRanges(lp_solver=lp_solver, RF=RF)</span>
+    <span class="c1">#     xl = xl.reshape(N, 1)</span>
+    <span class="c1">#     xu = xu.reshape(N, 1)</span>
+    <span class="c1">#     hl = hl.reshape(N, 1)</span>
+    <span class="c1">#     hu = hu.reshape(N, 1)</span>
+
+    <span class="c1">#     ## l != u</span>
+    <span class="c1">#     map0 = np.where((xl != xu) &amp; (hl != hu))[0]</span>
+    <span class="c1">#     m = len(map0)</span>
+    <span class="c1">#     A0 = np.zeros((N, m))</span>
+    <span class="c1">#     for i in range(m):</span>
+    <span class="c1">#         A0[map0[i], i] = 1</span>
+    <span class="c1">#     new_A = np.hstack((np.zeros((N, 1)), A0))</span>
+
+    <span class="c1">#     map1 = np.where((xl == xu) &amp; (hl == hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         zl = LogsigXTansig.f(xl[map1], hl[map1])</span>
+    <span class="c1">#         new_A[map1, 0] = zl</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = 0</span>
+
+    <span class="c1">#     map1 = np.where((xl == xu) &amp; (hl != hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         new_A[map1, 0] = xl[map1] * H.c(map1)</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = xl[map1] * I.X(map1)</span>
+
+    <span class="c1">#     map1 = np.where((xl != xu) &amp; (hl == hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         new_A[map1, 0] = hl[map1] * X.c(map1)</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = hl[map1] * I.X(map1)</span>
+
+    <span class="c1">#     nv = I.nVars + m</span>
+    <span class="c1">#     if len(map0):</span>
+    <span class="c1">#         Z = sp.csc_matrix((len(map0), I.nZVars))</span>
+
+    <span class="c1">#         # Ux, Uh, Ub = np.zeros((m, 1)), np.zeros((m, 1)), np.zeros((m, 1))</span>
+    <span class="c1">#         # Lx, Lh, Lb = np.zeros((m, 1)), np.zeros((m, 1)), np.zeros((m, 1))</span>
+    <span class="c1">#         # Zl, Zu = np.zeros((m, 1)), np.zeros((m, 1))</span>
+
+    <span class="c1">#         Ux, Uh, Ub, Lx, Lh, Lb, Zu, Zl = [np.zeros((m, 1)) for _ in range(8)]</span>
+            
+    <span class="c1">#         for i in range(m):</span>
+    <span class="c1">#             x_ = LogsigXTansig.x_</span>
+    <span class="c1">#             y_ = LogsigXTansig.y_</span>
+    <span class="c1">#             z_ = LogsigXTansig.z_</span>
+
+    <span class="c1">#             pxl = xl[map0[i]].item()</span>
+    <span class="c1">#             pxu = xu[map0[i]].item()</span>
+    <span class="c1">#             pyl = hl[map0[i]].item()</span>
+    <span class="c1">#             pyu = hu[map0[i]].item()</span>
+    <span class="c1">#             num_of_points = LogsigXTansig.num_of_points</span>
+
+    <span class="c1">#             pz = np.zeros((num_of_points, num_of_points+1))</span>
+
+    <span class="c1">#             pz[0, x_:y_+1] = [pxl, pyl]</span>
+    <span class="c1">#             pz[1, x_:y_+1] = [pxu, pyu]</span>
+    <span class="c1">#             pz[2, x_:y_+1] = [pxu, pyl]</span>
+    <span class="c1">#             pz[3, x_:y_+1] = [pxl, pyu]</span>
+
+    <span class="c1">#             pz[:,  z_] = LogsigXTansig.f(pz[:, x_], pz[:,y_])</span>
+
+    <span class="c1">#             Ux[i], Uh[i], Ub[i] = UB(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, n_samples=100)</span>
+    <span class="c1">#             Lx[i], Lh[i], Lb[i] = LB(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, n_samples=100)</span>
+
+    <span class="c1">#             Ux[i] = -Ux[i]</span>
+    <span class="c1">#             Uh[i] = -Uh[i]</span>
+    <span class="c1">#             # Ub[i] = -Ub[i]</span>
+    <span class="c1">#             Lx[i] = -Lx[i]</span>
+    <span class="c1">#             Lh[i] = -Lh[i]</span>
+    <span class="c1">#             # Lb[i] = -Lb[i]</span>
+
+    <span class="c1">#             Zu[i] = np.max(pz[:, z_])</span>
+    <span class="c1">#             Zl[i] = np.min(pz[:, z_])</span>
+
+    <span class="c1">#         C11 = sp.hstack((Z, -Lx*X.X(map0), -Lh*H.X(map0), -A0[map0]))</span>
+    <span class="c1">#         d11 = Lx*X.c(map0) + Lh*H.c(map0) - Lb</span>
+
+    <span class="c1">#         C12 = sp.hstack((Z, Ux*X.X(map0), Uh*H.X(map0), A0[map0]))</span>
+    <span class="c1">#         d12 = -(Ux*X.c(map0) + Uh*H.c(map0)) + Ub</span>
+
+    <span class="c1">#         C1 = sp.vstack((C11, C12)).tocsc()</span>
+    <span class="c1">#         d1 = np.vstack((d11, d12)).reshape(-1)</span>
+    <span class="c1">#     else:</span>
+    <span class="c1">#         C1 = sp.csc_matrix((0, nv))</span>
+    <span class="c1">#         d1 = np.empty((0))</span>
+    <span class="c1">#         Zl = np.empty((0))</span>
+    <span class="c1">#         Zu = np.empty((0))</span>
+        
+    <span class="c1">#     n = I.C.shape[0]</span>
+    <span class="c1">#     if len(I.d):</span>
+    <span class="c1">#         C0 = sp.hstack((I.C, sp.csc_matrix((n, m)))) </span>
+    <span class="c1">#         d0 = I.d</span>
+    <span class="c1">#     else:</span>
+    <span class="c1">#         C0 = sp.csc_matrix((0, I.nVars+m))</span>
+    <span class="c1">#         d0 = np.empty((0))</span>
+            
+    <span class="c1">#     new_C = sp.vstack((C0, C1))</span>
+    <span class="c1">#     new_d = np.hstack((d0, d1))</span>
+
+    <span class="c1">#     new_pred_lb = np.hstack((I.pred_lb, Zl.reshape(-1)))</span>
+    <span class="c1">#     new_pred_ub = np.hstack((I.pred_ub, Zu.reshape(-1)))</span>
+    <span class="c1">#     new_pred_depth = np.hstack((I.pred_depth+1, np.zeros(m)))</span>
+        
+    <span class="c1">#     S = SparseStar(new_A, new_C, new_d, new_pred_lb, new_pred_ub, new_pred_depth)</span>
+    <span class="c1">#     if DR &gt; 0:</span>
+    <span class="c1">#         S = S.depthReduction(DR)</span>
+    <span class="c1">#     return S</span>
+    
+
+    <span class="c1"># def multiStepLogsigXTansig_sparse_multiConstraints(I, X, H, DR=0, RF=0.0, lp_solver='gurobi', pool=None):</span>
+
+    <span class="c1">#     assert isinstance(I, SparseStar) and isinstance(X, SparseStar) and isinstance(H, SparseStar), 'error: \</span>
+    <span class="c1">#     both input sets should be SparseStar sets'</span>
+
+    <span class="c1">#     N = I.dim</span>
+
+    <span class="c1">#     xl, xu = X.getRanges(lp_solver=lp_solver, RF=RF)</span>
+    <span class="c1">#     hl, hu = H.getRanges(lp_solver=lp_solver, RF=RF)</span>
+    <span class="c1">#     xl = xl.reshape(N, 1)</span>
+    <span class="c1">#     xu = xu.reshape(N, 1)</span>
+    <span class="c1">#     hl = hl.reshape(N, 1)</span>
+    <span class="c1">#     hu = hu.reshape(N, 1)</span>
+
+    <span class="c1">#     ## l != u</span>
+    <span class="c1">#     map0 = np.where((xl != xu) &amp; (hl != hu))[0]</span>
+    <span class="c1">#     m = len(map0)</span>
+    <span class="c1">#     A0 = np.zeros((N, m))</span>
+    <span class="c1">#     for i in range(m):</span>
+    <span class="c1">#         A0[map0[i], i] = 1</span>
+    <span class="c1">#     new_A = np.hstack((np.zeros((N, 1)), A0))</span>
+
+    <span class="c1">#     map1 = np.where((xl == xu) &amp; (hl == hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         zl = LogsigXTansig.f(xl[map1], hl[map1])</span>
+    <span class="c1">#         new_A[map1, 0] = zl</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = 0</span>
+
+    <span class="c1">#     map1 = np.where((xl == xu) &amp; (hl != hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         new_A[map1, 0] = xl[map1] * H.c(map1)</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = xl[map1] * I.X(map1)</span>
+
+    <span class="c1">#     map1 = np.where((xl != xu) &amp; (hl == hu))[0]</span>
+    <span class="c1">#     if len(map1):</span>
+    <span class="c1">#         new_A[map1, 0] = hl[map1] * X.c(map1)</span>
+    <span class="c1">#         new_A[map1, 1:m+1] = hl[map1] * I.X(map1)</span>
+
+    <span class="c1">#     nv = I.nVars + m</span>
+    <span class="c1">#     if len(map0):</span>
+    <span class="c1">#         Z = sp.csc_matrix((len(map0), I.nZVars))</span>
+
+    <span class="c1">#         # Ux, Uh, Ub = np.zeros((m, 1)), np.zeros((m, 1)), np.zeros((m, 1))</span>
+    <span class="c1">#         # Lx, Lh, Lb = np.zeros((m, 1)), np.zeros((m, 1)), np.zeros((m, 1))</span>
+    <span class="c1">#         # Zl, Zu = np.zeros((m, 1)), np.zeros((m, 1))</span>
+
+    <span class="c1">#         Ux, Uh, Ub, Lx, Lh, Lb, Zu, Zl = [np.zeros((m, 1)) for _ in range(8)]</span>
+            
+    <span class="c1">#         for i in range(m):</span>
+    <span class="c1">#             Ux[i], Uh[i], Ub[i], Lx[i], Lh[i], Lb[i], Zu[i], Zl[i] = LogsigXTansig.getConstraints(xl[map0[i]].item(), xu[map0[i]].item(), hl[map0[i]].item(), hu[map0[i]].item())</span>
+
+    <span class="c1">#         C11 = sp.hstack((Z, -Lx*X.X(map0), -Lh*H.X(map0), -A0[map0]))</span>
+    <span class="c1">#         d11 = Lx*X.c(map0) + Lh*H.c(map0) - Lb</span>
+
+    <span class="c1">#         C12 = sp.hstack((Z, Ux*X.X(map0), Uh*H.X(map0), A0[map0]))</span>
+    <span class="c1">#         d12 = -(Ux*X.c(map0) + Uh*H.c(map0)) + Ub</span>
+
+    <span class="c1">#         Ux, Uh, Ub, Lx, Lh, Lb, Zu, Zl = [np.zeros((m, 1)) for _ in range(8)]</span>
+            
+    <span class="c1">#         for i in range(m):</span>
+    <span class="c1">#             x_ = LogsigXTansig.x_</span>
+    <span class="c1">#             y_ = LogsigXTansig.y_</span>
+    <span class="c1">#             z_ = LogsigXTansig.z_</span>
+
+    <span class="c1">#             pxl = xl[map0[i]].item()</span>
+    <span class="c1">#             pxu = xu[map0[i]].item()</span>
+    <span class="c1">#             pyl = hl[map0[i]].item()</span>
+    <span class="c1">#             pyu = hu[map0[i]].item()</span>
+    <span class="c1">#             num_of_points = LogsigXTansig.num_of_points</span>
+
+    <span class="c1">#             pz = np.zeros((num_of_points, num_of_points+1))</span>
+
+    <span class="c1">#             pz[0, x_:y_+1] = [pxl, pyl]</span>
+    <span class="c1">#             pz[1, x_:y_+1] = [pxu, pyu]</span>
+    <span class="c1">#             pz[2, x_:y_+1] = [pxu, pyl]</span>
+    <span class="c1">#             pz[3, x_:y_+1] = [pxl, pyu]</span>
+
+    <span class="c1">#             pz[:,  z_] = LogsigXTansig.f(pz[:, x_], pz[:,y_])</span>
+
+    <span class="c1">#             Ux[i], Uh[i], Ub[i] = UB(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, n_samples=100)</span>
+    <span class="c1">#             Lx[i], Lh[i], Lb[i] = LB(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, n_samples=100)</span>
+
+    <span class="c1">#             Ux[i] = -Ux[i]</span>
+    <span class="c1">#             Uh[i] = -Uh[i]</span>
+    <span class="c1">#             # Ub[i] = -Ub[i]</span>
+    <span class="c1">#             Lx[i] = -Lx[i]</span>
+    <span class="c1">#             Lh[i] = -Lh[i]</span>
+    <span class="c1">#             # Lb[i] = -Lb[i]</span>
+
+    <span class="c1">#             Zu[i] = np.max(pz[:, z_])</span>
+    <span class="c1">#             Zl[i] = np.min(pz[:, z_])</span>
+
+    <span class="c1">#         C13 = sp.hstack((Z, -Lx*X.X(map0), -Lh*H.X(map0), -A0[map0]))</span>
+    <span class="c1">#         d13 = Lx*X.c(map0) + Lh*H.c(map0) - Lb</span>
+
+    <span class="c1">#         C14 = sp.hstack((Z, Ux*X.X(map0), Uh*H.X(map0), A0[map0]))</span>
+    <span class="c1">#         d14 = -(Ux*X.c(map0) + Uh*H.c(map0)) + Ub</span>
+
+            
+    <span class="c1">#         Ux, Uh, Ub, Lx, Lh, Lb = copy.deepcopy([np.zeros((m, 1)) for _ in range(6)])</span>
+    <span class="c1">#         for i in range(m):</span>
+    <span class="c1">#             x_ = LogsigXTansig.x_</span>
+    <span class="c1">#             y_ = LogsigXTansig.y_</span>
+    <span class="c1">#             z_ = LogsigXTansig.z_</span>
+
+    <span class="c1">#             pxl = xl[map0[i]].item()</span>
+    <span class="c1">#             pxu = xu[map0[i]].item()</span>
+    <span class="c1">#             pyl = hl[map0[i]].item()</span>
+    <span class="c1">#             pyu = hu[map0[i]].item()</span>
+    <span class="c1">#             num_of_points = LogsigXTansig.num_of_points</span>
+
+    <span class="c1">#             pz = np.zeros((num_of_points, num_of_points+1))</span>
+
+    <span class="c1">#             pz[0, x_:y_+1] = [pxl, pyl]</span>
+    <span class="c1">#             pz[1, x_:y_+1] = [pxu, pyu]</span>
+    <span class="c1">#             pz[2, x_:y_+1] = [pxu, pyl]</span>
+    <span class="c1">#             pz[3, x_:y_+1] = [pxl, pyu]</span>
+
+    <span class="c1">#             pz[:,  z_] = LogsigXTansig.f(pz[:, x_], pz[:,y_])</span>
+
+    <span class="c1">#             Ux[i], Uh[i], Ub[i], _ = UB_split(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, split_type=11, n_samples=200)</span>
+    <span class="c1">#             Lx[i], Lh[i], Lb[i], _ = LB_split(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, split_type=11, n_samples=200)</span>
+    <span class="c1">#             Ux[i] = -Ux[i]</span>
+    <span class="c1">#             Uh[i] = -Uh[i]</span>
+    <span class="c1">#             # Ub[i] = -Ub[i]</span>
+    <span class="c1">#             Lx[i] = -Lx[i]</span>
+    <span class="c1">#             Lh[i] = -Lh[i]</span>
+    <span class="c1">#             # Lb[i] = -Lb[i]</span>
+
+    <span class="c1">#         C15 = sp.hstack((Z, -Lx*X.X(map0), -Lh*H.X(map0), -A0[map0]))</span>
+    <span class="c1">#         d15 = Lx*X.c(map0) + Lh*H.c(map0) - Lb</span>
+
+    <span class="c1">#         C16 = sp.hstack((Z, Ux*X.X(map0), Uh*H.X(map0), A0[map0]))</span>
+    <span class="c1">#         d16 = -(Ux*X.c(map0) + Uh*H.c(map0)) + Ub</span>
+
+    <span class="c1">#         Ux, Uh, Ub, Lx, Lh, Lb = copy.deepcopy([np.zeros((m, 1)) for _ in range(6)])</span>
+    <span class="c1">#         for i in range(m):</span>
+    <span class="c1">#             x_ = LogsigXTansig.x_</span>
+    <span class="c1">#             y_ = LogsigXTansig.y_</span>
+    <span class="c1">#             z_ = LogsigXTansig.z_</span>
+
+    <span class="c1">#             pxl = xl[map0[i]].item()</span>
+    <span class="c1">#             pxu = xu[map0[i]].item()</span>
+    <span class="c1">#             pyl = hl[map0[i]].item()</span>
+    <span class="c1">#             pyu = hu[map0[i]].item()</span>
+    <span class="c1">#             num_of_points = LogsigXTansig.num_of_points</span>
+
+    <span class="c1">#             pz = np.zeros((num_of_points, num_of_points+1))</span>
+
+    <span class="c1">#             pz[0, x_:y_+1] = [pxl, pyl]</span>
+    <span class="c1">#             pz[1, x_:y_+1] = [pxu, pyu]</span>
+    <span class="c1">#             pz[2, x_:y_+1] = [pxu, pyl]</span>
+    <span class="c1">#             pz[3, x_:y_+1] = [pxl, pyu]</span>
+
+    <span class="c1">#             pz[:,  z_] = LogsigXTansig.f(pz[:, x_], pz[:,y_])</span>
+
+    <span class="c1">#             Ux[i], Uh[i], Ub[i], _ = UB_split(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, split_type=12, n_samples=200)</span>
+    <span class="c1">#             Lx[i], Lh[i], Lb[i], _ = LB_split(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, split_type=12, n_samples=200)</span>
+    <span class="c1">#             Ux[i] = -Ux[i]</span>
+    <span class="c1">#             Uh[i] = -Uh[i]</span>
+    <span class="c1">#             # Ub[i] = -Ub[i]</span>
+    <span class="c1">#             Lx[i] = -Lx[i]</span>
+    <span class="c1">#             Lh[i] = -Lh[i]</span>
+    <span class="c1">#             # Lb[i] = -Lb[i]</span>
+
+    <span class="c1">#         C17 = sp.hstack((Z, -Lx*X.X(map0), -Lh*H.X(map0), -A0[map0]))</span>
+    <span class="c1">#         d17 = Lx*X.c(map0) + Lh*H.c(map0) - Lb</span>
+
+    <span class="c1">#         C18 = sp.hstack((Z, Ux*X.X(map0), Uh*H.X(map0), A0[map0]))</span>
+    <span class="c1">#         d18 = -(Ux*X.c(map0) + Uh*H.c(map0)) + Ub</span>
+
+    <span class="c1">#         Ux, Uh, Ub, Lx, Lh, Lb = copy.deepcopy([np.zeros((m, 1)) for _ in range(6)])</span>
+    <span class="c1">#         for i in range(m):</span>
+    <span class="c1">#             x_ = LogsigXTansig.x_</span>
+    <span class="c1">#             y_ = LogsigXTansig.y_</span>
+    <span class="c1">#             z_ = LogsigXTansig.z_</span>
+
+    <span class="c1">#             pxl = xl[map0[i]].item()</span>
+    <span class="c1">#             pxu = xu[map0[i]].item()</span>
+    <span class="c1">#             pyl = hl[map0[i]].item()</span>
+    <span class="c1">#             pyu = hu[map0[i]].item()</span>
+    <span class="c1">#             num_of_points = LogsigXTansig.num_of_points</span>
+
+    <span class="c1">#             pz = np.zeros((num_of_points, num_of_points+1))</span>
+
+    <span class="c1">#             pz[0, x_:y_+1] = [pxl, pyl]</span>
+    <span class="c1">#             pz[1, x_:y_+1] = [pxu, pyu]</span>
+    <span class="c1">#             pz[2, x_:y_+1] = [pxu, pyl]</span>
+    <span class="c1">#             pz[3, x_:y_+1] = [pxl, pyu]</span>
+
+    <span class="c1">#             pz[:,  z_] = LogsigXTansig.f(pz[:, x_], pz[:,y_])</span>
+
+    <span class="c1">#             Ux[i], Uh[i], Ub[i], _ = UB_split(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, split_type=21, n_samples=200)</span>
+    <span class="c1">#             Lx[i], Lh[i], Lb[i], _ = LB_split(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, split_type=21, n_samples=200)</span>
+    <span class="c1">#             Ux[i] = -Ux[i]</span>
+    <span class="c1">#             Uh[i] = -Uh[i]</span>
+    <span class="c1">#             # Ub[i] = -Ub[i]</span>
+    <span class="c1">#             Lx[i] = -Lx[i]</span>
+    <span class="c1">#             Lh[i] = -Lh[i]</span>
+    <span class="c1">#             # Lb[i] = -Lb[i]</span>
+
+    <span class="c1">#         C19 = sp.hstack((Z, -Lx*X.X(map0), -Lh*H.X(map0), -A0[map0]))</span>
+    <span class="c1">#         d19 = Lx*X.c(map0) + Lh*H.c(map0) - Lb</span>
+
+    <span class="c1">#         C20 = sp.hstack((Z, Ux*X.X(map0), Uh*H.X(map0), A0[map0]))</span>
+    <span class="c1">#         d20 = -(Ux*X.c(map0) + Uh*H.c(map0)) + Ub</span>
+
+    <span class="c1">#         Ux, Uh, Ub, Lx, Lh, Lb = copy.deepcopy([np.zeros((m, 1)) for _ in range(6)])</span>
+    <span class="c1">#         for i in range(m):</span>
+    <span class="c1">#             x_ = LogsigXTansig.x_</span>
+    <span class="c1">#             y_ = LogsigXTansig.y_</span>
+    <span class="c1">#             z_ = LogsigXTansig.z_</span>
+
+    <span class="c1">#             pxl = xl[map0[i]].item()</span>
+    <span class="c1">#             pxu = xu[map0[i]].item()</span>
+    <span class="c1">#             pyl = hl[map0[i]].item()</span>
+    <span class="c1">#             pyu = hu[map0[i]].item()</span>
+    <span class="c1">#             num_of_points = LogsigXTansig.num_of_points</span>
+
+    <span class="c1">#             pz = np.zeros((num_of_points, num_of_points+1))</span>
+
+    <span class="c1">#             pz[0, x_:y_+1] = [pxl, pyl]</span>
+    <span class="c1">#             pz[1, x_:y_+1] = [pxu, pyu]</span>
+    <span class="c1">#             pz[2, x_:y_+1] = [pxu, pyl]</span>
+    <span class="c1">#             pz[3, x_:y_+1] = [pxl, pyu]</span>
+
+    <span class="c1">#             pz[:,  z_] = LogsigXTansig.f(pz[:, x_], pz[:,y_])</span>
+
+    <span class="c1">#             Ux[i], Uh[i], Ub[i], _ = UB_split(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, split_type=22, n_samples=200)</span>
+    <span class="c1">#             Lx[i], Lh[i], Lb[i], _ = LB_split(lx=pxl, ux=pxu, ly=pyl, uy=pyu, tanh=True, split_type=22, n_samples=200)</span>
+    <span class="c1">#             Ux[i] = -Ux[i]</span>
+    <span class="c1">#             Uh[i] = -Uh[i]</span>
+    <span class="c1">#             # Ub[i] = -Ub[i]</span>
+    <span class="c1">#             Lx[i] = -Lx[i]</span>
+    <span class="c1">#             Lh[i] = -Lh[i]</span>
+    <span class="c1">#             # Lb[i] = -Lb[i]</span>
+
+    <span class="c1">#         C21 = sp.hstack((Z, -Lx*X.X(map0), -Lh*H.X(map0), -A0[map0]))</span>
+    <span class="c1">#         d21 = Lx*X.c(map0) + Lh*H.c(map0) - Lb</span>
+
+    <span class="c1">#         C22 = sp.hstack((Z, Ux*X.X(map0), Uh*H.X(map0), A0[map0]))</span>
+    <span class="c1">#         d22 = -(Ux*X.c(map0) + Uh*H.c(map0)) + Ub</span>
+
+    <span class="c1">#         C1 = sp.vstack((C11, C12, C13, C14)).tocsc()</span>
+    <span class="c1">#         d1 = np.vstack((d11, d12, d13, d14)).reshape(-1)</span>
+
+    <span class="c1">#         # C1 = sp.vstack((C13, C14)).tocsc()</span>
+    <span class="c1">#         # d1 = np.vstack((d13, d14)).reshape(-1)</span>
+
+    <span class="c1">#         # C1 = sp.vstack((C13, C14, C15, C16, C17, C18, C19, C20, C21, C22)).tocsc()</span>
+    <span class="c1">#         # d1 = np.vstack((d13, d14, d15, d16, d17, d18, d19, d20, d21, d22)).reshape(-1)</span>
+
+    <span class="c1">#         # C1 = sp.vstack((C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22)).tocsc()</span>
+    <span class="c1">#         # d1 = np.vstack((d11, d12, d13, d14, d15, d16, d17, d18, d19, d20, d21, d22)).reshape(-1)</span>
+
+    <span class="c1">#     else:</span>
+    <span class="c1">#         C1 = sp.csc_matrix((0, nv))</span>
+    <span class="c1">#         d1 = np.empty((0))</span>
+    <span class="c1">#         Zl = np.empty((0))</span>
+    <span class="c1">#         Zu = np.empty((0))</span>
+        
+    <span class="c1">#     n = I.C.shape[0]</span>
+    <span class="c1">#     if len(I.d):</span>
+    <span class="c1">#         C0 = sp.hstack((I.C, sp.csc_matrix((n, m)))) </span>
+    <span class="c1">#         d0 = I.d</span>
+    <span class="c1">#     else:</span>
+    <span class="c1">#         C0 = sp.csc_matrix((0, I.nVars+m))</span>
+    <span class="c1">#         d0 = np.empty((0))</span>
+            
+    <span class="c1">#     new_C = sp.vstack((C0, C1))</span>
+    <span class="c1">#     new_d = np.hstack((d0, d1))</span>
+
+    <span class="c1">#     new_pred_lb = np.hstack((I.pred_lb, Zl.reshape(-1)))</span>
+    <span class="c1">#     new_pred_ub = np.hstack((I.pred_ub, Zu.reshape(-1)))</span>
+    <span class="c1">#     new_pred_depth = np.hstack((I.pred_depth+1, np.zeros(m)))</span>
+        
+    <span class="c1">#     S = SparseStar(new_A, new_C, new_d, new_pred_lb, new_pred_ub, new_pred_depth)</span>
+    <span class="c1">#     if DR &gt; 0:</span>
+    <span class="c1">#         S = S.depthReduction(DR)</span>
+    <span class="c1">#     return S</span>
+
+<div class="viewcode-block" id="LogsigXTansig.reachApproxSparse">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.reachApproxSparse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachApproxSparse</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">),</span> <span class="s1">'error: both or one of input sets are not SparseStar sets'</span>
+        <span class="k">assert</span> <span class="n">X</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="n">H</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: dimension of input sets does not match'</span>
+
+        <span class="k">return</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">multiStep_sparse</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span></div>
+
+    
+    <span class="c1"># def reachApproxSparse_prover(X, H, lp_solver='prover', RF=0.0, DR=0):</span>
+    <span class="c1">#     assert isinstance(X, SparseStar) and isinstance(H, SparseStar), 'error: both or one of input sets are not SparseStar sets'</span>
+    <span class="c1">#     assert X.dim == H.dim, 'error: dimension of input sets does not match'</span>
+
+    <span class="c1">#     S = X.minKowskiSum(H)</span>
+    <span class="c1">#     return LogsigXTansig.multiStepLogsigXTansig_sparse_prover(S, X, H, lp_solver=lp_solver, RF=RF, DR=DR)</span>
+
+
+<div class="viewcode-block" id="LogsigXTansig.reachApproxSparse4">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.reachApproxSparse4">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachApproxSparse4</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">),</span> <span class="s1">'error: both or one of input sets are not SparseStar sets'</span>
+        <span class="k">assert</span> <span class="n">X</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="n">H</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: dimension of input sets does not match'</span>
+
+        <span class="n">S</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+        <span class="c1"># return LogsigXTansig.multiStepLogsigXTansig_sparse_multiConstraints(S, X, H, lp_solver=lp_solver, RF=RF, DR=DR)</span>
+        <span class="k">return</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">multiStepLogsigXTansig_sparse</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="LogsigXTansig.reach_identity">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.reach_identity">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach_identity</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">):</span>
+
+            <span class="k">if</span> <span class="n">lp_solver</span><span class="o">==</span><span class="s1">'prover'</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reachApproxSparse_prover</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="p">)</span>
+            
+            <span class="n">S</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reachApproxSparse</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="p">)</span>     
+
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Star</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+            <span class="c1">#return LogsigXTansig.reachApproxStar(X, H, depthReduct, relaxFactor, lp_solver)</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: under development'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: both input sets (X, H) should be SparseStar or Star'</span><span class="p">)</span></div>
+
+        
+
+
+<div class="viewcode-block" id="LogsigXTansig.reach">
+<a class="viewcode-back" href="../../../api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.reach">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">):</span>
+
+            <span class="k">return</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reachApproxSparse</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Star</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+            <span class="c1">#return LogsigXTansig.reachApproxStar(X, H, depthReduct, relaxFactor, lp_solver)</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: under development'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: both input sets (X, H) should be SparseStar or Star'</span><span class="p">)</span></div>
+</div>
+
+        
+
+
+    <span class="c1"># def reach_basic(X, H, lp_solver='gurobi', pool=None, RF=0.0, DR=0):</span>
+    <span class="c1">#     if isinstance(X, SparseStar) and isinstance(H, SparseStar):</span>
+    <span class="c1">#         assert X.dim == H.dim, 'error: dimension of two input sets should be equivalent'</span>
+            
+    <span class="c1">#         n = X.dim</span>
+    <span class="c1">#         xl, xu = X.getRanges(lp_solver=lp_solver, RF=RF)</span>
+    <span class="c1">#         hl, hu = H.getRanges(lp_solver=lp_solver, RF=RF)</span>
+            
+    <span class="c1">#         XX = H.c()*X.X()</span>
+    <span class="c1">#         XH = X.c()*H.X()</span>
+
+    <span class="c1">#         X = np.hstack((XX, XH))</span>
+    <span class="c1">#         c = X.c() * H.c()</span>
+    <span class="c1">#         new_A = np.hstack((c, X))</span>
+
+    <span class="c1">#         XC1 = X.C[:, 0:X.nZVars]</span>
+    <span class="c1">#         XC2 = X.C[:, X.nZVars:X.nVars]</span>
+
+    <span class="c1">#         HC1 = H.C[:, 0:H.nZVars]</span>
+    <span class="c1">#         HC2 = H.C[:, H.nZVars:H.nVars]</span>
+
+    <span class="c1">#         C1 = sp.block_diag((XC1, HC1))</span>
+    <span class="c1">#         C2 = sp.block_diag((XC2, HC2))</span>
+
+    <span class="c1">#         nVars = X.nVars + H.nVars</span>
+    <span class="c1">#         nZVars = X.nZVars + H.nZVars</span>
+    <span class="c1">#         new_C = sp.csc_matrix((0, nVars))</span>
+    <span class="c1">#         if C1.nnz &gt; 0:</span>
+    <span class="c1">#             new_C = sp.vstack([new_C, C1]).tocsc()</span>
+
+    <span class="c1">#         if C2.nnz &gt; 0:</span>
+    <span class="c1">#             new_C = sp.vstack([new_C, C2]).tocsc()</span>
+
+    <span class="c1">#         new_d = np.concatenate((X.d, H.d))</span>
+
+    <span class="c1">#         new_pred_lb =    np.hstack((X.pred_lb[0:X.nZVars],          H.pred_lb[0:H.nZVars],</span>
+    <span class="c1">#                                     X.pred_lb[X.nZVars:X.nVars],    H.pred_lb[H.nZVars:H.nVars]))</span>
+    <span class="c1">#         new_pred_ub =    np.hstack((X.pred_ub[0:X.nZVars],          H.pred_ub[0:H.nZVars],</span>
+    <span class="c1">#                                     X.pred_ub[X.nZVars:X.nVars],    H.pred_ub[H.nZVars:H.nVars]))</span>
+    <span class="c1">#         new_pred_depth = np.hstack((X.pred_depth[0:X.nZVars],       H.pred_depth[0:H.nZVars],</span>
+    <span class="c1">#                                     X.pred_depth[X.nZVars:X.nVars], H.pred_depth[H.nZVars:H.nVars]))</span>
+        
+    <span class="c1">#         R = SparseStar(new_A, new_C, new_d, new_pred_lb, new_pred_ub, new_pred_depth)</span>
+    <span class="c1">#         for i in range(n):</span>
+    <span class="c1">#             R = LogsigXTansig.stepLogsigXIdentity_sparse(R, i, xl[i], xu[i], hl[i], hu[i])</span>
+
+    <span class="c1">#         if DR &gt; 0:</span>
+    <span class="c1">#             R = R.depthReduction(DR)</span>
+    <span class="c1">#         return R</span>
+
+    <span class="c1">#     else:</span>
+    <span class="c1">#         raise Exception('error: both input sets (X, H) should be SparseStar')</span>
+
+    <span class="c1"># def stepLogsigXTansig_sparse(I, i, xl, xu, hl, hu,):</span>
+
+    <span class="c1">#     if (xl == xu) and (hl == hu):</span>
+    <span class="c1">#         new_A = `     `</span>
+    <span class="c1">#         new_A = LogsigXTansig.f(xl, hl)</span>
+        
+    <span class="c1">#     if (xl == xu) and (hl != hu):</span>
+
+    <span class="c1">#     if (xl != xu) and (hl == hu):</span>
+
+
+
+    <span class="c1">#     pass</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.verifier.verifier_star module &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="StarV.verifier.verifier module" href="StarV.verifier.verifier.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="StarV.html">StarV package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="StarV.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API reference</a></li>
+          <li class="breadcrumb-item"><a href="StarV.html">StarV package</a></li>
+          <li class="breadcrumb-item"><a href="StarV.verifier.html">StarV.verifier package</a></li>
+      <li class="breadcrumb-item active">StarV.verifier.verifier_star module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/StarV.verifier.verifier_star.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-StarV.verifier.verifier_star">
+<span id="starv-verifier-verifier-star-module"></span><h1>StarV.verifier.verifier_star module<a class="headerlink" href="#module-StarV.verifier.verifier_star" title="Link to this heading"></a></h1>
+<p>Verifier for star reachability
+Yuntao Li, 3/22/2024</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.verifier.verifier_star.Verifier">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.verifier.verifier_star.</span></span><span class="sig-name descname"><span class="pre">Verifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'BFS'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_processes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/verifier/verifier_star.html#Verifier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.verifier.verifier_star.Verifier" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<blockquote>
+<div><p>Verifier Class</p>
+<p>Properties: (Verification Settings)</p>
+<blockquote>
+<div><p>&#64;lp_solver: lp solver: ‘gurobi’ (default), ‘glpk’, ‘linprog’
+&#64;method: verification method: BFS “bread-first-search” or DFS “depth-first-search”
+&#64;n_processes: number of processes used for verification
+&#64;time_out: time_out for a single verification querry (single input)</p>
+</div></blockquote>
+</div></blockquote>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">&#64;verify</span></span></dt>
+<dd><p>main verification method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">&#64;evaluate</span></span></dt>
+<dd><p>evaluate method on a specific input</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.verifier.verifier_star.Verifier.verify">
+<span class="sig-name descname"><span class="pre">verify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">net</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputSet</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/verifier/verifier_star.html#Verifier.verify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.verifier.verifier_star.Verifier.verify" title="Link to this definition"></a></dt>
+<dd><p>main verification method</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.verifier.verifier_star.checkSafetyStar">
+<span class="sig-prename descclassname"><span class="pre">StarV.verifier.verifier_star.</span></span><span class="sig-name descname"><span class="pre">checkSafetyStar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">unsafe_mat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unsafe_vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star" title="StarV.set.star.Star"><span class="pre">Star</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/verifier/verifier_star.html#checkSafetyStar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.verifier.verifier_star.checkSafetyStar" title="Link to this definition"></a></dt>
+<dd><p>Intersect Star with unsafe region.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>unsafe_mat</strong> (<em>np.ndarray</em>) – Constraint matrix.</p></li>
+<li><p><strong>unsafe_vec</strong> (<em>np.ndarray</em>) – Constraint vector.</p></li>
+<li><p><strong>S</strong> (<a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star" title="StarV.set.star.Star"><em>Star</em></a>) – Star object to check.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Intersected Star or empty list if no intersection.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Union[<a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star" title="StarV.set.star.Star">Star</a>, List]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If inputs are not of correct type or shape.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.verifier.verifier_star.quantiVerifyExactBFS">
+<span class="sig-prename descclassname"><span class="pre">StarV.verifier.verifier_star.</span></span><span class="sig-name descname"><span class="pre">quantiVerifyExactBFS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">net</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputSet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unsafe_mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unsafe_vec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numCores</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/verifier/verifier_star.html#quantiVerifyExactBFS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.verifier.verifier_star.quantiVerifyExactBFS" title="Link to this definition"></a></dt>
+<dd><p>Quantitative Verification of ReLU Networks using exact bread-first-search</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.verifier.verifier_star.evaluate">
+<span class="sig-prename descclassname"><span class="pre">StarV.verifier.verifier_star.</span></span><span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../_modules/StarV/verifier/verifier_star.html#evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.verifier.verifier_star.evaluate" title="Link to this definition"></a></dt>
+<dd><p>Evaluate the network on a set of samples</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.verifier.verifier_star.checkSafetyPoints">
+<span class="sig-prename descclassname"><span class="pre">StarV.verifier.verifier_star.</span></span><span class="sig-name descname"><span class="pre">checkSafetyPoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/StarV/verifier/verifier_star.html#checkSafetyPoints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.verifier.verifier_star.checkSafetyPoints" title="Link to this definition"></a></dt>
+<dd><p>Check safety for a set of points</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.verifier.verifier_star.quantiVerifyMC">
+<span class="sig-prename descclassname"><span class="pre">StarV.verifier.verifier_star.</span></span><span class="sig-name descname"><span class="pre">quantiVerifyMC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">net</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="StarV.net.network.html#StarV.net.network.NeuralNetwork" title="StarV.net.network.NeuralNetwork"><span class="pre">NeuralNetwork</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputSet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star" title="StarV.set.star.Star"><span class="pre">Star</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">unsafe_mat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unsafe_vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numSamples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nTimes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numCores</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../_modules/StarV/verifier/verifier_star.html#quantiVerifyMC"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.verifier.verifier_star.quantiVerifyMC" title="Link to this definition"></a></dt>
+<dd><p>Quantitative verification using traditional Monte Carlo sampling-based method</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="StarV.verifier.verifier.html" class="btn btn-neutral float-left" title="StarV.verifier.verifier module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

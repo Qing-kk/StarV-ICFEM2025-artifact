@@ -1,0 +1,1429 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.nncs.nncs &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.nncs.nncs</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.nncs.nncs</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">  Generic Neural Network Control System Class</span>
+<span class="sd">  </span>
+<span class="sd">  Dung Tran, 8/14/2023</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.net.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeuralNetwork</span><span class="p">,</span> <span class="n">reachExactBFS</span><span class="p">,</span> <span class="n">reachApproxBFS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.plant.dlode</span><span class="w"> </span><span class="kn">import</span> <span class="n">DLODE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.plant.lode</span><span class="w"> </span><span class="kn">import</span> <span class="n">LODE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.probstar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProbStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.spec.dProbStarTL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Formula</span><span class="p">,</span> <span class="n">DynamicFormula</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Process</span><span class="p">,</span> <span class="n">Queue</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<div class="viewcode-block" id="ReachPRM_NNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.ReachPRM_NNCS">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReachPRM_NNCS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="s1">'reachability parameters for NNCS'</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initSet</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">refInputs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">=</span> <span class="s1">'exact-probstar'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filterProb</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lpSolver</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">show</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numCores</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="VerifyPRM_NNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.VerifyPRM_NNCS">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">VerifyPRM_NNCS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="s1">'reachability parameters for NNCS'</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initSet</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">refInputs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verifyMethod</span> <span class="o">=</span> <span class="s1">'Q2'</span> <span class="c1"># verification method, qualitative (Ql), quantitative (Qt) or Q2 (both Ql and Qt)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pf</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># filtering probability if p_f&gt; 0 -&gt; approx-method is used</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lpSolver</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">show</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numCores</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unsafeSpec</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># unsafe constraints # for safety properties</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">temporalSpecs</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># temporal specifications, a list of ProbStarTL formulas</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">computeProbMethod</span> <span class="o">=</span> <span class="s1">'approx'</span> <span class="c1"># compute probability of satisfaction (exact) or approx</span>
+        <span class="c1">#  self.computeProbMethod = 'exact' return exact probability of satisfaction of a CDNF</span>
+        <span class="c1">#  self.computeProbMethod = 'approx' return the estimation of lower-bound of probability of satisfaction of a CDNF</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">timeOut</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="c1"># timeout for verification process</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">MaxLengthCDNF</span> <span class="o">=</span> <span class="mi">11</span>    <span class="c1"># maximum allowable length for computing probability of satisfaction of a CDNF</span></div>
+
+
+<div class="viewcode-block" id="VerifyRes_NNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.VerifyRes_NNCS">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">VerifyRes_NNCS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">RX</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># reachable set</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RY</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># output reachable set</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RU</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># control reachable set</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">CeIn</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># counter initial set</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">CeOut</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># counter output set</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Ql</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># qualitative result</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Qt</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># quantitative result</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Qt_lb</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># lower bound quantitative result</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Qt_ub</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># upper bound quantitative result</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Qt_min</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># minimum lower bound quantitative result (for unbounded input set)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Qt_max</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># maximum upper bound quantitative result (for unbounded input set)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p_ignored</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># total ignored probability</span></div>
+
+        
+
+
+<div class="viewcode-block" id="NNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NNCS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Generic neural network control system class</span>
+
+<span class="sd">       % nerual network control system architecture</span>
+<span class="sd">       %</span>
+<span class="sd">       %              ---&gt;| plant ---&gt; x(k+1)---------------&gt;y(k+1) </span>
+<span class="sd">       %             |                                       |</span>
+<span class="sd">       %             |                                       |</span>
+<span class="sd">       %             u(k) &lt;---- controller |&lt;------ y(k)-----|--- (output feedback)</span>
+<span class="sd">       %                                   |&lt;--------------------- ref_inputs</span>
+<span class="sd">       %                                                           </span>
+<span class="sd">        </span>
+<span class="sd">        </span>
+<span class="sd">        % the input to neural net controller is grouped into 2 group</span>
+<span class="sd">        % the first group contains all the reference inputs</span>
+<span class="sd">           </span>
+<span class="sd">        % the first layer weight matrix of the controller is decomposed into two</span>
+<span class="sd">        % submatrices: W = [W1 W2] where</span>
+<span class="sd">        %              W1 is conresponding to I1 = v[k] (the reference input)</span>
+<span class="sd">        %              W2 is conresponding to I2 = y[k] (the feedback inputs)  </span>
+<span class="sd">        </span>
+<span class="sd">        % the reach set of the first layer of the controller is: </span>
+<span class="sd">        %              R = f(W1 * I1 + W2 * I2 + b), b is the bias vector of</span>
+<span class="sd">        %              the first layer, f is the activation function</span>
+
+<span class="sd">        nO = 0; % number of output</span>
+<span class="sd">        nI = 0; % number of inputs = size(I1, 1) + size(I2, 1) to the controller</span>
+<span class="sd">        nI_ref = 0; % number of reference inputs to the controller</span>
+<span class="sd">        nI_fb = 0; % number of feedback inputs to the controller</span>
+<span class="sd">        </span>
+<span class="sd">        % for reachability analysis</span>
+<span class="sd">        method = 'exact-star'; % by default</span>
+<span class="sd">        plantReachSet = {};</span>
+<span class="sd">        controllerReachSet = {};</span>
+<span class="sd">        numCores = 1; % default setting, using single core for computation</span>
+<span class="sd">        ref_I = []; % reference input set</span>
+<span class="sd">        init_set = []; % initial set for the plant</span>
+<span class="sd">        reachTime = 0;</span>
+<span class="sd">        </span>
+<span class="sd">        % for simulation</span>
+<span class="sd">        simTraces = {}; % simulation trace</span>
+<span class="sd">        controlTraces = {}; % control trace</span>
+<span class="sd">        </span>
+<span class="sd">        % use for falsification</span>
+<span class="sd">        falsifyTraces = {};</span>
+<span class="sd">        falsifyTime = 0;</span>
+<span class="sd">        </span>
+
+<span class="sd">       The controller network can be:</span>
+
+<span class="sd">        * feedforward with ReLU</span>
+<span class="sd">        * new activation functions will be added in future</span>
+<span class="sd">       </span>
+<span class="sd">       The dynamical system can be:</span>
+<span class="sd">        * Linear ODE</span>
+<span class="sd">        * Nonlinear ODE will be added in future</span>
+
+<span class="sd">       Properties:</span>
+<span class="sd">           @type: 1) linear-nncs: relu net + Linear ODEs</span>
+<span class="sd">                  2) nonlinear-nncs: relu net + Nonlinear ODEs / sigmoid net + ODEs </span>
+<span class="sd">           @in_dim: input dimension</span>
+<span class="sd">           @out_dim: output dimension</span>
+
+<span class="sd">       Methods: </span>
+<span class="sd">           @reach: compute reachable set</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">controller_net</span><span class="p">,</span> <span class="n">plant</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">controller_net</span><span class="p">,</span> <span class="n">NeuralNetwork</span><span class="p">),</span> <span class="s1">'error: net should be a Neural Network object'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">plant</span><span class="p">,</span> <span class="n">DLODE</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">plant</span><span class="p">,</span> <span class="n">LODE</span><span class="p">),</span> <span class="s1">'error: plant should be a discrete ODE object'</span>
+
+        <span class="c1"># TODO implement isReLUNetwork?</span>
+
+        <span class="c1"># checking consistency</span>
+        
+        <span class="k">assert</span> <span class="n">plant</span><span class="o">.</span><span class="n">nI</span> <span class="o">==</span> <span class="n">controller_net</span><span class="o">.</span><span class="n">out_dim</span><span class="p">,</span> <span class="s1">'error: number of plant inputs </span><span class="se">\</span>
+<span class="s1">        does not equal to the number of controller outputs'</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="o">=</span> <span class="n">controller_net</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">plant</span> <span class="o">=</span> <span class="n">plant</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nO</span> <span class="o">=</span> <span class="n">plant</span><span class="o">.</span><span class="n">nO</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nI</span> <span class="o">=</span> <span class="n">controller_net</span><span class="o">.</span><span class="n">in_dim</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nI_fb</span> <span class="o">=</span> <span class="n">plant</span><span class="o">.</span><span class="n">nO</span>    <span class="c1"># number of feedback inputs to the controller</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nI_ref</span> <span class="o">=</span> <span class="n">controller_net</span><span class="o">.</span><span class="n">in_dim</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">nI_fb</span>   <span class="c1"># number of reference inputs to the controller</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="nb">type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RX</span> <span class="o">=</span> <span class="kc">None</span>     <span class="c1"># state reachable set</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RY</span> <span class="o">=</span> <span class="kc">None</span>     <span class="c1"># output reachable set</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RU</span> <span class="o">=</span> <span class="kc">None</span>     <span class="c1"># control set</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""print information of the neural network control system"""</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">=================NEURAL NETWORK CONTROL SYSTEM================='</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1"> nncs-type: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">type</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1"> number of outputs: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nO</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1"> number of inputs: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nI</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1"> number of feeback inputs: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nI_fb</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1"> numher of reference inputs: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nI_ref</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1"> network controller &amp; plant model information:'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">controller</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">plant</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
+        
+<div class="viewcode-block" id="NNCS.info">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS.info">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="NNCS.reach">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS.reach">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">):</span>
+        <span class="s1">'reachability analysis'</span>
+
+        <span class="c1"># reachPRM: reachability parameters</span>
+        <span class="c1">#   1) reachPRM.initSet</span>
+        <span class="c1">#   2) reachPRM.refInputs</span>
+        <span class="c1">#   3) reachPRM.numSteps</span>
+        <span class="c1">#   4) reachPRM.method: exact-star or approx-star</span>
+        <span class="c1">#   5) reachPRM.numCores</span>
+        <span class="c1">#   6) reachPRM.lpSolver</span>
+        <span class="c1">#   7) reachPRM.show</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s1">'DLNNCS'</span><span class="p">:</span> <span class="c1"># discrete linear NNCS</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">RX</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">RY</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">RU</span> <span class="o">=</span> <span class="n">reachBFS_DLNNCS</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">controller</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">plant</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'We are have not support </span><span class="se">\</span>
+<span class="s1">            reachability analysis for type = </span><span class="si">{}</span><span class="s1"> yet'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">type</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="NNCS.visualizeReachSet">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS.visualizeReachSet">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">visualizeReachSet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rs</span><span class="o">=</span><span class="s1">'state'</span><span class="p">,</span> <span class="n">dis</span><span class="o">=</span><span class="s1">'box'</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]):</span>
+        <span class="s1">'visualize reachable set'</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">RX</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'No reachable set, please call reach function first'</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">rs</span> <span class="o">==</span> <span class="s1">'state'</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">rs</span> <span class="o">==</span> <span class="s1">'output'</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">rs</span> <span class="o">==</span> <span class="s1">'control'</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">rs</span> <span class="o">==</span> <span class="s1">'all'</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'Unknown display option'</span><span class="p">)</span></div>
+</div>
+
+
+<div class="viewcode-block" id="AEBS_NNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.AEBS_NNCS">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AEBS_NNCS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+    <span class="c1"># a special nncs with two neural networks inside</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">controller</span><span class="p">,</span> <span class="n">transformer</span><span class="p">,</span> <span class="n">norm_mat</span><span class="p">,</span> <span class="n">scale_mat</span><span class="p">,</span> <span class="n">plant</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="o">=</span> <span class="n">controller</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">transformer</span> <span class="o">=</span> <span class="n">transformer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">norm_mat</span> <span class="o">=</span> <span class="n">norm_mat</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scale_mat</span> <span class="o">=</span> <span class="n">scale_mat</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">plant</span> <span class="o">=</span> <span class="n">plant</span></div>
+
+
+<div class="viewcode-block" id="verify_DLNNCS_MonteCarlo">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_DLNNCS_MonteCarlo">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_DLNNCS_MonteCarlo</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">verifyPRM</span><span class="p">,</span> <span class="n">N_samples</span><span class="p">):</span>
+    <span class="s1">'Use MonteCarlo sampling method for verification'</span>
+
+    <span class="n">stateSamples</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="o">.</span><span class="n">sampling</span><span class="p">(</span><span class="n">N_samples</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_SAT_sim_trace">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.check_SAT_sim_trace">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_SAT_sim_trace</span><span class="p">(</span><span class="n">unsafe_mat</span><span class="p">,</span> <span class="n">unsafe_vec</span><span class="p">,</span> <span class="n">trace</span><span class="p">):</span>
+    <span class="s1">'check satification of a single  simulation trace'</span>
+        
+
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+    <span class="n">Ql</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">trace</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">unsafe_mat</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="n">unsafe_vec</span>
+        <span class="n">ymax</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ymax</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">Ql</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">Ql</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        
+    <span class="k">return</span> <span class="n">Ql</span></div>
+
+
+<div class="viewcode-block" id="simulate_DLNNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.simulate_DLNNCS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">simulate_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">state_vec</span><span class="p">,</span> <span class="n">ref_input_vec</span><span class="p">,</span> <span class="n">numSteps</span><span class="p">):</span>
+    <span class="s1">'simulate a DLNCS with a set of input samples'</span>
+
+
+    <span class="n">x</span> <span class="o">=</span> <span class="n">state_vec</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">numSteps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">stepSim_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">ref_input_vec</span><span class="p">)</span>
+        <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">X</span></div>
+
+
+
+<div class="viewcode-block" id="stepSim_DLNNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepSim_DLNNCS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stepSim_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">state_vec</span><span class="p">,</span> <span class="n">ref_input_vec</span><span class="p">):</span>
+    <span class="s1">'step simulation of DLNNCS'</span>
+
+    <span class="n">net</span> <span class="o">=</span> <span class="n">ncs</span><span class="o">.</span><span class="n">controller</span>
+    <span class="n">plant</span> <span class="o">=</span> <span class="n">ncs</span><span class="o">.</span><span class="n">plant</span>
+
+    <span class="n">fb_y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">((</span><span class="n">plant</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">state_vec</span><span class="p">))</span>
+    <span class="n">fb_input</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">fb_y</span><span class="p">,</span> <span class="n">ref_input_vec</span><span class="p">)</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">fb_input</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">plant</span><span class="o">.</span><span class="n">A</span><span class="p">,</span> <span class="n">state_vec</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">plant</span><span class="o">.</span><span class="n">B</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">x</span></div>
+
+
+
+
+<div class="viewcode-block" id="verifyBFS_DLNNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.verifyBFS_DLNNCS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verifyBFS_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">verifyPRM</span><span class="p">):</span>
+    <span class="s1">'Q^2 verification of DLNNCS'</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">verifyPRM</span><span class="p">,</span> <span class="n">VerifyPRM_NNCS</span><span class="p">),</span> <span class="s1">'error: second input should be a VerifyPRM_NNCS object'</span>
+
+    <span class="n">reachPRM</span> <span class="o">=</span> <span class="n">ReachPRM_NNCS</span><span class="p">()</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numSteps</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">refInputs</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">refInputs</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">pf</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">lpSolver</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">lpSolver</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">show</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">show</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+    
+   
+    <span class="c1"># perform reachability analysis to compute the reachable sets</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">NNCS</span><span class="p">):</span>  
+        <span class="n">RX</span><span class="p">,</span> <span class="n">p_ignored</span> <span class="o">=</span> <span class="n">reachBFS_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>  <span class="c1"># this is a traditional neural network control system</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">AEBS_NNCS</span><span class="p">):</span>
+        <span class="n">RX</span><span class="p">,</span> <span class="n">p_ignored</span> <span class="o">=</span> <span class="n">reachBFS_AEBS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>    <span class="c1"># this is AEBS NNCS</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'Unknown system'</span><span class="p">)</span>
+        
+    <span class="c1"># check the intersection of the reachable sets with unsafe region</span>
+    <span class="n">CeIn</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># counterexample input set</span>
+    <span class="n">CeOut</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># counterexample state set</span>
+    <span class="n">Ql</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># qualitative results 0-&gt;UNSAT, 1-&gt;SAT, 2-&gt;Unknown</span>
+    <span class="n">Qt</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># quantitative results, i.e., probability of violation (or SAT)</span>
+    <span class="n">Qt_ub</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># upper bound of probability of violation, if pf &gt; 0 is used</span>
+    <span class="n">Qt_max</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># maximum lower bound of probability of violation for unbounded input set (handling the tail)</span>
+
+    <span class="n">pI</span> <span class="o">=</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span>
+
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">RX</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">Rk</span> <span class="o">=</span> <span class="n">RX</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">Cek</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">Cok</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">pk</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">Qlk</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">p_ign_k</span> <span class="o">=</span> <span class="n">p_ignored</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">Rk</span><span class="p">)):</span>
+            <span class="n">Z1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">Rk</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">Z1</span><span class="o">.</span><span class="n">addMultipleConstraintsWithoutUpdateBounds</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">unsafeSpec</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">unsafeSpec</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">Ceki</span> <span class="o">=</span> <span class="n">ProbStar</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">Z1</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">Z1</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">Z1</span><span class="o">.</span><span class="n">mu</span><span class="p">,</span> <span class="n">Z1</span><span class="o">.</span><span class="n">Sig</span><span class="p">,</span> <span class="n">Z1</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">Z1</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>          
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">Ceki</span><span class="o">.</span><span class="n">isEmptySet</span><span class="p">():</span>
+                <span class="n">Qlk</span> <span class="o">=</span> <span class="mi">1</span>
+                <span class="n">Cek</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Ceki</span><span class="p">)</span>
+                <span class="n">Cok</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Z1</span><span class="p">)</span>
+                <span class="n">pki</span> <span class="o">=</span> <span class="n">Ceki</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span>
+                <span class="n">pk</span> <span class="o">=</span> <span class="n">pk</span> <span class="o">+</span> <span class="n">pki</span>
+
+        <span class="n">CeIn</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Cek</span><span class="p">)</span>
+        <span class="n">CeOut</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Cok</span><span class="p">)</span>
+        <span class="n">Ql</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Qlk</span><span class="p">)</span>
+        <span class="n">Qt</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pk</span><span class="p">)</span>
+        <span class="n">Qt_ub</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">pk</span> <span class="o">+</span> <span class="n">p_ign_k</span><span class="p">,</span><span class="mf">1.0</span><span class="p">))</span>
+        <span class="n">Qt_max</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">pk</span> <span class="o">+</span> <span class="n">p_ign_k</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">pI</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+
+
+    <span class="n">res</span> <span class="o">=</span> <span class="n">VerifyRes_NNCS</span><span class="p">()</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">RX</span> <span class="o">=</span> <span class="n">RX</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">CeIn</span> <span class="o">=</span> <span class="n">CeIn</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">CeOut</span> <span class="o">=</span> <span class="n">CeOut</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">Ql</span> <span class="o">=</span> <span class="n">Ql</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">Qt</span> <span class="o">=</span> <span class="n">Qt</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">Qt_ub</span> <span class="o">=</span> <span class="n">Qt_ub</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">Qt_max</span> <span class="o">=</span> <span class="n">Qt_max</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">p_ignored</span> <span class="o">=</span> <span class="n">p_ignored</span>
+
+    <span class="k">return</span> <span class="n">res</span></div>
+
+
+    
+
+<div class="viewcode-block" id="reachBFS_DLNNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.reachBFS_DLNNCS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reachBFS_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">):</span>
+    <span class="s1">'breath first search reachability of DLNNCS'</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reachPRM</span><span class="p">,</span> <span class="n">ReachPRM_NNCS</span><span class="p">),</span> <span class="s1">'error: reachability parameter should be an ReachPRM_NNCS object'</span>
+    <span class="k">assert</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">'error: there is no initial set for reachability'</span>
+    <span class="k">assert</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'error: number of time steps should be &gt;= 1'</span>
+    
+    <span class="k">if</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">show</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">Reachability analysis of discrete linear NNCS for </span><span class="si">{}</span><span class="s1"> steps...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span><span class="p">))</span>
+                
+    <span class="n">RX</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># state reachable set RX = [RX1, ..., RYN], RXi = [RXi1, RXi2, ...RXiM]</span>
+
+    <span class="n">RX</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span><span class="p">])</span>
+    <span class="n">p_ignored</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">Reachability analysis at step </span><span class="si">{}</span><span class="s1">...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+
+        <span class="n">X0</span> <span class="o">=</span> <span class="n">RX</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">RXi</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p_ign_i</span> <span class="o">=</span> <span class="n">p_ignored</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X0</span><span class="p">)):</span>            
+            <span class="n">RXij</span><span class="p">,</span> <span class="n">pij</span> <span class="o">=</span> <span class="n">stepReach_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">X0</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">reachPRM</span><span class="p">)</span>
+            <span class="n">RXi</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">RXij</span><span class="p">)</span>
+            <span class="n">p_ign_i</span> <span class="o">=</span> <span class="n">p_ign_i</span> <span class="o">+</span> <span class="n">pij</span>
+
+        <span class="n">RX</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">RXi</span><span class="p">)</span>
+        <span class="n">p_ignored</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_ign_i</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">RX</span><span class="p">,</span> <span class="n">p_ignored</span></div>
+
+
+
+<div class="viewcode-block" id="stepReach_DLNNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_DLNNCS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stepReach_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">Xi</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">):</span>
+    <span class="s1">'one-step reachability analysis of Discrete linear NNCS, a normal NNCS with one controller and one plant'</span>
+
+
+    <span class="n">refInputs</span> <span class="o">=</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">refInputs</span>
+    <span class="n">filterProb</span> <span class="o">=</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span>
+    <span class="n">numCores</span> <span class="o">=</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span>
+    <span class="n">lp_solver</span> <span class="o">=</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">lpSolver</span>
+    <span class="n">net</span> <span class="o">=</span> <span class="n">ncs</span><span class="o">.</span><span class="n">controller</span>
+    <span class="n">plant</span> <span class="o">=</span> <span class="n">ncs</span><span class="o">.</span><span class="n">plant</span>
+
+    <span class="c1"># Xi: set of state of the plant at step i</span>
+    <span class="c1"># Yi: feedback to the network controller at step i</span>
+
+    <span class="k">if</span> <span class="n">filterProb</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'Invalid filtering probability'</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">numCores</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">numCores</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="n">RX</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">Yi</span> <span class="o">=</span> <span class="n">Xi</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">plant</span><span class="o">.</span><span class="n">C</span><span class="p">)</span>
+    <span class="n">fb_I</span> <span class="o">=</span> <span class="n">Yi</span><span class="o">.</span><span class="n">concatenate_with_vector</span><span class="p">(</span><span class="n">refInputs</span><span class="p">)</span>
+    <span class="n">p_ig</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="n">RU</span> <span class="o">=</span> <span class="n">reachExactBFS</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="p">[</span><span class="n">fb_I</span><span class="p">],</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">U</span> <span class="ow">in</span> <span class="n">RU</span><span class="p">:</span>
+        <span class="n">RX1</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">plant</span><span class="o">.</span><span class="n">stepReach</span><span class="p">(</span><span class="n">X0</span><span class="o">=</span><span class="n">Xi</span><span class="p">,</span> <span class="n">U</span><span class="o">=</span><span class="n">U</span><span class="p">,</span> <span class="n">subSetPredicate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">filterProb</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">RX</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">RX1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            
+            <span class="n">pi</span> <span class="o">=</span> <span class="n">RX1</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">pi</span> <span class="o">&gt;</span> <span class="n">filterProb</span><span class="p">:</span>
+                <span class="n">RX</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">RX1</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">p_ig</span> <span class="o">=</span> <span class="n">p_ig</span> <span class="o">+</span> <span class="n">pi</span>     
+
+    <span class="k">return</span> <span class="n">RX</span><span class="p">,</span> <span class="n">p_ig</span></div>
+
+
+
+<div class="viewcode-block" id="stepReach_DLNNCS_extended">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_DLNNCS_extended">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stepReach_DLNNCS_extended</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">Xi</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">):</span>
+    <span class="s1">'one step reachability of discrete linear NNCS, extended to include the AEBS system'</span>
+    
+    
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">NNCS</span><span class="p">):</span>  
+
+        <span class="n">RX</span><span class="p">,</span> <span class="n">p_ignored</span> <span class="o">=</span> <span class="n">stepReach_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">Xi</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>   <span class="c1"># traditional NNCS system, i.e., one controller, one plant                                     </span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">AEBS_NNCS</span><span class="p">):</span>   <span class="c1"># AEBS system, two networks, one plant</span>
+
+        <span class="k">if</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>       
+
+        <span class="n">Xi1</span> <span class="o">=</span> <span class="n">stepReach_AEBS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">Xi</span><span class="p">,</span> <span class="n">pool</span><span class="p">)</span>    <span class="c1"># this is AEBS NNCS</span>
+
+        <span class="k">if</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">RX</span> <span class="o">=</span> <span class="n">Xi1</span>
+            <span class="n">p_ignored</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">else</span><span class="p">:</span>
+            
+            <span class="n">RX</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">p_ignored</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">Xi1</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+                <span class="n">Xpf</span> <span class="o">=</span> <span class="n">Xi1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span> 
+                <span class="k">if</span> <span class="n">Xpf</span> <span class="o">&gt;</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span><span class="p">:</span>
+                    <span class="n">RX</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xi1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">p_ignored</span> <span class="o">=</span> <span class="n">p_ignored</span> <span class="o">+</span> <span class="n">Xpf</span>        
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'Unknown system'</span><span class="p">)</span>
+
+
+    <span class="k">return</span> <span class="n">RX</span><span class="p">,</span> <span class="n">p_ignored</span></div>
+
+    
+
+<div class="viewcode-block" id="reachBFS_AEBS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.reachBFS_AEBS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reachBFS_AEBS</span><span class="p">(</span><span class="n">AEBS</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">):</span>
+    <span class="s1">'compute the reachable set of AEBS for multiple steps T, BFS reachability'</span>
+    
+    <span class="n">X0</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span><span class="p">)</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span>
+    <span class="n">pf</span> <span class="o">=</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span>
+    <span class="k">if</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+    
+    <span class="k">if</span> <span class="n">T</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'Invalid number of steps'</span><span class="p">)</span>
+
+    <span class="n">X</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">X0</span><span class="p">])</span>
+    <span class="n">p_ignored</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">T</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">X1</span><span class="p">,</span> <span class="n">p_ig1</span> <span class="o">=</span> <span class="n">stepReach_AEBS_multipleInitSets</span><span class="p">(</span><span class="n">AEBS</span><span class="p">,</span> <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">pf</span><span class="p">,</span> <span class="n">pool</span><span class="p">)</span>         
+        <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">X1</span><span class="p">)</span>
+        <span class="n">p_ign1</span> <span class="o">=</span> <span class="n">p_ig1</span> <span class="o">+</span> <span class="n">p_ignored</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">p_ignored</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_ign1</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">X</span><span class="p">,</span> <span class="n">p_ignored</span></div>
+
+
+<div class="viewcode-block" id="stepReach_AEBS_multipleInitSets">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_AEBS_multipleInitSets">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stepReach_AEBS_multipleInitSets</span><span class="p">(</span><span class="n">AEBS</span><span class="p">,</span> <span class="n">X0</span><span class="p">,</span> <span class="n">pf</span><span class="p">,</span> <span class="n">pool</span><span class="p">):</span>
+    <span class="s1">'step reach of AEBS with multiple initial sets'</span>
+
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X0</span><span class="p">)</span>
+    <span class="n">X1</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">p_ignored</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">pf</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">X1i</span> <span class="o">=</span> <span class="n">stepReach_AEBS</span><span class="p">(</span><span class="n">AEBS</span><span class="p">,</span> <span class="n">X0</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">pool</span><span class="p">)</span>
+            <span class="n">X1</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">X1i</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pX</span> <span class="o">=</span> <span class="n">X0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">X0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">pf</span><span class="p">:</span>
+                <span class="n">X1i</span> <span class="o">=</span> <span class="n">stepReach_AEBS</span><span class="p">(</span><span class="n">AEBS</span><span class="p">,</span> <span class="n">X0</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">pool</span><span class="p">)</span>
+                <span class="n">X1</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">X1i</span><span class="p">)</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">p_ignored</span> <span class="o">=</span> <span class="n">p_ignored</span> <span class="o">+</span> <span class="n">pX</span>
+
+    <span class="k">return</span> <span class="n">X1</span><span class="p">,</span> <span class="n">p_ignored</span></div>
+
+
+
+<div class="viewcode-block" id="stepReach_AEBS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_AEBS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stepReach_AEBS</span><span class="p">(</span><span class="n">AEBS</span><span class="p">,</span> <span class="n">X0</span><span class="p">,</span> <span class="n">pool</span><span class="p">):</span>
+    <span class="s1">'step reachability of AEBS system'</span>
+    
+
+    <span class="c1"># stepReach computation for AEBS</span>
+
+    <span class="c1"># step 0: initial state of plant</span>
+    <span class="c1"># step 1: normalizing state</span>
+    <span class="c1"># step 2: compute brake output of RL controller</span>
+    <span class="c1"># step 3: compose brake output and normalized speed</span>
+    <span class="c1"># step 4: compute transformer output</span>
+    <span class="c1"># step 5: get control output</span>
+    <span class="c1"># step 6: scale control output</span>
+    <span class="c1"># step 7: compute reachable set of the plannt with the new control input and initial state</span>
+
+    <span class="c1"># step 8: go back to step 1, .... (another stepReach)</span>
+
+    <span class="c1"># step 1: normalizing state</span>
+
+    <span class="n">controller</span> <span class="o">=</span> <span class="n">AEBS</span><span class="o">.</span><span class="n">controller</span>
+    <span class="n">transformer</span> <span class="o">=</span> <span class="n">AEBS</span><span class="o">.</span><span class="n">transformer</span>
+    <span class="n">norm_mat</span> <span class="o">=</span> <span class="n">AEBS</span><span class="o">.</span><span class="n">norm_mat</span>
+    <span class="n">scale_mat</span> <span class="o">=</span> <span class="n">AEBS</span><span class="o">.</span><span class="n">scale_mat</span>
+    <span class="n">plant</span> <span class="o">=</span> <span class="n">AEBS</span><span class="o">.</span><span class="n">plant</span>
+    
+
+    
+    <span class="n">norm_X</span> <span class="o">=</span> <span class="n">X0</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">norm_mat</span><span class="p">)</span>
+    
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Computing reachable set of RL controller ...</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="c1"># step 2: compute brake output of the RL controller</span>
+    <span class="n">brake</span> <span class="o">=</span> <span class="n">reachExactBFS</span><span class="p">(</span><span class="n">controller</span><span class="p">,</span> <span class="p">[</span><span class="n">norm_X</span><span class="p">],</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">)</span>
+    
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">brake</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Geting exact input sets to transformer ...</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="c1"># step 3: compose brake output and normalized speed to get exact inputs to transformer</span>
+    <span class="n">speed_brake</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># exact inputs to transformer</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">norm_X</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:],</span> <span class="n">brake</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">V</span><span class="p">))</span>
+        <span class="n">speed_brake_i</span> <span class="o">=</span> <span class="n">ProbStar</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">brake</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">brake</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">brake</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mu</span><span class="p">,</span> <span class="n">brake</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">Sig</span><span class="p">,</span> <span class="n">brake</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">brake</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+        <span class="n">speed_brake</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">speed_brake_i</span><span class="p">)</span>
+
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Computing exact transformer output ... </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="c1"># step 4: get exact transformer output</span>
+    <span class="n">tf_outs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+        <span class="n">tf_out</span> <span class="o">=</span> <span class="n">reachExactBFS</span><span class="p">(</span><span class="n">transformer</span><span class="p">,</span> <span class="p">[</span><span class="n">speed_brake</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">)</span>
+        <span class="n">tf_outs</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">tf_out</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Getting control input set to the plant and scale it ...</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="c1"># step 5: get control input to the plant and scale it using scale matrix</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tf_outs</span><span class="p">)</span>
+    <span class="n">controls</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">norm_X</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:],</span> <span class="n">tf_outs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">V</span><span class="p">))</span>
+        <span class="n">control</span> <span class="o">=</span> <span class="n">ProbStar</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">tf_outs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">tf_outs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">tf_outs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mu</span><span class="p">,</span> <span class="n">tf_outs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">Sig</span><span class="p">,</span> <span class="n">tf_outs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">tf_outs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+        <span class="n">controls</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">control</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">scale_mat</span><span class="p">))</span> <span class="c1"># scale the control inputs</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Compute the next step reachable set for the plant ...</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="c1"># compute the next step reachable set for the plant</span>
+    <span class="n">X1</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">X1i</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">plant</span><span class="o">.</span><span class="n">stepReach</span><span class="p">(</span><span class="n">X0</span><span class="p">,</span> <span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">subSetPredicate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">X1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">X1i</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">X1</span></div>
+
+
+
+
+<div class="viewcode-block" id="reachDFS_DLNNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.reachDFS_DLNNCS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reachDFS_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">):</span>
+    <span class="s1">'Depth First Search Reachability Analysis for Discrete Linear NNCS, extended to include AEBS system'</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reachPRM</span><span class="p">,</span> <span class="n">ReachPRM_NNCS</span><span class="p">),</span> <span class="s1">'error: reachability parameter should be an ReachPRM_NNCS object'</span>
+    <span class="k">assert</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">'error: there is no initial set for reachability'</span>
+    <span class="k">assert</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'error: number of time steps should be &gt;= 1'</span>
+
+    <span class="n">k</span> <span class="o">=</span> <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span>  <span class="c1"># number of reachability steps</span>
+    <span class="n">remains</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># contains all remaining reachable set at all k steps, remains = [RM1, RM2, ..., RMk], RMi = [X1, X2, ..., Xm]</span>
+
+    <span class="c1"># The algorithm works as follows:</span>
+    <span class="c1"># step: t = 0, X0, U = 0</span>
+    <span class="c1"># * strore X0 to a trace T &lt;-X0</span>
+    <span class="c1"># </span>
+    <span class="c1"># step:t = 1, X0, U = f(Y0) = f(CX0) = [U1, ..., Um] -&gt; [X1, ....,Xm]</span>
+    <span class="c1">#    * pop X0 from trace T: X0 &lt;- T[0] = T[t-1]</span>
+    <span class="c1">#    * get output feedback Y0 = CX0</span>
+    <span class="c1">#    * compute control output U = F(Y0) = [U1, ..., Um]</span>
+    <span class="c1">#    * get new state reachable set X1 = [X11, ..., X1m]</span>
+    <span class="c1">#    * store the first X11 to trace T: T &lt;- X11</span>
+    <span class="c1">#    * store the remaining sets in a remain RM1 = [X12, ...., X1m]</span>
+    <span class="c1">#    * store the remain RM1 to remains RMs: RMs &lt;- RM1</span>
+    <span class="c1"># step: t = 2:</span>
+    <span class="c1">#    * pop the newest reach set in trace T, X11&lt;- T[1] = T[t-1]</span>
+    <span class="c1">#    * get output feedback Y1 = CX11</span>
+    <span class="c1">#    * compute control output U = F(Y1) = [U1, ...., Un]</span>
+    <span class="c1">#    * get new state reachable set X2 = [X21, X22, ..., X2n]</span>
+    <span class="c1">#    * store the first X21 into trace T: T&lt;-X21</span>
+    <span class="c1">#    * store the remaining sets in a remain RM2 = [X22, ...., X2n]</span>
+    <span class="c1">#    * store the remain RM2 to remain RMs:  RMs &lt;- RM2 </span>
+    <span class="c1">#    .</span>
+    <span class="c1">#    .</span>
+    <span class="c1">#    .</span>
+    <span class="c1"># step: t = k:</span>
+    <span class="c1">#    * pop the newest reach set in trace T, X[k-1,1] &lt;- T[k-1]</span>
+    <span class="c1">#    * (substep k1) get output feedback Y[k-1] = CX[k-1,1]</span>
+    <span class="c1">#    * (substep k2) compute control output U = F(Y[k-1]) = [U1, ...., Up]</span>
+    <span class="c1">#    * (substep k3) get new state reachable set Xk = [Xk1, Xk2, ..., Xkp]</span>
+    <span class="c1">#    * (substep k4) get p copies of trace T: T1, T2, ... Tp</span>
+    <span class="c1">#    * (substep k5) store Xki into trace Ti, Ti&lt;-Xki  </span>
+    <span class="c1">#    * (substep k6) store all traces into traces Ts: Ts &lt;- [T1, T2, ..., Tp]</span>
+    <span class="c1">#    * we finish construct a partial reachable set trace here, i.e., T1, T2, ..., Tp</span>
+    <span class="c1">#    *** We can verify traces T1, ...., Tp and get one partial verification result here, and then ignore them</span>
+    <span class="c1">#    *** LOOP here:</span>
+    <span class="c1">#    *** get RM[k-1] from RMs, i.e., RM[k-1] &lt;- RMs[k-2]</span>
+    <span class="c1">#    *** if RM[k-1] is not empty,  </span>
+    <span class="c1">#    *** (substep k9) pop the next newest reach set, e.g, X[k-1,2] &lt;- RM[k-1]</span>
+    <span class="c1">#    *** (substep k10) replace the newest reach set in trace T, X[k-1,1] by X[k-1,2]</span>
+    <span class="c1">#    *** (substep k11) Recall substeps k1, k2, k3, k4, k5, k6</span>
+    <span class="c1">#    *** repeat substeps k9, k10, k11 until RM[k-1] empty</span>
+    <span class="c1">#    if length RM[k-1]== 0, i.e., RM[k-1] is empty,</span>
+    <span class="c1">#    *** pop RM[k-2] &lt;- RMs[k-3]</span>
+    <span class="c1">#    *** delete the 2 newest reach set2 in trace T, i.e., X[k-1, 1], X[k-2,1]</span>
+    <span class="c1">#    *** pop the next newest reach set X[k-2, 2]</span>
+    <span class="c1">#    *** repeat ...</span>
+    
+    
+    <span class="n">X0</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span><span class="p">)</span>
+    <span class="n">remains</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">X0</span><span class="p">])</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">p_ig</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">traces</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">remains</span><span class="p">)</span>  <span class="c1"># equal to the current considering time step</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">Ri</span> <span class="o">=</span> <span class="n">remains</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">break</span>
+        
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">Ri</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">Xi</span> <span class="o">=</span> <span class="n">Ri</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">T</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xi</span><span class="p">)</span>
+            <span class="n">Xi_plus_1</span><span class="p">,</span> <span class="n">pig_i</span> <span class="o">=</span> <span class="n">stepReach_DLNNCS_extended</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">Xi</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>
+            <span class="n">p_ig</span> <span class="o">=</span> <span class="n">p_ig</span> <span class="o">+</span> <span class="n">pig_i</span>
+            
+            <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">k</span><span class="p">:</span>
+                
+                <span class="k">for</span> <span class="n">Xj</span> <span class="ow">in</span> <span class="n">Xi_plus_1</span><span class="p">:</span>
+                    <span class="n">Tj</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+                    <span class="n">Tj</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xj</span><span class="p">)</span>
+                    <span class="n">traces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Tj</span><span class="p">)</span>
+                <span class="n">T</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">remains</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xi_plus_1</span><span class="p">)</span>
+                    
+        <span class="k">else</span><span class="p">:</span>
+            
+            <span class="n">remains</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">T</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># a trace share the same predicate constraint P(alpha) with the final reach set in the trace</span>
+    <span class="c1"># </span>
+
+    <span class="n">traces1</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">trace</span> <span class="ow">in</span> <span class="n">traces</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+        <span class="n">trace1</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="n">R</span> <span class="o">=</span> <span class="n">ProbStar</span><span class="p">(</span><span class="n">trace</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">trace</span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">trace</span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">trace</span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mu</span><span class="p">,</span> \
+                         <span class="n">trace</span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">Sig</span><span class="p">,</span> <span class="n">trace</span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">trace</span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+            <span class="n">trace1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+        <span class="n">traces1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trace1</span><span class="p">)</span>         
+    
+    <span class="k">return</span> <span class="n">traces1</span><span class="p">,</span> <span class="n">p_ig</span></div>
+
+
+
+
+<div class="viewcode-block" id="check_sat_on_trace2">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace2">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_sat_on_trace2</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="s1">'verify a temporal property on a single trace'</span>
+    <span class="c1"># Dung Tran: 1/14/2024</span>
+    <span class="c1"># under testing</span>
+
+    
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>      <span class="c1"># user-define spec</span>
+    <span class="n">trace</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>     <span class="c1"># ProbStar signal</span>
+    <span class="n">n_max</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>     <span class="c1"># maximum length of CDNF used for approximating probability of satisfaction</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Formula</span><span class="p">),</span> <span class="s1">'error: spec is not a Formula object'</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Transform spec to abstract dijunctive normal form (DNF)...'</span><span class="p">)</span>
+    <span class="n">DNF_spec</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">getDynamicFormula</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Length of abstract DNF_spec = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">DNF_spec</span><span class="o">.</span><span class="n">length</span><span class="p">))</span>
+    <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span> <span class="o">=</span> <span class="n">DNF_spec</span><span class="o">.</span><span class="n">evaluate2</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="n">n_max</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span></div>
+
+
+<div class="viewcode-block" id="check_sat_on_trace">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_sat_on_trace</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="s1">'verify a temporal property on a single trace'</span>
+    <span class="c1"># Dung Tran: 1/14/2024</span>
+
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>      <span class="c1"># user-define spec</span>
+    <span class="n">trace</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>     <span class="c1"># ProbStar signal</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Formula</span><span class="p">),</span> <span class="s1">'error: spec is not a Formula object'</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Transform spec to abstract dijunctive normal form (DNF)...'</span><span class="p">)</span>
+    <span class="n">DNF_spec</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">getDynamicFormula</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Length of abstract DNF_spec = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">DNF_spec</span><span class="o">.</span><span class="n">length</span><span class="p">))</span>
+    <span class="n">sat</span><span class="p">,</span> <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">DNF_spec</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span></div>
+
+
+<div class="viewcode-block" id="check_sat_on_trace_for_full_analysis">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace_for_full_analysis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_sat_on_trace_for_full_analysis</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="s1">'verify a temporal property on a single trace'</span>
+    <span class="c1"># Dung Tran: 1/14/2024</span>
+
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>      <span class="c1"># user-define spec</span>
+    <span class="n">trace</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>     <span class="c1"># ProbStar signal</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Formula</span><span class="p">),</span> <span class="s1">'error: spec is not a Formula object'</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Transform spec to abstract dijunctive normal form (DNF)...'</span><span class="p">)</span>
+    <span class="n">DNF_spec</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">getDynamicFormula</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Length of abstract DNF_spec = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">DNF_spec</span><span class="o">.</span><span class="n">length</span><span class="p">))</span>
+    <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">p_ig</span><span class="p">,</span> <span class="n">cdnf_sat</span><span class="p">,</span> <span class="n">cdnf_ig</span><span class="p">,</span> <span class="n">sat_trace</span> <span class="o">=</span> <span class="n">DNF_spec</span><span class="o">.</span><span class="n">evaluate_for_full_analysis</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">p_ig</span><span class="p">,</span> <span class="n">cdnf_sat</span><span class="p">,</span> <span class="n">cdnf_ig</span><span class="p">,</span> <span class="n">sat_trace</span></div>
+
+    
+
+<div class="viewcode-block" id="verify_temporal_specs_DLNNCS_with_timeOut">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_with_timeOut">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_temporal_specs_DLNNCS_with_timeOut</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">verifyPRM</span><span class="p">):</span>
+    <span class="s1">'verify temporal behaviors of DLNNCS'</span>
+    <span class="c1"># Dung Tran: 1/14/2024</span>
+    <span class="c1"># Note: this function somehow have poor performance compared to the one without timeOut</span>
+    <span class="c1"># Under testing</span>
+
+    <span class="n">Q</span> <span class="o">=</span> <span class="n">Queue</span><span class="p">()</span>
+       
+    <span class="k">def</span><span class="w"> </span><span class="nf">verify_temporal_specs</span><span class="p">():</span>
+        <span class="s1">'trick to kill verification process when timeOut'</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">NNCS</span><span class="p">),</span> <span class="s1">'error: ncs is not an NNCS object'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">verifyPRM</span><span class="p">,</span> <span class="n">VerifyPRM_NNCS</span><span class="p">),</span> <span class="s1">'error: verifyPRM is not a VerifyPRM_NNCS object'</span>
+
+        <span class="n">reachPRM</span> <span class="o">=</span> <span class="n">ReachPRM_NNCS</span><span class="p">()</span>
+        <span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="p">)</span>
+        <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numSteps</span><span class="p">)</span>
+        <span class="n">reachPRM</span><span class="o">.</span><span class="n">refInputs</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">refInputs</span><span class="p">)</span>
+        <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">pf</span><span class="p">)</span>
+        <span class="n">reachPRM</span><span class="o">.</span><span class="n">lpSolver</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">lpSolver</span><span class="p">)</span>
+        <span class="n">reachPRM</span><span class="o">.</span><span class="n">show</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">show</span><span class="p">)</span>
+        <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+
+        <span class="c1"># get traces using DFS algorithm</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Get ProbStar traces using DFS-reachability algorithm...'</span><span class="p">)</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">traces</span><span class="p">,</span> <span class="n">p_ig</span> <span class="o">=</span> <span class="n">reachDFS_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="o">.</span><span class="n">controller</span><span class="p">,</span> <span class="n">ncs</span><span class="o">.</span><span class="n">plant</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">reachTime</span> <span class="o">=</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>  <span class="c1"># reachability time in seconds</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Total ProbStar traces: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)))</span>
+
+        <span class="n">DNF_transform_time</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># get abstract DNF</span>
+        <span class="c1"># get temporal specifications</span>
+        <span class="n">specs</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">temporalSpecs</span>
+
+        <span class="k">if</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Verifying traces against temporal specification ...'</span><span class="p">)</span>
+        <span class="c1"># verify temporal specifications</span>
+        <span class="n">p_SAT</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">checking_time</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># get checking time</span>
+        <span class="n">verifyTime</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># total verification time</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">specs</span><span class="p">)):</span>
+            <span class="n">spec</span> <span class="o">=</span> <span class="n">specs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+            <span class="n">p_sat</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)):</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'Verifying trace </span><span class="si">{}</span><span class="s1"> against spec </span><span class="si">{}</span><span class="s1">...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+                    <span class="n">trace</span> <span class="o">=</span> <span class="n">traces</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                    <span class="n">p_sat1</span> <span class="o">=</span> <span class="n">check_sat_on_trace</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">trace</span><span class="p">,</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">computeProbMethod</span><span class="p">)</span>
+                    <span class="n">p_sat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_sat1</span><span class="p">)</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">rs</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">check_sat_on_trace</span><span class="p">,</span> <span class="nb">zip</span><span class="p">([</span><span class="n">spec</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">),</span> <span class="n">traces</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">rs1</span> <span class="ow">in</span> <span class="n">rs</span><span class="p">:</span>
+                    <span class="n">p_sat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+            <span class="k">if</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">computeProbMethod</span> <span class="o">==</span> <span class="s1">'exact'</span><span class="p">:</span>
+                <span class="n">p</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p_sat</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">p</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">p_sat</span><span class="p">)</span>
+
+            <span class="n">p_SAT</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+            <span class="n">ct</span> <span class="o">=</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>
+
+            <span class="n">checking_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span>
+            <span class="n">verifyTime</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span> <span class="o">+</span> <span class="n">reachTime</span><span class="p">)</span>
+
+        <span class="n">Q</span><span class="o">.</span><span class="n">put</span><span class="p">([</span><span class="n">traces</span><span class="p">,</span> <span class="n">p_SAT</span><span class="p">,</span> <span class="n">reachTime</span><span class="p">,</span> <span class="n">checking_time</span><span class="p">,</span> <span class="n">verifyTime</span><span class="p">])</span>
+       
+        <span class="c1"># end of internal function</span>
+    
+    <span class="n">p1</span> <span class="o">=</span> <span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span> <span class="n">verify_temporal_specs</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'verify_temoral_specs'</span><span class="p">)</span>
+    <span class="n">p1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="n">p1</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">timeOut</span><span class="p">)</span>
+    <span class="n">p1</span><span class="o">.</span><span class="n">terminate</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">p1</span><span class="o">.</span><span class="n">exitcode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Verification process reach timeouts = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">timeOut</span><span class="p">))</span>
+        <span class="n">traces</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p_SAT</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">reachTime</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">checking_time</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">verifyTime</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Verificaion is done successfully!'</span><span class="p">)</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">Q</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+        <span class="n">traces</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">p_SAT</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">reachTime</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">checking_time</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        <span class="n">verifyTime</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">traces</span><span class="p">,</span> <span class="n">p_SAT</span><span class="p">,</span> <span class="n">reachTime</span><span class="p">,</span> <span class="n">checking_time</span><span class="p">,</span> <span class="n">verifyTime</span></div>
+
+    
+
+<div class="viewcode-block" id="verify_temporal_specs_DLNNCS">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_temporal_specs_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">verifyPRM</span><span class="p">):</span>
+    <span class="s1">'verify temporal behaviors of DLNNCS'</span>
+    <span class="c1"># Dung Tran: 1/14/2024, update 7/4/2024</span>
+
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">NNCS</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">AEBS_NNCS</span><span class="p">),</span> <span class="s1">'error: ncs is not an NNCS object'</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">verifyPRM</span><span class="p">,</span> <span class="n">VerifyPRM_NNCS</span><span class="p">),</span> <span class="s1">'error: verifyPRM is not a VerifyPRM_NNCS object'</span>
+
+    <span class="n">reachPRM</span> <span class="o">=</span> <span class="n">ReachPRM_NNCS</span><span class="p">()</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numSteps</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">refInputs</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">refInputs</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">pf</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">lpSolver</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">lpSolver</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">show</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">show</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+    
+
+    <span class="c1"># get traces using DFS algorithm</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Get ProbStar traces using DFS-reachability algorithm...'</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">traces</span><span class="p">,</span> <span class="n">p_ig0</span> <span class="o">=</span> <span class="n">reachDFS_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">reachTime</span> <span class="o">=</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>  <span class="c1"># reachability time in seconds</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Total ProbStar traces: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)))</span>
+
+    <span class="n">DNF_transform_time</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># get abstract DNF</span>
+    <span class="c1"># get temporal specifications</span>
+    <span class="n">specs</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">temporalSpecs</span>
+    
+
+    <span class="k">if</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Verifying traces against temporal specification ...'</span><span class="p">)</span>
+    <span class="c1"># verify temporal specifications</span>
+    <span class="n">p_SAT</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">checking_time</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># get checking time</span>
+    <span class="n">verifyTime</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># total verification time</span>
+    <span class="n">p_SAT_MIN</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">p_SAT_MAX</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">p_input</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">specs</span><span class="p">)):</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="n">specs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">p_sat_min</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p_sat_max</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p_ig</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)):</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Verifying trace </span><span class="si">{}</span><span class="s1"> against spec </span><span class="si">{}</span><span class="s1">...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+                <span class="n">trace</span> <span class="o">=</span> <span class="n">traces</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span> <span class="o">=</span> <span class="n">check_sat_on_trace</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">trace</span><span class="p">)</span>
+                <span class="n">p_sat_max</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_max</span><span class="p">)</span>
+                <span class="n">p_sat_min</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_min</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+             <span class="n">RS</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">check_sat_on_trace</span><span class="p">,</span> <span class="nb">zip</span><span class="p">([</span><span class="n">spec</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">),</span> <span class="n">traces</span><span class="p">))</span>
+             <span class="k">for</span> <span class="n">S</span> <span class="ow">in</span> <span class="n">RS</span><span class="p">:</span>
+                 <span class="n">p_sat_max</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                 <span class="n">p_sat_min</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+             
+        
+        <span class="n">p_SAT_MAX</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">))</span>   <span class="c1"># give the upperbound of probability of satisfaction</span>
+        <span class="n">p_SAT_MIN</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_min</span><span class="p">),</span> <span class="n">p_input</span><span class="p">))</span>       <span class="c1"># give the lower bound of probability of satisfaction</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">ct</span> <span class="o">=</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>
+
+        <span class="n">checking_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span>
+        <span class="n">verifyTime</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span> <span class="o">+</span> <span class="n">reachTime</span><span class="p">)</span>
+
+   
+    <span class="k">return</span> <span class="n">traces</span><span class="p">,</span> <span class="n">p_SAT_MAX</span><span class="p">,</span> <span class="n">p_SAT_MIN</span><span class="p">,</span> <span class="n">reachTime</span><span class="p">,</span> <span class="n">checking_time</span><span class="p">,</span> <span class="n">verifyTime</span></div>
+
+    
+
+<div class="viewcode-block" id="verify_temporal_specs_DLNNCS_for_full_analysis">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_temporal_specs_DLNNCS_for_full_analysis</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">verifyPRM</span><span class="p">):</span>
+    <span class="s1">'verify temporal behaviors of DLNNCS'</span>
+    <span class="c1"># Dung Tran: 1/14/2024, updated 7/4/2024</span>
+    <span class="c1"># more analysis can be done using this verification function</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">NNCS</span><span class="p">),</span> <span class="s1">'error: ncs is not an NNCS object'</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">verifyPRM</span><span class="p">,</span> <span class="n">VerifyPRM_NNCS</span><span class="p">),</span> <span class="s1">'error: verifyPRM is not a VerifyPRM_NNCS object'</span>
+
+    <span class="n">reachPRM</span> <span class="o">=</span> <span class="n">ReachPRM_NNCS</span><span class="p">()</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numSteps</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">refInputs</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">refInputs</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">pf</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">lpSolver</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">lpSolver</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">show</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">show</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+
+    <span class="c1"># get traces using DFS algorithm</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Get ProbStar traces using DFS-reachability algorithm...'</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">traces</span><span class="p">,</span> <span class="n">p_ig0</span> <span class="o">=</span> <span class="n">reachDFS_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">reachTime</span> <span class="o">=</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>  <span class="c1"># reachability time in seconds</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Total ProbStar traces: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)))</span>
+
+    <span class="n">DNF_transform_time</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># get abstract DNF</span>
+    <span class="c1"># get temporal specifications</span>
+    <span class="n">specs</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">temporalSpecs</span>
+
+    <span class="k">if</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Verifying traces against temporal specification ...'</span><span class="p">)</span>
+    <span class="c1"># verify temporal specifications</span>
+    <span class="n">p_SAT</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">checking_time</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># get checking time</span>
+    <span class="n">verifyTime</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># total verification time</span>
+    <span class="n">p_SAT_MIN</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">p_SAT_MAX</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">CDNF_SAT</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">CDNF_IG</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">p_IG</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">SAT_traces</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">conservativeness</span><span class="o">=</span> <span class="p">[]</span> <span class="c1"># conservativeness of verification result in percentage (pmax - pmin)/pmax</span>
+    <span class="n">constitution</span> <span class="o">=</span> <span class="p">[]</span>    <span class="c1"># the constitution of ignored trace in estimating the pmax</span>
+    <span class="n">p_input</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span>
+    <span class="c1"># if constitution = 0 -&gt; pmax is p_exact</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">specs</span><span class="p">)):</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="n">specs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">p_sat_min</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p_sat_max</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p_ig</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">cdnf_sat</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">cdnf_ig</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">conserv</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">constit</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">sat_trace</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)):</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Verifying trace </span><span class="si">{}</span><span class="s1"> against spec </span><span class="si">{}</span><span class="s1">...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+                <span class="n">trace</span> <span class="o">=</span> <span class="n">traces</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">p_ig1</span><span class="p">,</span> <span class="n">cdnf_sat1</span><span class="p">,</span> <span class="n">cdnf_ig1</span><span class="p">,</span> <span class="n">sat_trace1</span> <span class="o">=</span> <span class="n">check_sat_on_trace_for_full_analysis</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">trace</span><span class="p">)</span>
+                <span class="n">p_sat_max</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_max</span><span class="p">)</span>
+                <span class="n">p_sat_min</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_min</span><span class="p">)</span>
+                <span class="n">p_ig</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_ig1</span><span class="p">)</span>
+                <span class="n">cdnf_sat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cdnf_sat1</span><span class="p">)</span>
+                <span class="n">cdnf_ig</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cdnf_ig1</span><span class="p">)</span>
+                <span class="n">sat_trace</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sat_trace1</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+             <span class="n">RS</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">check_sat_on_trace_for_full_analysis</span><span class="p">,</span> <span class="nb">zip</span><span class="p">([</span><span class="n">spec</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">),</span> <span class="n">traces</span><span class="p">))</span>
+             <span class="k">for</span> <span class="n">S</span> <span class="ow">in</span> <span class="n">RS</span><span class="p">:</span>
+                 <span class="n">p_sat_max</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                 <span class="n">p_sat_min</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+                 <span class="n">p_ig</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+                 <span class="n">cdnf_sat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+                 <span class="n">cdnf_ig</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+                 <span class="n">sat_trace</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+        
+        <span class="n">p_SAT_MAX</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">))</span>   <span class="c1"># give the upperbound of probability of satisfaction</span>
+        <span class="n">p_SAT_MIN</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_min</span><span class="p">),</span> <span class="n">p_input</span><span class="p">))</span> <span class="c1"># give the lower bound of probability of satisfaction</span>
+        <span class="n">p_IG</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_ig</span><span class="p">)</span>
+        <span class="n">CDNF_SAT</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cdnf_sat</span><span class="p">)</span>
+        <span class="n">CDNF_IG</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cdnf_ig</span><span class="p">)</span>
+        <span class="n">sat_trace_short</span> <span class="o">=</span> <span class="p">[</span><span class="n">ele</span> <span class="k">for</span> <span class="n">ele</span> <span class="ow">in</span> <span class="n">sat_trace</span> <span class="k">if</span> <span class="n">ele</span> <span class="o">!=</span> <span class="p">[]]</span>
+        <span class="n">SAT_traces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sat_trace_short</span><span class="p">)</span>
+
+
+        <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">conserv1</span> <span class="o">=</span> <span class="mi">100</span><span class="o">*</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_min</span><span class="p">),</span> <span class="n">p_input</span><span class="p">))</span><span class="o">/</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">))</span>
+            <span class="n">constit1</span> <span class="o">=</span> <span class="mi">100</span><span class="o">*</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_ig</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">conserv1</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">constit1</span> <span class="o">=</span> <span class="mf">0.0</span>
+            
+        <span class="n">conservativeness</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">conserv1</span><span class="p">)</span>
+        <span class="n">constitution</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">constit1</span><span class="p">)</span>
+        
+        <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">ct</span> <span class="o">=</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>
+
+        <span class="n">checking_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span>
+        <span class="n">verifyTime</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span> <span class="o">+</span> <span class="n">reachTime</span><span class="p">)</span>
+
+        
+   
+    <span class="k">return</span> <span class="n">traces</span><span class="p">,</span> <span class="n">p_SAT_MAX</span><span class="p">,</span> <span class="n">p_SAT_MIN</span><span class="p">,</span> <span class="n">reachTime</span><span class="p">,</span> <span class="n">checking_time</span><span class="p">,</span> \
+        <span class="n">verifyTime</span><span class="p">,</span> <span class="n">p_IG</span><span class="p">,</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">CDNF_SAT</span><span class="p">,</span> <span class="n">CDNF_IG</span><span class="p">,</span> <span class="n">conservativeness</span><span class="p">,</span> <span class="n">constitution</span><span class="p">,</span> <span class="n">SAT_traces</span></div>
+
+    
+<div class="viewcode-block" id="verify_temporal_specs_DLNNCS_for_full_analysis2">
+<a class="viewcode-back" href="../../../api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis2">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_temporal_specs_DLNNCS_for_full_analysis2</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">verifyPRM</span><span class="p">):</span>
+    <span class="s1">'verify temporal behaviors of DLNNCS'</span>
+    <span class="c1"># Dung Tran: 1/14/2024, newest updated, 7/8/2024</span>
+    <span class="c1"># more analysis can be done using this verification function</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">NNCS</span><span class="p">),</span> <span class="s1">'error: ncs is not an NNCS object'</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">verifyPRM</span><span class="p">,</span> <span class="n">VerifyPRM_NNCS</span><span class="p">),</span> <span class="s1">'error: verifyPRM is not a VerifyPRM_NNCS object'</span>
+
+    <span class="n">reachPRM</span> <span class="o">=</span> <span class="n">ReachPRM_NNCS</span><span class="p">()</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">initSet</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">numSteps</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numSteps</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">refInputs</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">refInputs</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">filterProb</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">pf</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">lpSolver</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">lpSolver</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">show</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">show</span><span class="p">)</span>
+    <span class="n">reachPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+
+    <span class="n">MaxLengthCDNF</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">MaxLengthCDNF</span>
+    
+    <span class="c1"># get traces using DFS algorithm</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Get ProbStar traces using DFS-reachability algorithm...'</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">traces</span><span class="p">,</span> <span class="n">p_ig0</span> <span class="o">=</span> <span class="n">reachDFS_DLNNCS</span><span class="p">(</span><span class="n">ncs</span><span class="p">,</span> <span class="n">reachPRM</span><span class="p">)</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">reachTime</span> <span class="o">=</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>  <span class="c1"># reachability time in seconds</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Total ProbStar traces: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)))</span>
+
+    <span class="n">DNF_transform_time</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># get abstract DNF</span>
+    <span class="c1"># get temporal specifications</span>
+    <span class="n">specs</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">temporalSpecs</span>
+
+    <span class="k">if</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">verifyPRM</span><span class="o">.</span><span class="n">numCores</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Verifying traces against temporal specification ...'</span><span class="p">)</span>
+    <span class="c1"># verify temporal specifications</span>
+    <span class="n">p_SAT</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">checking_time</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># get checking time</span>
+    <span class="n">verifyTime</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># total verification time</span>
+    <span class="n">p_SAT_MIN</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">p_SAT_MAX</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">CDNF_SAT</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">CDNF_approx</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># number of traces whose satisfaction probability is approximated due to large CDNF</span>
+    <span class="n">SAT_traces</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">conservativeness</span><span class="o">=</span> <span class="p">[]</span> <span class="c1"># conservativeness of verification result in percentage (pmax - pmin)/pmax</span>
+    <span class="n">constitution</span> <span class="o">=</span> <span class="p">[]</span>    <span class="c1"># the constitution of ignored trace in estimating the pmax</span>
+    <span class="n">p_input</span> <span class="o">=</span> <span class="n">verifyPRM</span><span class="o">.</span><span class="n">initSet</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span>
+    <span class="c1"># if constitution = 0 -&gt; pmax is p_exact</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">specs</span><span class="p">)):</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="n">specs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">p_sat_min</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p_sat_max</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">n_approx</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">cdnf_sat</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">conserv</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">constit</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">sat_trace</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)):</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Verifying trace </span><span class="si">{}</span><span class="s1"> against spec </span><span class="si">{}</span><span class="s1">...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+                <span class="n">trace</span> <span class="o">=</span> <span class="n">traces</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">p_appox</span><span class="p">,</span> <span class="n">cdnf_sat1</span><span class="p">,</span> <span class="n">sat_trace1</span> <span class="o">=</span> <span class="n">check_sat_on_trace_for_full_analysis2</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">trace</span><span class="p">)</span>
+                <span class="n">p_sat_max</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_max</span><span class="p">)</span>
+                <span class="n">p_sat_min</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_min</span><span class="p">)</span>
+                <span class="n">n_approx</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p_approx</span><span class="p">)</span>
+                <span class="n">cdnf_sat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cdnf_sat1</span><span class="p">)</span>
+                <span class="n">sat_trace</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sat_trace1</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+             <span class="n">RS</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">check_sat_on_trace_for_full_analysis2</span><span class="p">,</span> <span class="nb">zip</span><span class="p">([</span><span class="n">spec</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">),</span> <span class="n">traces</span><span class="p">,</span> <span class="p">[</span><span class="n">MaxLengthCDNF</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)))</span>
+             <span class="k">for</span> <span class="n">S</span> <span class="ow">in</span> <span class="n">RS</span><span class="p">:</span>
+                 <span class="n">p_sat_max</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                 <span class="n">p_sat_min</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+                 <span class="n">p_approx</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+                 <span class="n">cdnf_sat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+                 <span class="n">sat_trace</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+        
+        <span class="n">p_SAT_MAX</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">))</span>   <span class="c1"># give the upperbound of probability of satisfaction</span>
+        <span class="n">p_SAT_MIN</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_min</span><span class="p">),</span> <span class="n">p_input</span><span class="p">))</span> <span class="c1"># give the lower bound of probability of satisfaction</span>
+        <span class="n">CDNF_approx</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n_approx</span><span class="p">)</span>
+        <span class="n">CDNF_SAT</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cdnf_sat</span><span class="p">)</span>
+        
+        <span class="n">sat_trace_short</span> <span class="o">=</span> <span class="p">[</span><span class="n">ele</span> <span class="k">for</span> <span class="n">ele</span> <span class="ow">in</span> <span class="n">sat_trace</span> <span class="k">if</span> <span class="n">ele</span> <span class="o">!=</span> <span class="p">[]]</span>
+        <span class="n">SAT_traces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sat_trace_short</span><span class="p">)</span>
+
+
+        <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">conserv1</span> <span class="o">=</span> <span class="mi">100</span><span class="o">*</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_min</span><span class="p">),</span> <span class="n">p_input</span><span class="p">))</span><span class="o">/</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">))</span>
+            <span class="n">constit1</span> <span class="o">=</span> <span class="mi">100</span><span class="o">*</span><span class="n">p_ig0</span><span class="o">/</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p_sat_max</span><span class="p">)</span> <span class="o">+</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">p_input</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">conserv1</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">constit1</span> <span class="o">=</span> <span class="mf">0.0</span>
+            
+        <span class="n">conservativeness</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">conserv1</span><span class="p">)</span>
+        <span class="n">constitution</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">constit1</span><span class="p">)</span>
+        
+        <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">ct</span> <span class="o">=</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>
+
+        <span class="n">checking_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span>
+        <span class="n">verifyTime</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span> <span class="o">+</span> <span class="n">reachTime</span><span class="p">)</span>
+
+        
+   
+    <span class="k">return</span> <span class="n">traces</span><span class="p">,</span> <span class="n">p_SAT_MAX</span><span class="p">,</span> <span class="n">p_SAT_MIN</span><span class="p">,</span> <span class="n">reachTime</span><span class="p">,</span> <span class="n">checking_time</span><span class="p">,</span> \
+        <span class="n">verifyTime</span><span class="p">,</span> <span class="n">p_ig0</span><span class="p">,</span> <span class="n">CDNF_SAT</span><span class="p">,</span> <span class="n">CDNF_approx</span><span class="p">,</span> <span class="n">conservativeness</span><span class="p">,</span> <span class="n">constitution</span><span class="p">,</span> <span class="n">SAT_traces</span></div>
+
+    
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

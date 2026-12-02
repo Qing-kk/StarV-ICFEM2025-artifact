@@ -1,0 +1,384 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.layer.FullyConnectedLayer &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.layer.FullyConnectedLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.layer.FullyConnectedLayer</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">Fully Connected Layer Class</span>
+<span class="sd">Sung Woo Choi, 07/06/2023</span>
+<span class="sd">Update: 12/01/2026 (merged the legacy ``fullyConnectedLayer`` class into this</span>
+<span class="sd">module; the former ``StarV/layer/fullyConnectedLayer.py`` differed from this</span>
+<span class="sd">file only by the capitalisation of its name, which breaks installation on</span>
+<span class="sd">case-insensitive file systems such as Windows/macOS and on archives extracted</span>
+<span class="sd">there.)</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+
+<div class="viewcode-block" id="FullyConnectedLayer">
+<a class="viewcode-back" href="../../../api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FullyConnectedLayer</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" FullyConnectedLayer class</span>
+
+<span class="sd">        properties: </span>
+<span class="sd">            @W: weight matrix</span>
+<span class="sd">            @b: bias vector</span>
+<span class="sd">        methods:</span>
+<span class="sd">            @evaluate: evaluate method</span>
+<span class="sd">            @reach: reach method</span>
+<span class="sd">            @rand: random generate a FullyConnectedLayer</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float64'</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">W</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">layer</span>
+
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">):</span>
+            <span class="n">W</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unsupported neural network module'</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">or</span> <span class="n">W</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'error: weight matrix should be a numpy array or None but received </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">W</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">or</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'error: bias vector should be a numpy array or None but received </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+        
+        <span class="k">if</span> <span class="n">W</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="n">W</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="sa">f</span><span class="s1">'error: inconsistent dimension between weight matrix </span><span class="si">{</span><span class="n">W</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1"> and bias vector </span><span class="si">{</span><span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">'</span>
+        
+        <span class="k">if</span> <span class="n">W</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">W</span> <span class="o">=</span> <span class="n">W</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">W</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">=</span> <span class="n">b</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">W</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Layer type: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Weight matrix: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">W</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Bias vector: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Input dimension: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Output dimension: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
+
+<div class="viewcode-block" id="FullyConnectedLayer.info">
+<a class="viewcode-back" href="../../../api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.info">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FullyConnectedLayer.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.evaluate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""evaluation on an input vector/array x"""</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="sa">f</span><span class="s1">'error: input vector should be a numpy array but received </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+        <span class="k">assert</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> \
+            <span class="sa">f</span><span class="s1">'error: inconsistent dimension between the mapping variables </span><span class="si">{</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span><span class="p">)</span><span class="si">}</span><span class="s1"> and input vector </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">'</span>
+        
+        <span class="n">W</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">W</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span>
+
+        <span class="k">if</span> <span class="n">W</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span> 
+            <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+        
+        <span class="k">elif</span> <span class="n">W</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+			<span class="c1">#if x.shape[:2] == self.W.shape[:2]:</span>
+            <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">W</span><span class="o">.</span><span class="n">ndim</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">W</span> <span class="o">*</span> <span class="n">x</span> 
+        
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">ndim</span><span class="o">-</span><span class="n">b</span><span class="o">.</span><span class="n">ndim</span><span class="p">)</span><span class="o">+</span><span class="n">b</span><span class="o">.</span><span class="n">ndim</span><span class="p">))</span>
+            
+            <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span>
+        
+            
+        <span class="k">return</span> <span class="n">x</span></div>
+
+        
+
+<div class="viewcode-block" id="FullyConnectedLayer.rand">
+<a class="viewcode-back" href="../../../api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.rand">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rand</span><span class="p">(</span><span class="n">in_dim</span><span class="p">,</span> <span class="n">out_dim</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Random generate a FullyConnectedLayer"""</span>
+
+        <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">FullyConnectedLayer</span><span class="p">(</span><span class="n">layer</span><span class="o">=</span><span class="p">[</span><span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="FullyConnectedLayer.reachExactSingleInput">
+<a class="viewcode-back" href="../../../api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.reachExactSingleInput">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachExactSingleInput</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">In</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">In</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">W</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">)</span></div>
+
+        
+<div class="viewcode-block" id="FullyConnectedLayer.reach">
+<a class="viewcode-back" href="../../../api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.reach">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputSet</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""main reachability method</span>
+<span class="sd">           Args:</span>
+<span class="sd">               @inputSet: a list of input set (Star, ProbStar, or SparseStar)</span>
+<span class="sd">               @pool: parallel pool: None or multiprocessing.pool.Pool</span>
+<span class="sd">               @RF: relaxation factor</span>
+<span class="sd">               @DR: depth reduction; maximum depth allowed for predicate variables</span>
+<span class="sd">               </span>
+<span class="sd">            Return: </span>
+<span class="sd">               @R: a list of reachable set</span>
+<span class="sd">            Unused inputs: method, lp_solver, RF (relaxation factor), DR (depth reduction)</span>
+
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputSet</span><span class="p">)):</span>
+                    <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">(</span><span class="n">inputSet</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">pool</span><span class="o">.</span><span class="n">Pool</span><span class="p">):</span>
+                <span class="n">S</span> <span class="o">=</span> <span class="n">S</span> <span class="o">+</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">,</span> <span class="n">inputSet</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown/unsupport pool type'</span><span class="p">)</span>         
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">(</span><span class="n">inputSet</span><span class="p">)</span>
+                
+        <span class="k">return</span> <span class="n">S</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="fullyConnectedLayer">
+<a class="viewcode-back" href="../../../api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.fullyConnectedLayer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">fullyConnectedLayer</span><span class="p">(</span><span class="n">FullyConnectedLayer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Legacy fully connected layer (Dung Tran, 9/9/2022).</span>
+
+<span class="sd">    This class keeps the original ``fullyConnectedLayer(W, b)`` constructor</span>
+<span class="sd">    signature so that older models, loaders and tests keep working.  It is a</span>
+<span class="sd">    thin subclass of :class:`FullyConnectedLayer`; both classes implement the</span>
+<span class="sd">    same affine map ``y = W x + b`` and the same ``reach`` method.</span>
+
+<span class="sd">    properties:</span>
+<span class="sd">        @W: weight matrix (numpy array, out_dim x in_dim)</span>
+<span class="sd">        @b: bias vector (numpy array, out_dim)</span>
+<span class="sd">    methods:</span>
+<span class="sd">        @evaluate: evaluate method</span>
+<span class="sd">        @reach: reach method</span>
+<span class="sd">        @rand: random generate a fullyConnectedLayer</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float64'</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s1">'error: weight matrix should be a numpy array'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s1">'error: bias vector should be a numpy array'</span>
+        <span class="k">assert</span> <span class="n">W</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'error: inconsistent dimension between weight matrix and bias vector'</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">layer</span><span class="o">=</span><span class="p">[</span><span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+<div class="viewcode-block" id="fullyConnectedLayer.rand">
+<a class="viewcode-back" href="../../../api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.fullyConnectedLayer.rand">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rand</span><span class="p">(</span><span class="n">in_dim</span><span class="p">,</span> <span class="n">out_dim</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Random generate a fullyConnectedLayer"""</span>
+        <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">fullyConnectedLayer</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

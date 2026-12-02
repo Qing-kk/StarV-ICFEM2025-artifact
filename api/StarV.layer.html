@@ -1,0 +1,477 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.layer package &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="StarV.layer.AvgPool2DLayer module" href="StarV.layer.AvgPool2DLayer.html" />
+    <link rel="prev" title="StarV.fun.tansig module" href="StarV.fun.tansig.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="StarV.html">StarV package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="StarV.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API reference</a></li>
+          <li class="breadcrumb-item"><a href="StarV.html">StarV package</a></li>
+      <li class="breadcrumb-item active">StarV.layer package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/StarV.layer.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-StarV.layer">
+<span id="starv-layer-package"></span><h1>StarV.layer package<a class="headerlink" href="#module-StarV.layer" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html">StarV.layer.AvgPool2DLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.info"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_coo"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.pad_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_csr_via_coo"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.pad_csr_via_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_csr"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.pad_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.add_zero_padding"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.add_zero_padding()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.get_output_size"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.get_output_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.get_output_size_sparse"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.get_output_size_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_pytorch"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.avgpool2d_pytorch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_basic"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.avgpool2d_basic()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.avgpool2d()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_sparse"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.avgpool2d_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_coo"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.favgpool2d_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_coo2"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.favgpool2d_coo2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_csr"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.favgpool2d_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_csr2"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.favgpool2d_csr2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.reachExactSingleInput"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.reachExactSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.reach"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer.reach()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html">StarV.layer.BatchNorm2DLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.info"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.batchnorm2d_pytorch"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.batchnorm2d_pytorch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.batchnorm2d"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.batchnorm2d()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.batchnorm2d_basis_matrix"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.batchnorm2d_basis_matrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.batchnorm2d_sparse"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.batchnorm2d_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.fbatchnorm2d_coo"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.fbatchnorm2d_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.fbatchnorm2d_csr"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.fbatchnorm2d_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.reachExactSingleInput"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.reachExactSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.reach"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer.reach()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.ConcatenateLayer.html">StarV.layer.ConcatenateLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.ConcatenateLayer.html#StarV.layer.ConcatenateLayer.ConcatenateLayer"><code class="docutils literal notranslate"><span class="pre">ConcatenateLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConcatenateLayer.html#StarV.layer.ConcatenateLayer.ConcatenateLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">ConcatenateLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConcatenateLayer.html#StarV.layer.ConcatenateLayer.ConcatenateLayer.reach"><code class="docutils literal notranslate"><span class="pre">ConcatenateLayer.reach()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.Conv2DLayer.html">StarV.layer.Conv2DLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.info"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.rand"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.rand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.pad_coo"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.pad_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.pad_csr_via_coo"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.pad_csr_via_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.pad_csr"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.pad_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.add_zero_padding"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.add_zero_padding()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.add_zero_padding_old"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.add_zero_padding_old()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.get_output_size"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.get_output_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.get_output_size_sparse"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.get_output_size_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_pytorch"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.conv2d_pytorch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_basic"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.conv2d_basic()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_vec"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.conv2d_vec()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.conv2d()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_sparse"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.conv2d_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_sparse2d_as4d"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.conv2d_sparse2d_as4d()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_coo"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.fconv2d_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_coo_co_loop"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.fconv2d_coo_co_loop()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_coo_co_loop2"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.fconv2d_coo_co_loop2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_csr"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.fconv2d_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_csr_co_loop"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.fconv2d_csr_co_loop()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_csr_co_loop2"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.fconv2d_csr_co_loop2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.reachSingleInput"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.reachSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.reach"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.get_convolved_output_size_sparse"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.get_convolved_output_size_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.add_zero_padding_sparse"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.add_zero_padding_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_basic_channel_first"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.conv2d_basic_channel_first()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_vec_channel_first"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.conv2d_vec_channel_first()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.add_zero_padding_channel_first"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer.add_zero_padding_channel_first()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html">StarV.layer.ConvTranspose2DLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.apply_padding"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.apply_padding()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.apply_padding_sparse"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.apply_padding_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.pad_coo"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.pad_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.pad_csr_via_coo"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.pad_csr_via_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.pad_csr"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.pad_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.get_output_size"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.get_output_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.get_output_size_sparse"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.get_output_size_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.convtrans2d_pytorch"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.convtrans2d_pytorch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.convtrans2d"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.convtrans2d()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_coo"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.fconvtrans2d_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_csr"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.fconvtrans2d_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_coo_co_loop"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.fconvtrans2d_coo_co_loop()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_coo_co_loop2"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.fconvtrans2d_coo_co_loop2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_csr_co_loop"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.fconvtrans2d_csr_co_loop()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_csr_co_loop2"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.fconvtrans2d_csr_co_loop2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.reachSingleInput"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.reachSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.reach"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer.reach()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.FlattenLayer.html">StarV.layer.FlattenLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer"><code class="docutils literal notranslate"><span class="pre">FlattenLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">FlattenLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer.reachSingleInput"><code class="docutils literal notranslate"><span class="pre">FlattenLayer.reachSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer.reach"><code class="docutils literal notranslate"><span class="pre">FlattenLayer.reach()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html">StarV.layer.FullyConnectedLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer"><code class="docutils literal notranslate"><span class="pre">FullyConnectedLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.info"><code class="docutils literal notranslate"><span class="pre">FullyConnectedLayer.info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">FullyConnectedLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.rand"><code class="docutils literal notranslate"><span class="pre">FullyConnectedLayer.rand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.reachExactSingleInput"><code class="docutils literal notranslate"><span class="pre">FullyConnectedLayer.reachExactSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.reach"><code class="docutils literal notranslate"><span class="pre">FullyConnectedLayer.reach()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.fullyConnectedLayer"><code class="docutils literal notranslate"><span class="pre">fullyConnectedLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.fullyConnectedLayer.rand"><code class="docutils literal notranslate"><span class="pre">fullyConnectedLayer.rand()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.GRULayer.html">StarV.layer.GRULayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer"><code class="docutils literal notranslate"><span class="pre">GRULayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.info"><code class="docutils literal notranslate"><span class="pre">GRULayer.info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.evaluate"><code class="docutils literal notranslate"><span class="pre">GRULayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.reachApprox"><code class="docutils literal notranslate"><span class="pre">GRULayer.reachApprox()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.reachApprox_identity"><code class="docutils literal notranslate"><span class="pre">GRULayer.reachApprox_identity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.reach_identity"><code class="docutils literal notranslate"><span class="pre">GRULayer.reach_identity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.reach"><code class="docutils literal notranslate"><span class="pre">GRULayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.rand"><code class="docutils literal notranslate"><span class="pre">GRULayer.rand()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.GRULayer_single.html">StarV.layer.GRULayer_single module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer"><code class="docutils literal notranslate"><span class="pre">GRULayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer.evaluate"><code class="docutils literal notranslate"><span class="pre">GRULayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer.reach"><code class="docutils literal notranslate"><span class="pre">GRULayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer.get_weights"><code class="docutils literal notranslate"><span class="pre">GRULayer.get_weights()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer.rand"><code class="docutils literal notranslate"><span class="pre">GRULayer.rand()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.LSTMLayer.html">StarV.layer.LSTMLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer"><code class="docutils literal notranslate"><span class="pre">LSTMLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.info"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reachApprox_identity"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.reachApprox_identity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reachApprox"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.reachApprox()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reach_identity"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.reach_identity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reach"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.rand"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.rand()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.LSTMLayer_single.html">StarV.layer.LSTMLayer_single module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single"><code class="docutils literal notranslate"><span class="pre">LSTMLayer_single</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single.evaluate"><code class="docutils literal notranslate"><span class="pre">LSTMLayer_single.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single.reach"><code class="docutils literal notranslate"><span class="pre">LSTMLayer_single.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single.get_weights"><code class="docutils literal notranslate"><span class="pre">LSTMLayer_single.get_weights()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single.rand"><code class="docutils literal notranslate"><span class="pre">LSTMLayer_single.rand()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.LeakyReLULayer.html">StarV.layer.LeakyReLULayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer"><code class="docutils literal notranslate"><span class="pre">LeakyReLULayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer.evaluate"><code class="docutils literal notranslate"><span class="pre">LeakyReLULayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer.reach"><code class="docutils literal notranslate"><span class="pre">LeakyReLULayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer.info"><code class="docutils literal notranslate"><span class="pre">LeakyReLULayer.info()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.LogSigLayer.html">StarV.layer.LogSigLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer"><code class="docutils literal notranslate"><span class="pre">LogSigLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">LogSigLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer.reach"><code class="docutils literal notranslate"><span class="pre">LogSigLayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer.info"><code class="docutils literal notranslate"><span class="pre">LogSigLayer.info()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html">StarV.layer.MaxPool2DLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.info"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.pad_coo"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.pad_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.pad_csr_via_coo"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.pad_csr_via_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.pad_csr"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.pad_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_output_size"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.get_output_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.maxpool2d_pytorch"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.maxpool2d_pytorch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.maxpool2d_basic"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.maxpool2d_basic()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.maxpool2d"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.maxpool2d()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_max_pixels"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.get_max_pixels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_max_multi_pixels"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.get_max_multi_pixels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_localMax_index"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.get_localMax_index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_localMax_multi_index"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.get_localMax_multi_index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.stepSplit"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.stepSplit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.stepSplitMultiInputs"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.stepSplitMultiInputs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach_approx_imagestar_test"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.reach_approx_imagestar_test()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach_approx_imagestar"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.reach_approx_imagestar()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach_approx_fmaxpool2d_coo"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.reach_approx_fmaxpool2d_coo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach_approx_fmaxpool2d_csr"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.reach_approx_fmaxpool2d_csr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reachApproxSingleInput"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.reachApproxSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reachExactSingleInput"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.reachExactSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reachExactMultiInputs"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.reachExactMultiInputs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer.reach()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.MixedActivationLayer.html">StarV.layer.MixedActivationLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer"><code class="docutils literal notranslate"><span class="pre">MixedActivationLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">MixedActivationLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer.reachExactMultiInputs"><code class="docutils literal notranslate"><span class="pre">MixedActivationLayer.reachExactMultiInputs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer.reachExactSingleInput"><code class="docutils literal notranslate"><span class="pre">MixedActivationLayer.reachExactSingleInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer.reach"><code class="docutils literal notranslate"><span class="pre">MixedActivationLayer.reach()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.PixelClassificationLayer.html">StarV.layer.PixelClassificationLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer"><code class="docutils literal notranslate"><span class="pre">PixelClassificationLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">PixelClassificationLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer.reach_single"><code class="docutils literal notranslate"><span class="pre">PixelClassificationLayer.reach_single()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer.reach_relax_single"><code class="docutils literal notranslate"><span class="pre">PixelClassificationLayer.reach_relax_single()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer.reach"><code class="docutils literal notranslate"><span class="pre">PixelClassificationLayer.reach()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.ReLULayer.html">StarV.layer.ReLULayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer"><code class="docutils literal notranslate"><span class="pre">ReLULayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer.evaluate"><code class="docutils literal notranslate"><span class="pre">ReLULayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer.reach"><code class="docutils literal notranslate"><span class="pre">ReLULayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer.info"><code class="docutils literal notranslate"><span class="pre">ReLULayer.info()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.RecurrentLayer.html">StarV.layer.RecurrentLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.rand"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer.rand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.exactReach"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer.exactReach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.combineInput"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer.combineInput()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.reach"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.reachRelax"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer.reachRelax()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.SatLinLayer.html">StarV.layer.SatLinLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer"><code class="docutils literal notranslate"><span class="pre">SatLinLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">SatLinLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer.reach"><code class="docutils literal notranslate"><span class="pre">SatLinLayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer.info"><code class="docutils literal notranslate"><span class="pre">SatLinLayer.info()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.SatLinsLayer.html">StarV.layer.SatLinsLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer"><code class="docutils literal notranslate"><span class="pre">SatLinsLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">SatLinsLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer.reach"><code class="docutils literal notranslate"><span class="pre">SatLinsLayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer.info"><code class="docutils literal notranslate"><span class="pre">SatLinsLayer.info()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.TanSigLayer.html">StarV.layer.TanSigLayer module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer"><code class="docutils literal notranslate"><span class="pre">TanSigLayer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer.evaluate"><code class="docutils literal notranslate"><span class="pre">TanSigLayer.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer.reach"><code class="docutils literal notranslate"><span class="pre">TanSigLayer.reach()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer.info"><code class="docutils literal notranslate"><span class="pre">TanSigLayer.info()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="StarV.fun.tansig.html" class="btn btn-neutral float-left" title="StarV.fun.tansig module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="StarV.layer.AvgPool2DLayer.html" class="btn btn-neutral float-right" title="StarV.layer.AvgPool2DLayer module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

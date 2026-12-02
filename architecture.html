@@ -1,0 +1,285 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Reproducing the ICFEM 2025 results" href="reproduce_icfem2025.html" />
+    <link rel="prev" title="Verifying your own system" href="verify_own_system.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Architecture</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/architecture.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="architecture">
+<h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h1>
+<p>The verification pipeline has three stages, mapped onto the StarV package as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   user script / reproduction script
+   ───────────────────────────────────────────────────────────────────────────
+   (1) MODEL              (2) REACHABILITY ENGINE               (3) PROBSTARTL VERIFIER
+   A, B, C  ─┐            StarV.verifier.krylov_func            StarV.spec.dProbStarTL
+   R0 ProbStar├─▶ simReachKrylov ──▶ ProbStar signal R ──▶ Formula.getDynamicFormula()  (ADNF)
+   O, I      ─┘     │  arnoldi / lanczos                  DynamicFormula.realization(R) (CDNF)
+                    │  compute_posteriori_error           DynamicFormula.evaluate(R) ──▶ p_min, p_max
+                    └  simKrylov (e^{Ht} in the subspace)        │ ProbStar.estimateProbability (Genz/Botev)
+   StarV.util.load (benchmarks)                           StarV.util.plot (figures), tabulate (tables)
+</pre></div>
+</div>
+<section id="modules">
+<h2>Modules<a class="headerlink" href="#modules" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>Module</p></th>
+<th class="head"><p>Main entry points</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Set representations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.set.star</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Star</span></code> (polyhedral star set, affine map, intersection, LP-based bounds)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.set.probstar</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ProbStar</span></code> (star set with truncated-Gaussian predicate variables), <code class="docutils literal notranslate"><span class="pre">estimateProbability</span></code>, <code class="docutils literal notranslate"><span class="pre">affineMap</span></code>, <code class="docutils literal notranslate"><span class="pre">addMultipleConstraints...</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Models</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.util.load</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load_building_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_iss_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_beam_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_pde_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_MNA1_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_MNA5_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_mcs_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_fom_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_heat_model</span></code> (<code class="docutils literal notranslate"><span class="pre">.mat</span></code> files in <code class="docutils literal notranslate"><span class="pre">StarV/util/data/lodes/</span></code>), <code class="docutils literal notranslate"><span class="pre">load_harmonic_oscillator_model</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.plant.lode</span></code>, <code class="docutils literal notranslate"><span class="pre">StarV.plant.dlode</span></code></p></td>
+<td><p>continuous / discrete LTI plant objects</p></td>
+</tr>
+<tr class="row-even"><td><p>Reachability</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.verifier.krylov_func.simKrylov_with_projection</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code> (Algorithm 1), <code class="docutils literal notranslate"><span class="pre">sim_autotune</span></code>, <code class="docutils literal notranslate"><span class="pre">sim_with_error</span></code>, <code class="docutils literal notranslate"><span class="pre">simKrylov</span></code>, <code class="docutils literal notranslate"><span class="pre">combine_mats</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.verifier.krylov_func.arnoldi_lanzcos</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">arnoldi</span></code>, <code class="docutils literal notranslate"><span class="pre">lanczos</span></code> (orthonormal Krylov bases with projection and early termination)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.verifier.krylov_func.krylov_compute_error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compute_posteriori_error</span></code> (a-posteriori bound used to pick the Krylov dimension)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.verifier.krylov_func.LCS_verifier</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">quantiVerifier_LCS</span></code> (probability of reaching an unsafe set along a signal)</p></td>
+</tr>
+<tr class="row-even"><td><p>Specification &amp; verification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.spec.dProbStarTL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AtomicPredicate</span></code>, <code class="docutils literal notranslate"><span class="pre">Formula</span></code>, <code class="docutils literal notranslate"><span class="pre">_ALWAYS_</span></code>, <code class="docutils literal notranslate"><span class="pre">_EVENTUALLY_</span></code>, <code class="docutils literal notranslate"><span class="pre">_AND_</span></code>, <code class="docutils literal notranslate"><span class="pre">_OR_</span></code>, <code class="docutils literal notranslate"><span class="pre">_NOT_</span></code>, <code class="docutils literal notranslate"><span class="pre">DynamicFormula</span></code> (ADNF → CDNF realisation, <code class="docutils literal notranslate"><span class="pre">evaluate</span></code>), <code class="docutils literal notranslate"><span class="pre">CDNF</span></code> (exact and approximate satisfaction probability)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Output</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StarV.util.plot</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_probstar_signal_contour</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_probstar_signal</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_probstar</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Scripts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">artifacts/ICFEM2025_Massive_LS_ProbStarTL/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ICFEM2025_Harmonic_Tab1.py</span></code>, <code class="docutils literal notranslate"><span class="pre">ICFEM2025_Harmonic_Fig1.py</span></code>, <code class="docutils literal notranslate"><span class="pre">ICFEM2025_Run_All_Benchmarks.py</span></code>, <code class="docutils literal notranslate"><span class="pre">ICFEM2025_Reproduce_All.sh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_icfem2025_artifact.py</span></code> (smoke test), <code class="docutils literal notranslate"><span class="pre">test_set_probstar.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test_spec_dProbStar.py</span></code>, …</p></td>
+</tr>
+</tbody>
+</table>
+<p>The remaining packages (<code class="docutils literal notranslate"><span class="pre">StarV.layer</span></code>, <code class="docutils literal notranslate"><span class="pre">StarV.net</span></code>, <code class="docutils literal notranslate"><span class="pre">StarV.nncs</span></code>, <code class="docutils literal notranslate"><span class="pre">StarV.fun</span></code>) implement the
+neural-network and neural-network-control-system verification of StarV and are not needed for the
+linear-system workflow, although <code class="docutils literal notranslate"><span class="pre">StarV.verifier.verifier</span></code> (which provides <code class="docutils literal notranslate"><span class="pre">checkSafetyProbStar</span></code>)
+imports them.</p>
+</section>
+<section id="data-flow-in-simreachkrylov">
+<h2>Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code><a class="headerlink" href="#data-flow-in-simreachkrylov" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Choose the simulation vectors: the columns of the initial space <span class="math notranslate nohighlight">\(I = R_0.V\)</span> (projection
+matrix <span class="math notranslate nohighlight">\(O\)</span>), or, when <span class="math notranslate nohighlight">\(O\)</span> has fewer rows than <span class="math notranslate nohighlight">\(I\)</span> has columns, the columns of <span class="math notranslate nohighlight">\(O^T\)</span> with the
+transposed dynamics <span class="math notranslate nohighlight">\(A^T\)</span> (projection matrix <span class="math notranslate nohighlight">\(I^T\)</span>).</p></li>
+<li><p>For every vector <span class="math notranslate nohighlight">\(v\)</span>, build the Krylov basis <span class="math notranslate nohighlight">\(V_k, H_k\)</span> with <code class="docutils literal notranslate"><span class="pre">arnoldi</span></code> (general <span class="math notranslate nohighlight">\(A\)</span>) or
+<code class="docutils literal notranslate"><span class="pre">lanczos</span></code> (symmetric <span class="math notranslate nohighlight">\(A\)</span>). <code class="docutils literal notranslate"><span class="pre">sim_autotune</span></code> increases <span class="math notranslate nohighlight">\(k\)</span> until the a-posteriori error bound of
+<code class="docutils literal notranslate"><span class="pre">compute_posteriori_error</span></code> is below <code class="docutils literal notranslate"><span class="pre">target_error</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simKrylov</span></code> propagates <span class="math notranslate nohighlight">\(e^{H_k h}\)</span> for <span class="math notranslate nohighlight">\(N\)</span> steps and projects back, producing the row
+<span class="math notranslate nohighlight">\(O e^{A t_i} v\)</span> for every step <span class="math notranslate nohighlight">\(i\)</span>.</p></li>
+<li><p>The rows for all simulation vectors at step <span class="math notranslate nohighlight">\(i\)</span> form the basis matrix <span class="math notranslate nohighlight">\(V_i\)</span> of the reachable
+ProbStar <span class="math notranslate nohighlight">\(R_i = \langle c, V_i, \mathcal N, P, l, u\rangle\)</span>, which inherits centre, distribution,
+predicate and bounds from <span class="math notranslate nohighlight">\(R_0\)</span>. Its probability is estimated with <code class="docutils literal notranslate"><span class="pre">ProbStar.estimateProbability</span></code>.</p></li>
+</ol>
+</section>
+<section id="data-flow-in-the-probstartl-verifier">
+<h2>Data flow in the ProbStarTL verifier<a class="headerlink" href="#data-flow-in-the-probstartl-verifier" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Formula.getDynamicFormula()</span></code> expands the temporal operators over their time intervals into an
+abstract DNF (ADNF) of time-stamped atomic predicates; its length is <span class="math notranslate nohighlight">\(N_{adnf}\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DynamicFormula.realization(R)</span></code> intersects every time-stamped predicate with the reachable set
+<span class="math notranslate nohighlight">\(R_t\)</span> of the signal and drops infeasible conjunctions, giving the computable DNF (CDNF) of
+length <span class="math notranslate nohighlight">\(N_{cdnf}\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DynamicFormula.evaluate(R)</span></code> computes the satisfaction probability: exactly by
+inclusion–exclusion if <span class="math notranslate nohighlight">\(N_{cdnf} \le 10\)</span> (<code class="docutils literal notranslate"><span class="pre">CDNF.getExactSATProbability</span></code>), otherwise the
+optimistic bounds <span class="math notranslate nohighlight">\(p_{\min} = \max_i P[\psi_i]\)</span>, <span class="math notranslate nohighlight">\(p_{\max} = \max(p_{\min}, P[R_0])\)</span>
+(<code class="docutils literal notranslate"><span class="pre">CDNF.getApproxSATProbability</span></code>).</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="verify_own_system.html" class="btn btn-neutral float-left" title="Verifying your own system" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="reproduce_icfem2025.html" class="btn btn-neutral float-right" title="Reproducing the ICFEM 2025 results" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

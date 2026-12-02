@@ -1,0 +1,782 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.verifier.certifier &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.verifier.certifier</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.verifier.certifier</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">Main Ceritifier Class: certify robustness of classification neural networks</span>
+<span class="sd">Sung Woo Choi, 07/17/2023</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">jaccard_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.net.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeuralNetwork</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparsestar</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.imagestar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparseimagestar2dcoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseImageStar2DCOO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparseimagestar2dcsr</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseImageStar2DCSR</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.PixelClassificationLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelClassificationLayer</span>
+
+<div class="viewcode-block" id="Certifier">
+<a class="viewcode-back" href="../../../api/StarV.verifier.certifier.html#StarV.verifier.certifier.Certifier">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Certifier</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">        Certifier Class</span>
+
+<span class="sd">        Properties: (Certification Settings)</span>
+
+<span class="sd">        @lp_solver: lp solver: 'gurobi' (default), 'glpk', 'linprog'</span>
+<span class="sd">        @method: ceritification method: BFS "bread-first-search" or DFS "depth-first-search"</span>
+<span class="sd">        @n_processes: number of processes used for verification</span>
+
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="reachBFS">
+<a class="viewcode-back" href="../../../api/StarV.verifier.certifier.html#StarV.verifier.certifier.reachBFS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reachBFS</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">inputSet</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Verification of neural network with over-apporoximation method.</span>
+<span class="sd">        Compute Reachable set layer-by-layer</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">NeuralNetwork</span><span class="p">),</span> <span class="s1">'error: first input should be a NeuralNetwork object'</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">)</span> \
+        <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="n">Star</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="n">ImageStar</span><span class="p">)</span> \
+        <span class="ow">or</span>  <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="n">SparseImageStar2DCOO</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="n">SparseImageStar2DCSR</span><span class="p">),</span> \
+        <span class="s1">'error: second input should be a list of Star/ImageStar/ProbStar/SparseStar/SparseImageStar2DCOO/SparseImageStar2DCSR sets or a single set'</span>
+
+    <span class="c1"># compute reachable set</span>
+    <span class="n">reachTime</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">In</span> <span class="o">=</span> <span class="n">inputSet</span>
+
+    <span class="c1"># For semantic segmentation neural network</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">PixelClassificationLayer</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">n_layers</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Computing </span><span class="si">{</span><span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> layer </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> reachable set..."</span><span class="p">)</span>
+            
+            <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+            <span class="n">In</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+            <span class="n">vt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+
+            <span class="c1"># reachSet.append(In)</span>
+            <span class="n">reachTime</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vt</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Number of stars/sparsestars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">In</span><span class="p">)))</span>
+                <span class="k">if</span> <span class="n">reachMethod</span> <span class="o">==</span> <span class="s1">'approx'</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of predicate variables: </span><span class="si">{</span><span class="n">In</span><span class="o">.</span><span class="n">num_pred</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">ImageStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape of the set: </span><span class="si">{</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar2DCOO</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar2DCSR</span><span class="p">):</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape of the set: </span><span class="si">{</span><span class="n">In</span><span class="o">.</span><span class="n">shape</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">num_pred</span><span class="p">,)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reachability analysis is done in </span><span class="si">{</span><span class="n">vt</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span>
+
+        <span class="n">outputSet</span> <span class="o">=</span> <span class="n">In</span>
+        <span class="n">totalReachTime</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">reachTime</span><span class="p">)</span>    
+        <span class="n">pixel_classification</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">outputSet</span><span class="p">,</span> <span class="n">totalReachTime</span><span class="p">,</span> <span class="n">pixel_classification</span>
+        
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">n_layers</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Computing </span><span class="si">{</span><span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> layer </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> reachable set..."</span><span class="p">)</span>
+        
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">In</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+        <span class="n">vt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+
+        <span class="c1"># reachSet.append(In)</span>
+        <span class="n">reachTime</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vt</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Number of stars/sparsestars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">In</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="n">reachMethod</span> <span class="o">==</span> <span class="s1">'approx'</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of predicate variables of In[0]: </span><span class="si">{</span><span class="n">In</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">nVars</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of predicate variables: </span><span class="si">{</span><span class="n">In</span><span class="o">.</span><span class="n">num_pred</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">ImageStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape of the set: </span><span class="si">{</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar2DCOO</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar2DCSR</span><span class="p">):</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape of the set: </span><span class="si">{</span><span class="n">In</span><span class="o">.</span><span class="n">shape</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">num_pred</span><span class="p">,)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reachability analysis is done in </span><span class="si">{</span><span class="n">vt</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span>
+            
+    <span class="n">outputSet</span> <span class="o">=</span> <span class="n">In</span>
+    <span class="n">totalReachTime</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">reachTime</span><span class="p">)</span>    
+    <span class="k">return</span> <span class="n">outputSet</span><span class="p">,</span> <span class="n">totalReachTime</span></div>
+
+
+<div class="viewcode-block" id="certifyRobustness_sigmoid">
+<a class="viewcode-back" href="../../../api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_sigmoid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">certifyRobustness_sigmoid</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">veriMethod</span><span class="o">=</span><span class="s1">'BFS'</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">        Certify robustness of neural networks with given inputs</span>
+
+<span class="sd">        @input:</span>
+
+<span class="sd">        Return:</span>
+<span class="sd">            @rb: robustness results</span>
+<span class="sd">                = 1: the network is robust</span>
+<span class="sd">                = 0: the network is not robust</span>
+<span class="sd">                = 2: the network is uncertain; unknown</span>
+
+<span class="sd">            @vt: verification time</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">DR</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">DR</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'depth reduction should be an integer or a list of integers'</span>
+    
+    <span class="n">RF_</span> <span class="o">=</span> <span class="p">[</span><span class="n">RF</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">RF</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="n">RF</span>
+    <span class="n">num_rf</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">RF_</span><span class="p">)</span>
+    <span class="n">DR_</span> <span class="o">=</span> <span class="p">[</span><span class="n">DR</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">DR</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="n">DR</span>
+    <span class="n">num_dr</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">DR_</span><span class="p">)</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="p">[</span><span class="n">epsilon</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">epsilon</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">else</span> <span class="n">epsilon</span>
+    <span class="n">num_eps</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span>
+
+    <span class="c1"># convert input data shape into (num_data, num_image_pixels)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="nb">input</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">num_data</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">num_data</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
+        
+    <span class="c1"># if label is None:</span>
+    <span class="c1">#     label = np.zeros(num_data)</span>
+    <span class="c1">#     for i in range(num_data):</span>
+    <span class="c1">#         label[i] = net.evaluate(x[i, :]).max().astype(int)</span>
+    <span class="c1"># else:</span>
+    <span class="c1">#     if isinstance(label, int):</span>
+    <span class="c1">#         label = np.array([label])</span>
+
+    <span class="c1">#     elif isinstance(label, np.ndarray):</span>
+    <span class="c1">#         if label.ndim &gt; 1:</span>
+    <span class="c1">#             raise Exception('error: lable should be an integer or 1D numpy array')</span>
+
+    <span class="c1">#         label = label.astype(int)</span>
+
+    <span class="c1">#     else:</span>
+    <span class="c1">#         raise Exception('error: label should be an integer or 1D numpy array')</span>
+        
+    <span class="c1">#     assert num_data == label.shape[0], 'error: inconsistency between number of images and number of labels'</span>
+        
+    <span class="c1">#     for i in range(num_data):</span>
+    <span class="c1">#         y = net.evaluate(x[i, :]).max().astype(int)</span>
+    <span class="c1">#         assert y != label[i], 'error: classified image #{} does not match with provided label'.format(i)</span>
+
+    <span class="n">rb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">num_rf</span><span class="p">,</span> <span class="n">num_dr</span><span class="p">,</span> <span class="n">num_eps</span><span class="p">,</span> <span class="n">num_data</span><span class="p">])</span>
+    <span class="n">vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">num_rf</span><span class="p">,</span> <span class="n">num_dr</span><span class="p">,</span> <span class="n">num_eps</span><span class="p">,</span> <span class="n">num_data</span><span class="p">])</span>
+
+    <span class="k">for</span> <span class="n">rf</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_rf</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Certifying the neural network with relaxation factor </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">RF_</span><span class="p">[</span><span class="n">rf</span><span class="p">]))</span>
+
+        <span class="k">for</span> <span class="n">dr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_dr</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Certifying the neural network with depth reduction </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">DR_</span><span class="p">[</span><span class="n">dr</span><span class="p">]))</span>
+
+            <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_eps</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'Certifying the neural network with epsilon </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">eps</span><span class="p">[</span><span class="n">e</span><span class="p">]))</span>
+
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_data</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s1">'Certifying the neural network with data </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+                    
+                    <span class="n">X</span> <span class="o">=</span> <span class="n">SparseStar</span><span class="o">.</span><span class="n">inf_attack</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:],</span> <span class="n">epsilon</span><span class="o">=</span><span class="n">eps</span><span class="p">[</span><span class="n">e</span><span class="p">],</span> <span class="n">data_type</span><span class="o">=</span><span class="s1">'image'</span><span class="p">)</span>
+                    
+                    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+
+                    <span class="c1"># Compute output reachable sets</span>
+                    <span class="k">if</span> <span class="n">veriMethod</span> <span class="o">==</span> <span class="s1">'BFS'</span><span class="p">:</span>
+                        <span class="n">Y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">reachBFS</span><span class="p">(</span><span class="n">net</span><span class="o">=</span><span class="n">net</span><span class="p">,</span> <span class="n">inputSet</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF_</span><span class="p">[</span><span class="n">rf</span><span class="p">],</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR_</span><span class="p">[</span><span class="n">dr</span><span class="p">],</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'other verification methods is not yet implemented, i.e. DFS'</span><span class="p">)</span>
+
+                    <span class="c1"># Certify whether the neural network is robust </span>
+                    <span class="n">y</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:])</span>
+                    <span class="n">max_id</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># find the classified output</span>
+
+                    <span class="n">max_cands</span> <span class="o">=</span> <span class="n">Y</span><span class="o">.</span><span class="n">get_max_point_cadidates</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">max_cands</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">:</span>
+                            <span class="n">rb</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+                            
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="n">rb</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+                        
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">max_cands</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">max_cands</span><span class="p">,</span> <span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">)</span>
+                            <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">max_cands</span><span class="p">)</span>
+
+                            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+                                <span class="k">if</span> <span class="n">Y</span><span class="o">.</span><span class="n">is_p1_larger_than_p2</span><span class="p">(</span><span class="n">max_cands</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">max_id</span><span class="p">):</span>
+                                    <span class="n">rb</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+                                    <span class="k">break</span>
+                                
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="n">rb</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+                    <span class="n">vt</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>  
+
+                    <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s1">'Robustness result of data </span><span class="si">{}</span><span class="s1"> (eps = </span><span class="si">{}</span><span class="s1">, RF = </span><span class="si">{}</span><span class="s1">, DR = </span><span class="si">{}</span><span class="s1">): </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">eps</span><span class="p">[</span><span class="n">e</span><span class="p">],</span> <span class="n">RF_</span><span class="p">[</span><span class="n">rf</span><span class="p">],</span> <span class="n">DR_</span><span class="p">[</span><span class="n">dr</span><span class="p">],</span> <span class="n">rb</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">i</span><span class="p">]))</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s1">'Verification time of data </span><span class="si">{}</span><span class="s1"> (eps = </span><span class="si">{}</span><span class="s1">, RF = </span><span class="si">{}</span><span class="s1">, DR = </span><span class="si">{}</span><span class="s1">): </span><span class="si">{}</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">eps</span><span class="p">[</span><span class="n">e</span><span class="p">],</span> <span class="n">RF_</span><span class="p">[</span><span class="n">rf</span><span class="p">],</span> <span class="n">DR_</span><span class="p">[</span><span class="n">dr</span><span class="p">],</span> <span class="n">vt</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">i</span><span class="p">]))</span>
+
+                        <span class="n">cur_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'__%Y-%m-</span><span class="si">%d</span><span class="s1">_%H-%M-%S__'</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">localtime</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()))</span>
+                        <span class="n">save_dir</span> <span class="o">=</span> <span class="s1">'sigmoidalNet_eval/safety/'</span> <span class="o">+</span> <span class="n">net</span><span class="o">.</span><span class="n">type</span> <span class="o">+</span> <span class="n">cur_time</span> <span class="o">+</span> <span class="s1">'eval.pkl'</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s1">'Saving the evaluation results to </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">save_dir</span><span class="p">))</span>
+
+                        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">save_dir</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  
+                            <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">([</span><span class="n">rb</span><span class="p">,</span> <span class="n">vt</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">RF_</span><span class="p">,</span> <span class="n">DR_</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">type</span><span class="p">],</span> <span class="n">f</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'Robustness result of data </span><span class="si">{}</span><span class="s1"> (eps = </span><span class="si">{}</span><span class="s1">, RF = </span><span class="si">{}</span><span class="s1">, DR = </span><span class="si">{}</span><span class="s1">): </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">eps</span><span class="p">[</span><span class="n">e</span><span class="p">],</span> <span class="n">RF_</span><span class="p">[</span><span class="n">rf</span><span class="p">],</span> <span class="n">DR_</span><span class="p">[</span><span class="n">dr</span><span class="p">],</span> <span class="p">(</span><span class="n">rb</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="p">:]</span><span class="o">==</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'Verification time of data </span><span class="si">{}</span><span class="s1"> (eps = </span><span class="si">{}</span><span class="s1">, RF = </span><span class="si">{}</span><span class="s1">, DR = </span><span class="si">{}</span><span class="s1">): </span><span class="si">{}</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">eps</span><span class="p">[</span><span class="n">e</span><span class="p">],</span> <span class="n">RF_</span><span class="p">[</span><span class="n">rf</span><span class="p">],</span> <span class="n">DR_</span><span class="p">[</span><span class="n">dr</span><span class="p">],</span> <span class="n">vt</span><span class="p">[</span><span class="n">rf</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="n">rb</span><span class="p">,</span> <span class="n">vt</span>  </div>
+
+
+
+<div class="viewcode-block" id="certifyRobustness_sequence">
+<a class="viewcode-back" href="../../../api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_sequence">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">certifyRobustness_sequence</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">veriMethod</span><span class="o">=</span><span class="s1">'BFS'</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">        Certify robustness of neural network with given an inputs</span>
+
+<span class="sd">        @inputs: (input_size, sequence)</span>
+
+
+<span class="sd">        Return:</span>
+<span class="sd">            @rb: robustness results</span>
+<span class="sd">                = 1: the network is robust</span>
+<span class="sd">                = 0: the network is not robust</span>
+<span class="sd">                = 2: the network is uncertain; unknown</span>
+
+<span class="sd">            @vt: verification time</span>
+<span class="sd">    """</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    
+    <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span>
+    <span class="n">in_seq</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># sequence</span>
+
+    <span class="c1"># Create input reachable sets for reachability analysis</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">in_seq</span><span class="p">):</span>
+        <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SparseStar</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">x</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">epsilon</span><span class="p">))</span>
+        <span class="c1"># X.append(SparseStar(np.clip(x[:, i] - epsilon, 0, 1),</span>
+        <span class="c1">#                     np.clip(x[:, i] + epsilon, 0, 1)))</span>
+
+    <span class="c1"># Compute output reachable sets</span>
+    <span class="k">if</span> <span class="n">veriMethod</span> <span class="o">==</span> <span class="s1">'BFS'</span><span class="p">:</span>
+        <span class="n">Y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">reachBFS</span><span class="p">(</span><span class="n">net</span><span class="o">=</span><span class="n">net</span><span class="p">,</span> <span class="n">inputSet</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'other verification methods is not yet implemented, i.e. DFS'</span><span class="p">)</span>
+    
+    <span class="n">y</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">out_seq</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">out_seq</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
+
+    <span class="n">max_id</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># find the classified output</span>
+    <span class="n">rb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">out_seq</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">out_seq</span><span class="p">):</span>
+        <span class="n">max_cands</span> <span class="o">=</span> <span class="n">Y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">get_max_point_cadidates</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">max_cands</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+                <span class="n">rb</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+                
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">[</span><span class="n">i</span><span class="p">]][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">rb</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">max_cands</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">max_cands</span><span class="p">,</span> <span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">max_cands</span><span class="p">)</span>
+
+                <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">Y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">is_p1_larger_than_p2</span><span class="p">(</span><span class="n">max_cands</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">max_id</span><span class="p">[</span><span class="n">i</span><span class="p">]):</span>
+                        <span class="n">rb</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+                        <span class="k">break</span>
+                    
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">rb</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="n">vt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>       
+
+    <span class="k">return</span> <span class="n">Y</span><span class="p">,</span> <span class="n">rb</span><span class="p">,</span> <span class="n">vt</span> </div>
+
+
+
+
+
+<span class="c1"># def certifyNN(net, inImage, label, veriMethod='BFS', reachMethod='approx', lp_solver='gurobi', pool=None, RF=0.0, DR=0, show=False):</span>
+<span class="c1">#     """</span>
+<span class="c1">#         Certify robustness of neural network with given an image and a label</span>
+        
+<span class="c1">#         @net:           neural network to verify</span>
+<span class="c1">#         @inImage:       an input set (Star, SparseStar) </span>
+<span class="c1">#         @label:         a classified lable corresponding to the input sets</span>
+<span class="c1">#         @veriMethod:    verification method: 'BFS' bread-first-search or 'DFS' depth-first-search</span>
+<span class="c1">#         @reachMethod:   reachability analysis method: 'approx' over-approximate method or 'exact' exact method</span>
+<span class="c1">#         @lp_solver:     lp solver: 'gurobi' (default), 'glpk', 'linprog', 'estimate'</span>
+<span class="c1">#         @pool:          parrallel computing</span>
+<span class="c1">#         @RF:            relaxation factor: between 0.0 (no relaxation) and 1.0 (full relaxation)</span>
+<span class="c1">#         @DR:            depth reduction: DR &gt; 0, removes predicate variables based on the depth of predicate veriables</span>
+<span class="c1">#         @show:          display option, comments steps of verification process     </span>
+
+<span class="c1">#         Return:</span>
+<span class="c1">#             @robust = 1: the network is robust</span>
+<span class="c1">#                     = 0: the network is not robust</span>
+<span class="c1">#                     = 2: the network is uncertain; unknown</span>
+<span class="c1">#             @ce:    a counter example</span>
+<span class="c1">#             @cands: candidate index in the case that the robustness is unkonwn</span>
+<span class="c1">#             @vt:    verification time</span>
+<span class="c1">#     """</span>
+    
+<span class="c1">#     assert label &lt; net.out_dim and label &gt;= 0, 'error: invalid classification label'</span>
+
+<span class="c1">#     start = time.perf_counter()</span>
+
+<span class="c1">#     robust = 2 # unknown first</span>
+<span class="c1">#     cands = None</span>
+<span class="c1">#     ce = None</span>
+
+<span class="c1">#     if inImage.init_lb is not None:</span>
+<span class="c1">#         yl = net.evaluate(inImage.init_lb)</span>
+<span class="c1">#         max_id = np.argmax(yl)</span>
+<span class="c1">#         if max_id != label:</span>
+<span class="c1">#             robust = 0</span>
+<span class="c1">#             ce = inImage.init_lb</span>
+        
+<span class="c1">#         yu = net.evaluate(inImage.init_ub)</span>
+<span class="c1">#         max_id = np.argmax(yu)</span>
+<span class="c1">#         if max_id != label:</span>
+<span class="c1">#             robust = 0</span>
+<span class="c1">#             ce = inImage.init_ub</span>
+        
+<span class="c1">#     if robust == 2:</span>
+<span class="c1">#         if veriMethod == 'BFS':</span>
+<span class="c1">#             R = reachBFS(net=net, inputSet=inImage, reachMethod=reachMethod, lp_solver=lp_solver, pool=None, RF=RF, DR=DR, show=show)</span>
+<span class="c1">#             [lb, ub] = R.getRanges('estimate')</span>
+<span class="c1">#             max_val = lb(label)</span>
+<span class="c1">#             max_cand = np.where(ub &gt; max_val)[0] # max point candidates</span>
+<span class="c1">#             np.delete(max_cand, max_cand == label) # delete the max labels</span>
+            
+<span class="c1">#             if len(max_cand) == 0:</span>
+<span class="c1">#                 robust = 1</span>
+
+<span class="c1">#             else:</span>
+<span class="c1">#                 n = len(max_cand)</span>
+<span class="c1">#                 cnt = 0</span>
+<span class="c1">#                 for i in range(n):</span>
+<span class="c1">#                     if R.is_p1_larger_than_p2(max_cand[i], label):</span>
+<span class="c1">#                         cands = max_cand[i]</span>
+<span class="c1">#                         break</span>
+
+<span class="c1">#                     else:</span>
+<span class="c1">#                         cnt += 1</span>
+                
+<span class="c1">#                 if cnt == n:</span>
+<span class="c1">#                     robust = 1</span>
+
+<span class="c1">#         else:</span>
+<span class="c1">#             raise Exception('other verification methods is not yet implemented, i.e. DFS')</span>
+
+<span class="c1">#     end = time.perf_counter()</span>
+<span class="c1">#     vt = end - start</span>
+<span class="c1">#     return robust, ce, cands, vt</span>
+
+<span class="c1"># def certifyRobustness(net, inImages, labels, veriMethod='BFS', reachMethod='approx', lp_solver='gurobi', pool=None, RF=0.0, DR=0, show=True):</span>
+<span class="c1">#     """ </span>
+<span class="c1">#         Robustness certification of neural networks (verifies robustness of classification neural networks) </span>
+<span class="c1">#         Args:</span>
+<span class="c1">#             @net:           neural network to verify</span>
+<span class="c1">#             @inImages:      input sets (Star, SparseStar) </span>
+<span class="c1">#             @labels:        a list of correctly classified lables corresponding to the input sets</span>
+<span class="c1">#             @veriMethod:    verification method: 'BFS' bread-first-search or 'DFS' depth-first-search</span>
+<span class="c1">#             @reachMethod:   reachability analysis method: 'approx' over-approximate method or 'exact' exact method</span>
+<span class="c1">#             @lp_solver:     lp solver: 'gurobi' (default), 'glpk', 'linprog', 'estimate'</span>
+<span class="c1">#             @pool:          parrallel computing</span>
+<span class="c1">#             @RF:            relaxation factor: between 0.0 (no relaxation) and 1.0 (full relaxation)</span>
+<span class="c1">#             @DR:            depth reduction: DR &gt; 0, removes predicate variables based on the depth of predicate veriables</span>
+<span class="c1">#             @show:          display option, comments steps of verification process     </span>
+
+<span class="c1">#         Return:</span>
+<span class="c1">#             @r:     robustness value (in percentage)</span>
+<span class="c1">#             @rb:    robustness results:</span>
+<span class="c1">#                 rb = 1: the network is robust</span>
+<span class="c1">#                    = 0: the network is not robust</span>
+<span class="c1">#                    = 2: robstness is uncertain / unknown</span>
+<span class="c1">#             @ce:    counter-examples</span>
+<span class="c1">#             @cands: candidate indexes</span>
+<span class="c1">#             @vt:    verification time</span>
+    
+<span class="c1">#     """</span>
+
+<span class="c1">#     N = len(inImages)</span>
+<span class="c1">#     assert len(labels) == N, 'error: inconsistency between the number of correctly classified labels' + \</span>
+<span class="c1">#     'and the number of input sets'</span>
+
+<span class="c1">#     cnt = np.zeros(N)</span>
+<span class="c1">#     rb = np.zeros(N)</span>
+<span class="c1">#     ce = [np.empty(0) for _ in range(N)]</span>
+<span class="c1">#     cands = [np.empty(0) for _ in range(N)]</span>
+<span class="c1">#     vt = np.zeros(N)</span>
+
+<span class="c1">#     #check if</span>
+
+<span class="c1">#     for i in range(N):</span>
+<span class="c1">#         [rb[i], ce[i], cands[i], vt[i]] = certifyNN(net=net, inImage=inImages[i], label=labels[i], veriMethod=veriMethod, \</span>
+<span class="c1">#                                                     reachMethod=reachMethod, lp_solver='gurobi', pool=None, RF=RF, DR=DR, show=True)</span>
+<span class="c1">#         cnt[i] = 1 if rb[i] == 1 else 0</span>
+    
+<span class="c1">#     r = sum(cnt) / N</span>
+<span class="c1">#     return r, rb, ce, cands, vt</span>
+
+<div class="viewcode-block" id="certifyRobustness_pixel">
+<a class="viewcode-back" href="../../../api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_pixel">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">certifyRobustness_pixel</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">in_sets</span><span class="p">,</span> <span class="n">in_datas</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">,</span> <span class="n">veriMethod</span><span class="o">=</span><span class="s1">'BFS'</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">return_output</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">PixelClassificationLayer</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"The network's last layer should be PixelClassificationLayer, but network has </span><span class="si">{</span><span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">in_sets</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">in_datas</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"Inconsistent number of elements in in_sets and in_datas"</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">in_sets</span><span class="p">)</span>
+    <span class="n">veri_set</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">veri_time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="n">out_sets</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">num_rbPix</span>  <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="c1"># number of robust pixels</span>
+    <span class="n">num_unkPix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="c1"># number of unknown pixels</span>
+    <span class="n">num_misPix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="c1"># number of missclassified pixels</span>
+    <span class="n">num_attPix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="c1"># number of attacked pixels</span>
+    <span class="n">riou</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="c1"># rate of Jaccard similarity coefficient score; iou = Jaccard similarity index (IoU)</span>
+	
+    <span class="n">num_pixels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">in_datas</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+    <span class="n">UNK_PIX</span> <span class="o">=</span> <span class="n">num_classes</span>
+    <span class="n">MIS_PIX</span> <span class="o">=</span> <span class="n">num_classes</span> <span class="o">+</span> <span class="mi">1</span>
+    
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+        <span class="n">veri_image</span><span class="p">,</span> <span class="n">veri_time</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">_</span><span class="p">,</span> <span class="n">O</span><span class="p">,</span>  <span class="n">gr_pix_id</span> <span class="o">=</span> <span class="n">certifyPixelRobustness_single_input</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">in_sets</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">in_datas</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">veriMethod</span><span class="p">,</span> <span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span>
+        <span class="n">veri_set</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">veri_image</span><span class="p">)</span>
+        
+        <span class="n">num_attPix</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">in_sets</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">geNumAttackedPixels</span><span class="p">()</span>
+        <span class="n">num_misPix</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">veri_image</span> <span class="o">==</span> <span class="n">MIS_PIX</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">num_unkPix</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">veri_image</span> <span class="o">==</span> <span class="n">UNK_PIX</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">num_rbPix</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">num_pixels</span> <span class="o">-</span> <span class="p">(</span><span class="n">num_misPix</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">num_unkPix</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">iou</span> <span class="o">=</span> <span class="n">jaccard_score</span><span class="p">(</span><span class="n">veri_image</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">gr_pix_id</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">average</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="c1">#labels = np.arange(num_classes+2)</span>
+        <span class="n">riou</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">iou</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">/</span><span class="p">(</span><span class="n">num_classes</span><span class="o">+</span><span class="mi">2</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">return_output</span><span class="p">:</span>
+            <span class="n">out_sets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">O</span><span class="p">)</span>
+
+    <span class="n">avg_numRb</span> <span class="o">=</span> <span class="n">num_rbPix</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">avg_numUnk</span> <span class="o">=</span> <span class="n">num_unkPix</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">avg_numMis</span> <span class="o">=</span> <span class="n">num_misPix</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">avg_numAtt</span> <span class="o">=</span> <span class="n">num_attPix</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">avg_riou</span> <span class="o">=</span> <span class="n">riou</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">avg_rv</span> <span class="o">=</span> <span class="p">(</span><span class="n">num_rbPix</span> <span class="o">/</span> <span class="n">num_pixels</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">avg_rs</span> <span class="o">=</span> <span class="p">(</span><span class="n">num_misPix</span> <span class="o">+</span> <span class="n">num_unkPix</span> <span class="o">/</span> <span class="n">num_attPix</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">avg_vt</span> <span class="o">=</span> <span class="n">veri_time</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">avg_data</span> <span class="o">=</span> <span class="p">[</span><span class="n">avg_numRb</span><span class="p">,</span> <span class="n">avg_numUnk</span><span class="p">,</span> <span class="n">avg_numMis</span><span class="p">,</span> <span class="n">avg_numAtt</span><span class="p">,</span> <span class="n">avg_riou</span><span class="p">,</span> <span class="n">avg_rv</span><span class="p">,</span> <span class="n">avg_rs</span><span class="p">,</span> <span class="n">avg_vt</span><span class="p">]</span>
+
+    <span class="n">vt_total</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span> 
+    <span class="k">return</span> <span class="n">veri_image</span><span class="p">,</span> <span class="n">veri_time</span><span class="p">,</span> <span class="n">vt_total</span><span class="p">,</span> <span class="n">out_sets</span><span class="p">,</span> <span class="n">avg_data</span></div>
+
+
+
+<div class="viewcode-block" id="certifyRobustness">
+<a class="viewcode-back" href="../../../api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">certifyRobustness</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">veriMethod</span><span class="o">=</span><span class="s1">'BFS'</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">return_output</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+    <span class="n">RB</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="n">VT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="p">[]</span>
+   
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">((</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)):</span> 
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">inputs</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">labels</span> <span class="o">!=</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">labels</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">RB</span><span class="p">,</span> <span class="n">VT</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">certifyRobustness_single_input</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">veriMethod</span><span class="p">,</span> <span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span>
+        <span class="n">vt_total</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span> 
+        <span class="k">return</span> <span class="n">RB</span><span class="p">,</span> <span class="n">VT</span><span class="p">,</span> <span class="n">vt_total</span><span class="p">,</span> <span class="n">Y</span>
+
+    <span class="k">if</span> <span class="n">labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="nb">input</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">:</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>
+            <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">argmax</span><span class="p">())</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+        <span class="sa">f</span><span class="s2">"labels should be a list containing arg_max(F(x))"</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">labels</span><span class="p">)):</span>
+        <span class="n">RB</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">VT</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">O</span> <span class="o">=</span> <span class="n">certifyRobustness_single_input</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">veriMethod</span><span class="p">,</span> <span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_output</span><span class="p">:</span>
+            <span class="n">Y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">O</span><span class="p">)</span>
+
+    <span class="n">vt_total</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span> 
+    <span class="k">return</span> <span class="n">RB</span><span class="p">,</span> <span class="n">VT</span><span class="p">,</span> <span class="n">vt_total</span><span class="p">,</span> <span class="n">Y</span></div>
+
+
+<div class="viewcode-block" id="certifyPixelRobustness_single_input">
+<a class="viewcode-back" href="../../../api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyPixelRobustness_single_input">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">certifyPixelRobustness_single_input</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">in_set</span><span class="p">,</span> <span class="n">in_data</span><span class="p">,</span> <span class="n">veriMethod</span><span class="o">=</span><span class="s1">'BFS'</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+
+    <span class="n">gr_pix_id</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">in_data</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="c1"># Compute output reachable sets</span>
+    <span class="k">if</span> <span class="n">veriMethod</span> <span class="o">==</span> <span class="s1">'BFS'</span><span class="p">:</span>
+        <span class="c1"># outputSet, totalReachTime, pixel_classification</span>
+        <span class="n">Y</span><span class="p">,</span> <span class="n">VT</span><span class="p">,</span> <span class="n">pixel_labels</span> <span class="o">=</span> <span class="n">reachBFS</span><span class="p">(</span><span class="n">net</span><span class="o">=</span><span class="n">net</span><span class="p">,</span> <span class="n">inputSet</span><span class="o">=</span><span class="n">in_set</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'other verification methods is not yet implemented, i.e. DFS'</span><span class="p">)</span>
+
+    <span class="c1"># num_classes = shape[2]</span>
+    <span class="n">classes</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">classes</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">pixel_labels</span><span class="o">.</span><span class="n">shape</span>
+
+    <span class="n">ver_im</span> <span class="o">=</span> <span class="p">(</span><span class="n">classes</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">([</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">])</span> <span class="c1"># initially define incorrect classification (unrobust / misslcassified pixels)</span>
+    <span class="n">ver_im</span><span class="p">[</span><span class="n">ver_im</span> <span class="o">&lt;</span> <span class="n">classes</span><span class="p">]</span> <span class="o">=</span> <span class="n">classes</span> <span class="c1"># unknown pixles</span>
+    <span class="n">eq</span> <span class="o">=</span> <span class="n">pixel_labels</span> <span class="o">==</span> <span class="n">gr_pix_id</span> 
+    <span class="n">ver_im</span><span class="p">[</span><span class="n">eq</span><span class="p">]</span> <span class="o">=</span> <span class="n">pixel_labels</span><span class="p">[</span><span class="n">eq</span><span class="p">]</span> <span class="c1"># robust pixels / correctly classified pixels</span>
+
+    <span class="n">vt_total</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>  
+    <span class="k">return</span> <span class="n">ver_im</span><span class="p">,</span> <span class="n">VT</span><span class="p">,</span> <span class="n">vt_total</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">gr_pix_id</span></div>
+
+
+
+<div class="viewcode-block" id="certifyRobustness_single_input">
+<a class="viewcode-back" href="../../../api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_single_input">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">certifyRobustness_single_input</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">in_set</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">veriMethod</span><span class="o">=</span><span class="s1">'BFS'</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+
+    <span class="k">if</span> <span class="n">label</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">in_set</span><span class="p">)</span>
+        <span class="n">max_id</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">y</span><span class="o">.</span><span class="n">argmax</span><span class="p">()])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">max_id</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">label</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+
+    <span class="c1"># Compute output reachable sets</span>
+    <span class="k">if</span> <span class="n">veriMethod</span> <span class="o">==</span> <span class="s1">'BFS'</span><span class="p">:</span>
+        <span class="n">Y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">reachBFS</span><span class="p">(</span><span class="n">net</span><span class="o">=</span><span class="n">net</span><span class="p">,</span> <span class="n">inputSet</span><span class="o">=</span><span class="n">in_set</span><span class="p">,</span> <span class="n">reachMethod</span><span class="o">=</span><span class="n">reachMethod</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'other verification methods is not yet implemented, i.e. DFS'</span><span class="p">)</span>
+    
+    <span class="n">rb</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">max_cands</span> <span class="o">=</span> <span class="n">Y</span><span class="o">.</span><span class="n">get_max_point_cadidates</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">max_cands</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">:</span>
+            <span class="n">rb</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">rb</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">max_cands</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">max_cands</span><span class="p">,</span> <span class="n">max_cands</span> <span class="o">==</span> <span class="n">max_id</span><span class="p">)</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">max_cands</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">Y</span><span class="o">.</span><span class="n">is_p1_larger_than_p2</span><span class="p">(</span><span class="n">max_cands</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">max_id</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+                    <span class="n">rb</span> <span class="o">=</span> <span class="mi">2</span>
+                    <span class="k">break</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">rb</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="n">vt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>  
+    <span class="k">return</span> <span class="n">rb</span><span class="p">,</span> <span class="n">vt</span><span class="p">,</span> <span class="n">Y</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

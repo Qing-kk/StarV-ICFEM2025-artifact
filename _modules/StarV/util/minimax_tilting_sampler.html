@@ -1,0 +1,677 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.util.minimax_tilting_sampler &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.util.minimax_tilting_sampler</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.util.minimax_tilting_sampler</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">This module is implemented by Brunzema</span>
+<span class="sd">link: https://github.com/brunzema/truncated-mvn-sampler</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">special</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">optimize</span>
+
+<span class="n">EPS</span> <span class="o">=</span> <span class="mf">10e-15</span>
+
+
+<div class="viewcode-block" id="TruncatedMVN">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TruncatedMVN</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a normal distribution :math:`X  \sim N ({\mu}, {\Sigma})` subject to linear inequality constraints</span>
+<span class="sd">    :math:`lb &lt; X &lt; ub` and sample from it using minimax tilting. Based on the MATLAB implemention by the authors</span>
+<span class="sd">    (reference below).</span>
+
+<span class="sd">    :param np.ndarray mu: (size D) mean of the normal distribution :math:`\mathbf {\mu}`.</span>
+<span class="sd">    :param np.ndarray cov: (size D x D) covariance of the normal distribution :math:`\mathbf {\Sigma}`.</span>
+<span class="sd">    :param np.ndarray lb: (size D) lower bound constrain of the multivariate normal distribution :math:`\mathbf lb`.</span>
+<span class="sd">    :param np.ndarray ub: (size D) upper bound constrain of the multivariate normal distribution :math:`\mathbf ub`.</span>
+
+<span class="sd">    Note that the algorithm may not work if 'cov' is close to being rank deficient.</span>
+
+<span class="sd">    Reference:</span>
+<span class="sd">    Botev, Z. I., (2016), The normal law under linear restrictions: simulation and estimation via minimax tilting,</span>
+<span class="sd">    Journal of the Royal Statistical Society Series B, 79, issue 1, p. 125-148,</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; d = 10  # dimensions</span>
+<span class="sd">        &gt;&gt;&gt;</span>
+<span class="sd">        &gt;&gt;&gt; # random mu and cov</span>
+<span class="sd">        &gt;&gt;&gt; mu = np.random.rand(d)</span>
+<span class="sd">        &gt;&gt;&gt; cov = 0.5 - np.random.rand(d ** 2).reshape((d, d))</span>
+<span class="sd">        &gt;&gt;&gt; cov = np.triu(cov)</span>
+<span class="sd">        &gt;&gt;&gt; cov += cov.T - np.diag(cov.diagonal())</span>
+<span class="sd">        &gt;&gt;&gt; cov = np.dot(cov, cov)</span>
+<span class="sd">        &gt;&gt;&gt;</span>
+<span class="sd">        &gt;&gt;&gt; # constraints</span>
+<span class="sd">        &gt;&gt;&gt; lb = np.zeros_like(mu) - 2</span>
+<span class="sd">        &gt;&gt;&gt; ub = np.ones_like(mu) * np.inf</span>
+<span class="sd">        &gt;&gt;&gt;</span>
+<span class="sd">        &gt;&gt;&gt; # create truncated normal and sample from it</span>
+<span class="sd">        &gt;&gt;&gt; n_samples = 100000</span>
+<span class="sd">        &gt;&gt;&gt; samples = TruncatedMVN(mu, cov, lb, ub).sample(n_samples)</span>
+
+<span class="sd">    Reimplementation by Paul Brunzema</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">cov</span><span class="p">,</span> <span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">cov</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">cov</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Covariance matrix must be of shape DxD!"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="n">cov</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">lb</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">ub</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Dimensions D of mean (mu), covariance matric (cov), lower bound (lb) "</span>
+                               <span class="s2">"and upper bound (ub) must be the same!"</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">cov</span> <span class="o">=</span> <span class="n">cov</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orig_mu</span> <span class="o">=</span> <span class="n">mu</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orig_lb</span> <span class="o">=</span> <span class="n">lb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orig_ub</span> <span class="o">=</span> <span class="n">ub</span>
+        
+        <span class="c1"># permutated</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lb</span> <span class="o">=</span> <span class="n">lb</span> <span class="o">-</span> <span class="n">mu</span>  <span class="c1"># move distr./bounds to have zero mean</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ub</span> <span class="o">=</span> <span class="n">ub</span> <span class="o">-</span> <span class="n">mu</span>  <span class="c1"># move distr./bounds to have zero mean</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ub</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lb</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Upper bound (ub) must be strictly greater than lower bound (lb) for all D dimensions!"</span><span class="p">)</span>
+
+        <span class="c1"># scaled Cholesky with zero diagonal, permutated</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">cov</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unscaled_L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">cov</span><span class="p">)</span>
+
+        <span class="c1"># placeholder for optimization</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">perm</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mu</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">psistar</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># for numerics</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eps</span> <span class="o">=</span> <span class="n">EPS</span>
+
+<div class="viewcode-block" id="TruncatedMVN.sample">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Create n samples from the truncated normal distribution.</span>
+
+<span class="sd">        :param int n: Number of samples to create.</span>
+<span class="sd">        :return: D x n array with the samples.</span>
+<span class="sd">        :rtype: np.ndarray</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Number of samples must be an integer!"</span><span class="p">)</span>
+
+        <span class="c1"># factors (Cholesky, etc.) only need to be computed once!</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">psistar</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">compute_factors</span><span class="p">()</span>
+
+        <span class="c1"># start acceptance rejection sampling</span>
+        <span class="n">rv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">accept</span><span class="p">,</span> <span class="n">iteration</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">accept</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+            <span class="n">logpr</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mvnrnd</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mu</span><span class="p">)</span>  <span class="c1"># simulate n proposals</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">&gt;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">psistar</span> <span class="o">-</span> <span class="n">logpr</span><span class="p">)</span>  <span class="c1"># acceptance tests</span>
+            <span class="n">rv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">rv</span><span class="p">,</span> <span class="n">Z</span><span class="p">[:,</span> <span class="n">idx</span><span class="p">]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># accumulate accepted</span>
+            <span class="n">accept</span> <span class="o">=</span> <span class="n">rv</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># keep track of # of accepted</span>
+            <span class="n">iteration</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">iteration</span> <span class="o">==</span> <span class="mi">10</span> <span class="o">**</span> <span class="mi">3</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Warning: Acceptance prob. smaller than 0.001.'</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">iteration</span> <span class="o">&gt;</span> <span class="mi">10</span> <span class="o">**</span> <span class="mi">4</span><span class="p">:</span>
+                <span class="n">accept</span> <span class="o">=</span> <span class="n">n</span>
+                <span class="n">rv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">rv</span><span class="p">,</span> <span class="n">Z</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Warning: Sample is only approximately distributed.'</span><span class="p">)</span>
+
+        <span class="c1"># finish sampling and postprocess the samples!</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">perm</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">rv</span> <span class="o">=</span> <span class="n">rv</span><span class="p">[:,</span> <span class="p">:</span><span class="n">n</span><span class="p">]</span>
+        <span class="n">rv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unscaled_L</span> <span class="o">@</span> <span class="n">rv</span>
+        <span class="n">rv</span> <span class="o">=</span> <span class="n">rv</span><span class="p">[</span><span class="n">order</span><span class="p">,</span> <span class="p">:]</span>
+
+        <span class="c1"># retransfer to original mean</span>
+        <span class="n">rv</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">orig_mu</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">rv</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>  <span class="c1"># Z = X + mu</span>
+        <span class="k">return</span> <span class="n">rv</span></div>
+
+    
+<div class="viewcode-block" id="TruncatedMVN.compute_factors">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.compute_factors">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_factors</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># compute permutated Cholesky factor and solve optimization</span>
+
+        <span class="c1"># Cholesky decomposition of matrix with permuation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unscaled_L</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">perm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">colperm</span><span class="p">()</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unscaled_L</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">D</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Warning: Method might fail as covariance matrix is singular!'</span><span class="p">)</span>
+
+        <span class="c1"># rescale</span>
+        <span class="n">scaled_L</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unscaled_L</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lb</span> <span class="o">/</span> <span class="n">D</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ub</span> <span class="o">/</span> <span class="n">D</span>
+
+        <span class="c1"># remove diagonal</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">L</span> <span class="o">=</span> <span class="n">scaled_L</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+
+        <span class="c1"># get gradient/Jacobian function</span>
+        <span class="n">gradpsi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_gradient_function</span><span class="p">()</span>
+        <span class="n">x0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+
+        <span class="c1"># find optimal tilting parameter non-linear equation solver</span>
+        <span class="n">sol</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">root</span><span class="p">(</span><span class="n">gradpsi</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">L</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ub</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s1">'hybr'</span><span class="p">,</span> <span class="n">jac</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">sol</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Warning: Method may fail as covariance matrix is close to singular!'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">x</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mu</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:]</span>
+
+        <span class="c1"># compute psi star</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">psistar</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">psy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mu</span><span class="p">)</span></div>
+
+        
+<div class="viewcode-block" id="TruncatedMVN.reset">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># reset factors -&gt; when sampling, optimization for optimal tilting parameters is performed again</span>
+
+        <span class="c1"># permutated</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orig_lb</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">orig_mu</span>  <span class="c1"># move distr./bounds to have zero mean</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orig_ub</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">orig_mu</span>
+
+        <span class="c1"># scaled Cholesky with zero diagonal, permutated</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unscaled_L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">)</span>
+
+        <span class="c1"># placeholder for optimization</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">perm</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mu</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">psistar</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="TruncatedMVN.mvnrnd">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.mvnrnd">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mvnrnd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mu</span><span class="p">):</span>
+        <span class="c1"># generates the proposals from the exponentially tilted sequential importance sampling pdf</span>
+        <span class="c1"># output:     logpr, log-likelihood of sample</span>
+        <span class="c1">#             Z, random sample</span>
+        <span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">])</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+        <span class="n">logpr</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">):</span>
+            <span class="c1"># compute matrix multiplication L @ Z</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">L</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="o">@</span> <span class="n">Z</span><span class="p">[:</span><span class="n">k</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="c1"># compute limits of truncation</span>
+            <span class="n">tl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lb</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">mu</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">col</span>
+            <span class="n">tu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ub</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">mu</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">col</span>
+            <span class="c1"># simulate N(mu,1) conditional on [tl,tu]</span>
+            <span class="n">Z</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">mu</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="n">TruncatedMVN</span><span class="o">.</span><span class="n">trandn</span><span class="p">(</span><span class="n">tl</span><span class="p">,</span> <span class="n">tu</span><span class="p">)</span>
+            <span class="c1"># update likelihood ratio</span>
+            <span class="n">logpr</span> <span class="o">+=</span> <span class="n">lnNormalProb</span><span class="p">(</span><span class="n">tl</span><span class="p">,</span> <span class="n">tu</span><span class="p">)</span> <span class="o">+</span> <span class="mf">.5</span> <span class="o">*</span> <span class="n">mu</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">mu</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">Z</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="k">return</span> <span class="n">logpr</span><span class="p">,</span> <span class="n">Z</span></div>
+
+
+<div class="viewcode-block" id="TruncatedMVN.trandn">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.trandn">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">trandn</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Sample generator for the truncated standard multivariate normal distribution :math:`X \sim N(0,I)` s.t.</span>
+<span class="sd">        :math:`lb&lt;X&lt;ub`.</span>
+
+<span class="sd">        If you wish to simulate a random variable 'Z' from the non-standard Gaussian :math:`N(m,s^2)`</span>
+<span class="sd">        conditional on :math:`lb&lt;Z&lt;ub`, then first simulate x=TruncatedMVNSampler.trandn((l-m)/s,(u-m)/s) and set</span>
+<span class="sd">        Z=m+s*x.</span>
+<span class="sd">        Infinite values for 'ub' and 'lb' are accepted.</span>
+
+<span class="sd">        :param np.ndarray lb: (size D) lower bound constrain of the normal distribution :math:`\mathbf lb`.</span>
+<span class="sd">        :param np.ndarray ub: (size D) upper bound constrain of the normal distribution :math:`\mathbf lb`.</span>
+
+<span class="sd">        :return: D samples if the truncated normal distribition x ~ N(0, I) subject to lb &lt; x &lt; ub.</span>
+<span class="sd">        :rtype: np.ndarray</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">lb</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">ub</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Lower bound (lb) and upper bound (ub) must be of the same length!"</span><span class="p">)</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">lb</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="mf">0.66</span>  <span class="c1"># threshold used in MATLAB implementation</span>
+        <span class="c1"># three cases to consider</span>
+        <span class="c1"># case 1: a&lt;lb&lt;ub</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="n">lb</span> <span class="o">&gt;</span> <span class="n">a</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">I</span><span class="p">):</span>
+            <span class="n">tl</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">tu</span> <span class="o">=</span> <span class="n">ub</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">x</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">=</span> <span class="n">TruncatedMVN</span><span class="o">.</span><span class="n">ntail</span><span class="p">(</span><span class="n">tl</span><span class="p">,</span> <span class="n">tu</span><span class="p">)</span>
+        <span class="c1"># case 2: lb&lt;ub&lt;-a</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="n">ub</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">a</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">J</span><span class="p">):</span>
+            <span class="n">tl</span> <span class="o">=</span> <span class="o">-</span><span class="n">ub</span><span class="p">[</span><span class="n">J</span><span class="p">]</span>
+            <span class="n">tu</span> <span class="o">=</span> <span class="o">-</span><span class="n">lb</span><span class="p">[</span><span class="n">J</span><span class="p">]</span>
+            <span class="n">x</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span> <span class="n">TruncatedMVN</span><span class="o">.</span><span class="n">ntail</span><span class="p">(</span><span class="n">tl</span><span class="p">,</span> <span class="n">tu</span><span class="p">)</span>
+        <span class="c1"># case 3: otherwise use inverse transform or accept-reject</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="o">~</span><span class="p">(</span><span class="n">I</span> <span class="o">|</span> <span class="n">J</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">I</span><span class="p">):</span>
+            <span class="n">tl</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">tu</span> <span class="o">=</span> <span class="n">ub</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">x</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">=</span> <span class="n">TruncatedMVN</span><span class="o">.</span><span class="n">tn</span><span class="p">(</span><span class="n">tl</span><span class="p">,</span> <span class="n">tu</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">x</span></div>
+
+
+<div class="viewcode-block" id="TruncatedMVN.tn">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.tn">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tn</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+        <span class="c1"># samples a column vector of length=len(lb)=len(ub) from the standard multivariate normal distribution</span>
+        <span class="c1"># truncated over the region [lb,ub], where -a&lt;lb&lt;ub&lt;a for some 'a' and lb and ub are column vectors</span>
+        <span class="c1"># uses acceptance rejection and inverse-transform method</span>
+
+        <span class="n">sw</span> <span class="o">=</span> <span class="n">tol</span>  <span class="c1"># controls switch between methods, threshold can be tuned for maximum speed for each platform</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">lb</span><span class="p">)</span>
+        <span class="c1"># case 1: abs(ub-lb)&gt;tol, uses accept-reject from randn</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ub</span> <span class="o">-</span> <span class="n">lb</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">sw</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">I</span><span class="p">):</span>
+            <span class="n">tl</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">tu</span> <span class="o">=</span> <span class="n">ub</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">x</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">=</span> <span class="n">TruncatedMVN</span><span class="o">.</span><span class="n">trnd</span><span class="p">(</span><span class="n">tl</span><span class="p">,</span> <span class="n">tu</span><span class="p">)</span>
+
+        <span class="c1"># case 2: abs(u-l)&lt;tol, uses inverse-transform</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="o">~</span><span class="n">I</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">I</span><span class="p">):</span>
+            <span class="n">tl</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">tu</span> <span class="o">=</span> <span class="n">ub</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">pl</span> <span class="o">=</span> <span class="n">special</span><span class="o">.</span><span class="n">erfc</span><span class="p">(</span><span class="n">tl</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+            <span class="n">pu</span> <span class="o">=</span> <span class="n">special</span><span class="o">.</span><span class="n">erfc</span><span class="p">(</span><span class="n">tu</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+            <span class="n">x</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">special</span><span class="o">.</span><span class="n">erfcinv</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">pl</span> <span class="o">-</span> <span class="p">(</span><span class="n">pl</span> <span class="o">-</span> <span class="n">pu</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tl</span><span class="p">))))</span>
+        <span class="k">return</span> <span class="n">x</span></div>
+
+
+<div class="viewcode-block" id="TruncatedMVN.trnd">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.trnd">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">trnd</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">):</span>
+        <span class="c1"># uses acceptance rejection to simulate from truncated normal</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lb</span><span class="p">))</span>  <span class="c1"># sample normal</span>
+        <span class="n">test</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">lb</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="n">ub</span><span class="p">)</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">test</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># while there are rejections</span>
+            <span class="n">ly</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">uy</span> <span class="o">=</span> <span class="n">ub</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">uy</span><span class="p">))</span>  <span class="c1"># resample</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span> <span class="o">&gt;</span> <span class="n">ly</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y</span> <span class="o">&lt;</span> <span class="n">uy</span><span class="p">)</span>  <span class="c1"># accepted</span>
+            <span class="n">x</span><span class="p">[</span><span class="n">I</span><span class="p">[</span><span class="n">idx</span><span class="p">]]</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">I</span><span class="p">[</span><span class="o">~</span><span class="n">idx</span><span class="p">]</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">x</span></div>
+
+
+<div class="viewcode-block" id="TruncatedMVN.ntail">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.ntail">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ntail</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">):</span>
+        <span class="c1"># samples a column vector of length=len(lb)=len(ub) from the standard multivariate normal distribution</span>
+        <span class="c1"># truncated over the region [lb,ub], where lb&gt;0 and lb and ub are column vectors</span>
+        <span class="c1"># uses acceptance-rejection from Rayleigh distr. similar to Marsaglia (1964)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">lb</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">ub</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Lower bound (lb) and upper bound (ub) must be of the same length!"</span><span class="p">)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="n">lb</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lb</span><span class="p">)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">ub</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">c</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">f</span><span class="p">)</span>  <span class="c1"># sample using Rayleigh</span>
+        <span class="c1"># keep list of rejected</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># while there are rejections</span>
+            <span class="n">cy</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="n">I</span><span class="p">]</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">cy</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">f</span><span class="p">[</span><span class="n">I</span><span class="p">])</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">cy</span>  <span class="c1"># accepted</span>
+            <span class="n">x</span><span class="p">[</span><span class="n">I</span><span class="p">[</span><span class="n">idx</span><span class="p">]]</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>  <span class="c1"># store the accepted</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">I</span><span class="p">[</span><span class="o">~</span><span class="n">idx</span><span class="p">]</span>  <span class="c1"># remove accepted from the list</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>  <span class="c1"># this Rayleigh transform can be delayed till the end</span></div>
+
+
+<div class="viewcode-block" id="TruncatedMVN.psy">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.psy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">psy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">mu</span><span class="p">):</span>
+        <span class="c1"># implements psi(x,mu); assumes scaled 'L' without diagonal</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">])</span>
+        <span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">])</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">L</span> <span class="o">@</span> <span class="n">x</span>
+        <span class="n">lt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lb</span> <span class="o">-</span> <span class="n">mu</span> <span class="o">-</span> <span class="n">c</span>
+        <span class="n">ut</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ub</span> <span class="o">-</span> <span class="n">mu</span> <span class="o">-</span> <span class="n">c</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">lnNormalProb</span><span class="p">(</span><span class="n">lt</span><span class="p">,</span> <span class="n">ut</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">mu</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">x</span> <span class="o">*</span> <span class="n">mu</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">p</span></div>
+
+
+<div class="viewcode-block" id="TruncatedMVN.get_gradient_function">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.get_gradient_function">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_gradient_function</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># wrapper to avoid dependancy on self</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">gradpsi</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+            <span class="c1"># implements gradient of psi(x) to find optimal exponential twisting, returns also the Jacobian</span>
+            <span class="c1"># NOTE: assumes scaled 'L' with zero diagonal</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+            <span class="n">mu</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">c</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="n">mu</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:]</span>
+
+            <span class="c1"># compute now ~l and ~u</span>
+            <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">d</span><span class="p">,</span> <span class="p">:]</span> <span class="o">@</span> <span class="n">x</span>
+            <span class="n">lt</span> <span class="o">=</span> <span class="n">l</span> <span class="o">-</span> <span class="n">mu</span> <span class="o">-</span> <span class="n">c</span>
+            <span class="n">ut</span> <span class="o">=</span> <span class="n">u</span> <span class="o">-</span> <span class="n">mu</span> <span class="o">-</span> <span class="n">c</span>
+
+            <span class="c1"># compute gradients avoiding catastrophic cancellation</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">lnNormalProb</span><span class="p">(</span><span class="n">lt</span><span class="p">,</span> <span class="n">ut</span><span class="p">)</span>
+            <span class="n">pl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">lt</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">w</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+            <span class="n">pu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">ut</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">w</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">pl</span> <span class="o">-</span> <span class="n">pu</span>
+
+            <span class="c1"># output the gradient</span>
+            <span class="n">dfdx</span> <span class="o">=</span> <span class="o">-</span> <span class="n">mu</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">L</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">T</span>
+            <span class="n">dfdm</span> <span class="o">=</span> <span class="n">mu</span> <span class="o">-</span> <span class="n">x</span> <span class="o">+</span> <span class="n">P</span>
+            <span class="n">grad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">dfdx</span><span class="p">,</span> <span class="n">dfdm</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+            <span class="c1"># construct jacobian</span>
+            <span class="n">lt</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">lt</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">ut</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">ut</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
+
+            <span class="n">dP</span> <span class="o">=</span> <span class="o">-</span> <span class="n">P</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">lt</span> <span class="o">*</span> <span class="n">pl</span> <span class="o">-</span> <span class="n">ut</span> <span class="o">*</span> <span class="n">pu</span>
+            <span class="n">DL</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">dP</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span> <span class="o">*</span> <span class="n">L</span>
+            <span class="n">mx</span> <span class="o">=</span> <span class="n">DL</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+            <span class="n">xx</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">DL</span>
+            <span class="n">mx</span> <span class="o">=</span> <span class="n">mx</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">xx</span> <span class="o">=</span> <span class="n">xx</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">block</span><span class="p">([[</span><span class="n">xx</span><span class="p">,</span> <span class="n">mx</span><span class="o">.</span><span class="n">T</span><span class="p">],</span>
+                          <span class="p">[</span><span class="n">mx</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">dP</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])]])</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">grad</span><span class="p">,</span> <span class="n">J</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">gradpsi</span></div>
+
+
+<div class="viewcode-block" id="TruncatedMVN.colperm">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.colperm">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">colperm</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+        <span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">orig_mu</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">perm</span><span class="o">.</span><span class="n">copy</span><span class="p">():</span>
+            <span class="n">pr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>  <span class="c1"># compute marginal prob.</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>  <span class="c1"># search remaining dimensions</span>
+            <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">)</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">D</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">s</span><span class="p">[</span><span class="n">s</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+            <span class="n">tl</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lb</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">-</span> <span class="n">L</span><span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="o">@</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">j</span><span class="p">])</span> <span class="o">/</span> <span class="n">s</span>
+            <span class="n">tu</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ub</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">-</span> <span class="n">L</span><span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="o">@</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">j</span><span class="p">])</span> <span class="o">/</span> <span class="n">s</span>
+            <span class="n">pr</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">=</span> <span class="n">lnNormalProb</span><span class="p">(</span><span class="n">tl</span><span class="p">,</span> <span class="n">tu</span><span class="p">)</span>
+            <span class="c1"># find smallest marginal dimension</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">pr</span><span class="p">)</span>
+
+            <span class="c1"># flip dimensions k--&gt;j</span>
+            <span class="n">jk</span> <span class="o">=</span> <span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+            <span class="n">kj</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">[</span><span class="n">jk</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">[</span><span class="n">kj</span><span class="p">,</span> <span class="p">:]</span>  <span class="c1"># update rows of cov</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">[:,</span> <span class="n">jk</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">[:,</span> <span class="n">kj</span><span class="p">]</span>  <span class="c1"># update cols of cov</span>
+            <span class="n">L</span><span class="p">[</span><span class="n">jk</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="n">kj</span><span class="p">,</span> <span class="p">:]</span>  <span class="c1"># update only rows of L</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lb</span><span class="p">[</span><span class="n">jk</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lb</span><span class="p">[</span><span class="n">kj</span><span class="p">]</span>  <span class="c1"># update integration limits</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ub</span><span class="p">[</span><span class="n">jk</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ub</span><span class="p">[</span><span class="n">kj</span><span class="p">]</span>  <span class="c1"># update integration limits</span>
+            <span class="n">perm</span><span class="p">[</span><span class="n">jk</span><span class="p">]</span> <span class="o">=</span> <span class="n">perm</span><span class="p">[</span><span class="n">kj</span><span class="p">]</span>  <span class="c1"># keep track of permutation</span>
+
+            <span class="c1"># construct L sequentially via Cholesky computation</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Sigma is not positive semi-definite"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span>
+            <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+            <span class="n">new_L</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="o">@</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+            <span class="n">L</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_L</span> <span class="o">/</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+
+            <span class="c1"># find mean value, z(j), of truncated normal</span>
+            <span class="n">tl</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lb</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">@</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+            <span class="n">tu</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ub</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">@</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">lnNormalProb</span><span class="p">(</span><span class="n">tl</span><span class="p">,</span> <span class="n">tu</span><span class="p">)</span>  <span class="c1"># aids in computing expected value of trunc. normal</span>
+            <span class="n">z</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">.5</span> <span class="o">*</span> <span class="n">tl</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">w</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">.5</span> <span class="o">*</span> <span class="n">tu</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">w</span><span class="p">))</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">L</span><span class="p">,</span> <span class="n">perm</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="lnNormalProb">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.lnNormalProb">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lnNormalProb</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="c1"># computes ln(P(a&lt;Z&lt;b)) where Z~N(0,1) very accurately for any 'a', 'b'</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="c1"># case b&gt;a&gt;0</span>
+    <span class="n">I</span> <span class="o">=</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">I</span><span class="p">):</span>
+        <span class="n">pa</span> <span class="o">=</span> <span class="n">lnPhi</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">I</span><span class="p">])</span>
+        <span class="n">pb</span> <span class="o">=</span> <span class="n">lnPhi</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="n">I</span><span class="p">])</span>
+        <span class="n">p</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">=</span> <span class="n">pa</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">pb</span> <span class="o">-</span> <span class="n">pa</span><span class="p">))</span>
+    <span class="c1"># case a&lt;b&lt;0</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">idx</span><span class="p">):</span>
+        <span class="n">pa</span> <span class="o">=</span> <span class="n">lnPhi</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>  <span class="c1"># log of lower tail</span>
+        <span class="n">pb</span> <span class="o">=</span> <span class="n">lnPhi</span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
+        <span class="n">p</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">pb</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">pa</span> <span class="o">-</span> <span class="n">pb</span><span class="p">))</span>
+    <span class="c1"># case a &lt; 0 &lt; b</span>
+    <span class="n">I</span> <span class="o">=</span> <span class="p">(</span><span class="o">~</span><span class="n">I</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="o">~</span><span class="n">idx</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">I</span><span class="p">):</span>
+        <span class="n">pa</span> <span class="o">=</span> <span class="n">special</span><span class="o">.</span><span class="n">erfc</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>  <span class="c1"># lower tail</span>
+        <span class="n">pb</span> <span class="o">=</span> <span class="n">special</span><span class="o">.</span><span class="n">erfc</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>  <span class="c1"># upper tail</span>
+        <span class="n">p</span><span class="p">[</span><span class="n">I</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">pa</span> <span class="o">-</span> <span class="n">pb</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">p</span></div>
+
+
+
+<div class="viewcode-block" id="lnPhi">
+<a class="viewcode-back" href="../../../api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.lnPhi">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lnPhi</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="c1"># computes logarithm of  tail of Z~N(0,1) mitigating numerical roundoff errors</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">special</span><span class="o">.</span><span class="n">erfcx</span><span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">+</span> <span class="n">EPS</span><span class="p">)</span>  <span class="c1"># divide by zeros error -&gt; add eps</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">stats</span>
+
+    <span class="n">d_test</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="c1"># random mu and cov</span>
+    <span class="n">mu_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">d_test</span><span class="p">)</span>
+    <span class="n">cov_test</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">d_test</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">d_test</span><span class="p">,</span> <span class="n">d_test</span><span class="p">))</span>
+    <span class="n">cov_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">cov_test</span><span class="p">)</span>
+    <span class="n">cov_test</span> <span class="o">+=</span> <span class="n">cov_test</span><span class="o">.</span><span class="n">T</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">cov_test</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span>
+    <span class="n">cov_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">cov_test</span><span class="p">,</span> <span class="n">cov_test</span><span class="p">)</span>
+
+    <span class="c1"># constraints</span>
+    <span class="n">lb_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">mu_test</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.</span>
+    <span class="n">ub_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">mu_test</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+
+    <span class="c1"># create truncated normal and sample from it</span>
+    <span class="n">n_samples_test</span> <span class="o">=</span> <span class="mi">100000</span>
+    <span class="n">samples_test</span> <span class="o">=</span> <span class="n">TruncatedMVN</span><span class="p">(</span><span class="n">mu_test</span><span class="p">,</span> <span class="n">cov_test</span><span class="p">,</span> <span class="n">lb_test</span><span class="p">,</span> <span class="n">ub_test</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">n_samples_test</span><span class="p">)</span>
+
+    <span class="n">idx_test</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+
+    <span class="n">ax2</span> <span class="o">=</span> <span class="n">ax1</span><span class="o">.</span><span class="n">twinx</span><span class="p">()</span>
+    <span class="n">x_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_test</span><span class="p">,</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x_test</span><span class="p">,</span> <span class="n">mu_test</span><span class="p">[</span><span class="n">idx_test</span><span class="p">],</span> <span class="n">cov_test</span><span class="p">[</span><span class="n">idx_test</span><span class="p">,</span> <span class="n">idx_test</span><span class="p">]),</span>
+             <span class="s1">'b--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Normal Distribution'</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">samples_test</span><span class="p">[</span><span class="n">idx_test</span><span class="p">,</span> <span class="p">:],</span> <span class="mi">100</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">histtype</span><span class="o">=</span><span class="s2">"step"</span><span class="p">,</span>
+             <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Truncated Normal Distribution, lb=</span><span class="si">{</span><span class="n">lb_test</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">, ub=</span><span class="si">{</span><span class="n">ub_test</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Done!'</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.nncs.nncs module &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="StarV.set package" href="StarV.set.html" />
+    <link rel="prev" title="StarV.nncs package" href="StarV.nncs.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="StarV.html">StarV package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="StarV.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API reference</a></li>
+          <li class="breadcrumb-item"><a href="StarV.html">StarV package</a></li>
+          <li class="breadcrumb-item"><a href="StarV.nncs.html">StarV.nncs package</a></li>
+      <li class="breadcrumb-item active">StarV.nncs.nncs module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/StarV.nncs.nncs.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-StarV.nncs.nncs">
+<span id="starv-nncs-nncs-module"></span><h1>StarV.nncs.nncs module<a class="headerlink" href="#module-StarV.nncs.nncs" title="Link to this heading"></a></h1>
+<p>Generic Neural Network Control System Class</p>
+<p>Dung Tran, 8/14/2023</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.ReachPRM_NNCS">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">ReachPRM_NNCS</span></span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#ReachPRM_NNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.ReachPRM_NNCS" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>reachability parameters for NNCS</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.VerifyPRM_NNCS">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">VerifyPRM_NNCS</span></span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#VerifyPRM_NNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.VerifyPRM_NNCS" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>reachability parameters for NNCS</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.VerifyRes_NNCS">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">VerifyRes_NNCS</span></span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#VerifyRes_NNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.VerifyRes_NNCS" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.NNCS">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">NNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">controller_net</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#NNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.NNCS" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Generic neural network control system class</p>
+<p>% nerual network control system architecture
+%
+%              —&gt;| plant —&gt; x(k+1)—————&gt;y(k+1)
+%             |                                       |
+%             |                                       |
+%             u(k) &lt;—- controller <a href="#id3"><span class="problematic" id="id4">|&lt;------ y(k)-----|</span></a>— (output feedback)
+%                                   <a href="#id1"><span class="problematic" id="id2">|</span></a>&lt;——————— ref_inputs
+%</p>
+<blockquote>
+<div><p>% the input to neural net controller is grouped into 2 group
+% the first group contains all the reference inputs</p>
+<p>% the first layer weight matrix of the controller is decomposed into two
+% submatrices: W = [W1 W2] where
+%              W1 is conresponding to I1 = v[k] (the reference input)
+%              W2 is conresponding to I2 = y[k] (the feedback inputs)</p>
+<p>% the reach set of the first layer of the controller is:
+%              R = f(W1 * I1 + W2 * I2 + b), b is the bias vector of
+%              the first layer, f is the activation function</p>
+<p>nO = 0; % number of output
+nI = 0; % number of inputs = size(I1, 1) + size(I2, 1) to the controller
+nI_ref = 0; % number of reference inputs to the controller
+nI_fb = 0; % number of feedback inputs to the controller</p>
+<p>% for reachability analysis
+method = ‘exact-star’; % by default
+plantReachSet = {};
+controllerReachSet = {};
+numCores = 1; % default setting, using single core for computation
+ref_I = []; % reference input set
+init_set = []; % initial set for the plant
+reachTime = 0;</p>
+<p>% for simulation
+simTraces = {}; % simulation trace
+controlTraces = {}; % control trace</p>
+<p>% use for falsification
+falsifyTraces = {};
+falsifyTime = 0;</p>
+</div></blockquote>
+<p>The controller network can be:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>feedforward with ReLU</p></li>
+<li><p>new activation functions will be added in future</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>The dynamical system can be:</dt><dd><ul class="simple">
+<li><p>Linear ODE</p></li>
+<li><p>Nonlinear ODE will be added in future</p></li>
+</ul>
+</dd>
+<dt>Properties:</dt><dd><dl class="simple">
+<dt>&#64;type: 1) linear-nncs: relu net + Linear ODEs</dt><dd><ol class="arabic simple" start="2">
+<li><p>nonlinear-nncs: relu net + Nonlinear ODEs / sigmoid net + ODEs</p></li>
+</ol>
+</dd>
+</dl>
+<p>&#64;in_dim: input dimension
+&#64;out_dim: output dimension</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">&#64;reach</span></span></dt>
+<dd><p>compute reachable set</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.NNCS.info">
+<span class="sig-name descname"><span class="pre">info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#NNCS.info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.NNCS.info" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.NNCS.reach">
+<span class="sig-name descname"><span class="pre">reach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reachPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#NNCS.reach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.NNCS.reach" title="Link to this definition"></a></dt>
+<dd><p>reachability analysis</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.NNCS.visualizeReachSet">
+<span class="sig-name descname"><span class="pre">visualizeReachSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'state'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'box'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0,</span> <span class="pre">1]</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#NNCS.visualizeReachSet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.NNCS.visualizeReachSet" title="Link to this definition"></a></dt>
+<dd><p>visualize reachable set</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.AEBS_NNCS">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">AEBS_NNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">controller</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transformer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#AEBS_NNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.AEBS_NNCS" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.verify_DLNNCS_MonteCarlo">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">verify_DLNNCS_MonteCarlo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verifyPRM</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N_samples</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#verify_DLNNCS_MonteCarlo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.verify_DLNNCS_MonteCarlo" title="Link to this definition"></a></dt>
+<dd><p>Use MonteCarlo sampling method for verification</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.check_SAT_sim_trace">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">check_SAT_sim_trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">unsafe_mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unsafe_vec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#check_SAT_sim_trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.check_SAT_sim_trace" title="Link to this definition"></a></dt>
+<dd><p>check satification of a single  simulation trace</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.simulate_DLNNCS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">simulate_DLNNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_vec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_input_vec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numSteps</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#simulate_DLNNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.simulate_DLNNCS" title="Link to this definition"></a></dt>
+<dd><p>simulate a DLNCS with a set of input samples</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.stepSim_DLNNCS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">stepSim_DLNNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_vec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_input_vec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#stepSim_DLNNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.stepSim_DLNNCS" title="Link to this definition"></a></dt>
+<dd><p>step simulation of DLNNCS</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.verifyBFS_DLNNCS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">verifyBFS_DLNNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verifyPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#verifyBFS_DLNNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.verifyBFS_DLNNCS" title="Link to this definition"></a></dt>
+<dd><p>Q^2 verification of DLNNCS</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.reachBFS_DLNNCS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">reachBFS_DLNNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reachPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#reachBFS_DLNNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.reachBFS_DLNNCS" title="Link to this definition"></a></dt>
+<dd><p>breath first search reachability of DLNNCS</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.stepReach_DLNNCS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">stepReach_DLNNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Xi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reachPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#stepReach_DLNNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.stepReach_DLNNCS" title="Link to this definition"></a></dt>
+<dd><p>one-step reachability analysis of Discrete linear NNCS, a normal NNCS with one controller and one plant</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.stepReach_DLNNCS_extended">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">stepReach_DLNNCS_extended</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Xi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reachPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#stepReach_DLNNCS_extended"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.stepReach_DLNNCS_extended" title="Link to this definition"></a></dt>
+<dd><p>one step reachability of discrete linear NNCS, extended to include the AEBS system</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.reachBFS_AEBS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">reachBFS_AEBS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">AEBS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reachPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#reachBFS_AEBS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.reachBFS_AEBS" title="Link to this definition"></a></dt>
+<dd><p>compute the reachable set of AEBS for multiple steps T, BFS reachability</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.stepReach_AEBS_multipleInitSets">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">stepReach_AEBS_multipleInitSets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">AEBS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#stepReach_AEBS_multipleInitSets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.stepReach_AEBS_multipleInitSets" title="Link to this definition"></a></dt>
+<dd><p>step reach of AEBS with multiple initial sets</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.stepReach_AEBS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">stepReach_AEBS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">AEBS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#stepReach_AEBS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.stepReach_AEBS" title="Link to this definition"></a></dt>
+<dd><p>step reachability of AEBS system</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.reachDFS_DLNNCS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">reachDFS_DLNNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reachPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#reachDFS_DLNNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.reachDFS_DLNNCS" title="Link to this definition"></a></dt>
+<dd><p>Depth First Search Reachability Analysis for Discrete Linear NNCS, extended to include AEBS system</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.check_sat_on_trace2">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">check_sat_on_trace2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#check_sat_on_trace2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.check_sat_on_trace2" title="Link to this definition"></a></dt>
+<dd><p>verify a temporal property on a single trace</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.check_sat_on_trace">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">check_sat_on_trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#check_sat_on_trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.check_sat_on_trace" title="Link to this definition"></a></dt>
+<dd><p>verify a temporal property on a single trace</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.check_sat_on_trace_for_full_analysis">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">check_sat_on_trace_for_full_analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#check_sat_on_trace_for_full_analysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.check_sat_on_trace_for_full_analysis" title="Link to this definition"></a></dt>
+<dd><p>verify a temporal property on a single trace</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.verify_temporal_specs_DLNNCS_with_timeOut">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">verify_temporal_specs_DLNNCS_with_timeOut</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verifyPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#verify_temporal_specs_DLNNCS_with_timeOut"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_with_timeOut" title="Link to this definition"></a></dt>
+<dd><p>verify temporal behaviors of DLNNCS</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.verify_temporal_specs_DLNNCS">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">verify_temporal_specs_DLNNCS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verifyPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#verify_temporal_specs_DLNNCS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.verify_temporal_specs_DLNNCS" title="Link to this definition"></a></dt>
+<dd><p>verify temporal behaviors of DLNNCS</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">verify_temporal_specs_DLNNCS_for_full_analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verifyPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#verify_temporal_specs_DLNNCS_for_full_analysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis" title="Link to this definition"></a></dt>
+<dd><p>verify temporal behaviors of DLNNCS</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis2">
+<span class="sig-prename descclassname"><span class="pre">StarV.nncs.nncs.</span></span><span class="sig-name descname"><span class="pre">verify_temporal_specs_DLNNCS_for_full_analysis2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ncs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verifyPRM</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/nncs/nncs.html#verify_temporal_specs_DLNNCS_for_full_analysis2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis2" title="Link to this definition"></a></dt>
+<dd><p>verify temporal behaviors of DLNNCS</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="StarV.nncs.html" class="btn btn-neutral float-left" title="StarV.nncs package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="StarV.set.html" class="btn btn-neutral float-right" title="StarV.set package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

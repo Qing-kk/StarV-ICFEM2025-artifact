@@ -1,0 +1,344 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifying your own system &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Architecture" href="architecture.html" />
+    <link rel="prev" title="Quick start: the timed harmonic oscillator" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Verifying your own system</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/verify_own_system.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="verifying-your-own-system">
+<h1>Verifying your own system<a class="headerlink" href="#verifying-your-own-system" title="Link to this heading"></a></h1>
+<p>The reproduction scripts in <code class="docutils literal notranslate"><span class="pre">artifacts/ICFEM2025_Massive_LS_ProbStarTL</span></code> hard-code the
+benchmarks of the paper. The artifact also has a <strong>general entry point</strong>,
+<code class="docutils literal notranslate"><span class="pre">StarV.verifier.krylov_func.linear_system_verifier</span></code>, for verifying any discrete-time linear
+system against ProbStarTL specifications, without writing reachability code:</p>
+<ul>
+<li><p>on the <strong>command line</strong>, from a JSON description of the system:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>verify_linear_system.py<span class="w"> </span>examples/linear_systems/harmonic_oscillator.json
+python3<span class="w"> </span>verify_linear_system.py<span class="w"> </span>my_system.json<span class="w"> </span>-o<span class="w"> </span>results.json<span class="w"> </span>--plot<span class="w"> </span>reach.png
+<span class="c1"># after `pip install -e .` the same command is also available as</span>
+starv-verify<span class="w"> </span>my_system.json
+</pre></div>
+</div>
+</li>
+<li><p>from <strong>Python</strong>, with <code class="docutils literal notranslate"><span class="pre">verify_linear_system(...)</span></code>.</p></li>
+</ul>
+<p>Both run the pipeline of the paper (see <a class="reference internal" href="architecture.html"><span class="std std-doc">Architecture</span></a>): inputs folded into the
+state, ProbStar of the uncertain initial set, Krylov reachability projected on the outputs, and
+ADNF → CDNF → probability for each specification.</p>
+<section id="the-system">
+<h2>The system<a class="headerlink" href="#the-system" title="Link to this heading"></a></h2>
+<div class="math notranslate nohighlight">
+\[\dot x = A x + B u, \qquad y = C x, \qquad x(0) \in [\underline{x}_0, \overline{x}_0],\quad
+u \in [\underline{u}, \overline{u}]\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(A\)</span> (<span class="math notranslate nohighlight">\(n \times n\)</span>) is required; <span class="math notranslate nohighlight">\(B\)</span> (<span class="math notranslate nohighlight">\(n \times k\)</span>) is optional. Inputs are constant over each
+step (they are folded into the state, giving a system of dimension <span class="math notranslate nohighlight">\(n + k\)</span>).</p></li>
+<li><p>Every uncertain initial state and input is a truncated Gaussian with mean at the centre of its
+interval and standard deviation (interval width)/(2·<code class="docutils literal notranslate"><span class="pre">sigma_factor</span></code>), <code class="docutils literal notranslate"><span class="pre">sigma_factor</span> <span class="pre">=</span> <span class="pre">3</span></code> by
+default, exactly as in the experiments of the paper. Fixed values use <code class="docutils literal notranslate"><span class="pre">lb</span> <span class="pre">=</span> <span class="pre">ub</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(C\)</span> (<span class="math notranslate nohighlight">\(p \times n\)</span>) selects the <strong>outputs</strong> the specifications talk about. Keep <span class="math notranslate nohighlight">\(p\)</span> small: the
+reachability cost grows with the number of outputs (one Krylov simulation per output with the
+default <code class="docutils literal notranslate"><span class="pre">projection</span> <span class="pre">=</span> <span class="pre">&quot;output&quot;</span></code>), not with <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+</ul>
+</section>
+<section id="specifications">
+<h2>Specifications<a class="headerlink" href="#specifications" title="Link to this heading"></a></h2>
+<p>Specifications are text, parsed by <code class="docutils literal notranslate"><span class="pre">parse_spec</span></code> and mapped one-to-one to the operators of
+<code class="docutils literal notranslate"><span class="pre">StarV.spec.dProbStarTL</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>text</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EVENTUALLY[a,b]</span> <span class="pre">φ</span></code></p></td>
+<td><p>φ holds at some step in <span class="math notranslate nohighlight">\([a, b]\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ALWAYS[a,b]</span> <span class="pre">φ</span></code></p></td>
+<td><p>φ holds at every step in <span class="math notranslate nohighlight">\([a, b]\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">φ</span> <span class="pre">AND</span> <span class="pre">ψ</span></code>, <code class="docutils literal notranslate"><span class="pre">φ</span> <span class="pre">OR</span> <span class="pre">ψ</span></code> (also <code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">||</span></code>)</p></td>
+<td><p>conjunction, disjunction</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">...</span> <span class="pre">)</span></code></p></td>
+<td><p>grouping / nesting</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">2*y1</span> <span class="pre">-</span> <span class="pre">y2</span> <span class="pre">&lt;=</span> <span class="pre">0.5</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;=</span> <span class="pre">4</span></code>, <code class="docutils literal notranslate"><span class="pre">y1</span> <span class="pre">&lt;</span> <span class="pre">y2</span> <span class="pre">+</span> <span class="pre">1</span></code></p></td>
+<td><p>linear atomic predicate over the output names</p></td>
+</tr>
+</tbody>
+</table>
+<p>Time bounds are <strong>step indices</strong> (<span class="math notranslate nohighlight">\(t = k h\)</span>); <code class="docutils literal notranslate"><span class="pre">end</span></code> stands for the last step. Negation is written
+by flipping the inequality. Examples from the paper:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>EVENTUALLY[0,4] x &gt;= 4
+ALWAYS[1,2] ( x &lt;= 4 OR ( EVENTUALLY[2,3] x &gt;= 4 ) )
+EVENTUALLY[0,200] y1 &gt;= 0.1 OR y2 &gt;= 0.15
+EVENTUALLY[100,200] ( y1 &lt;= 0.1 OR ( ALWAYS[100,200] y1 &gt;= 0.1 ) )
+</pre></div>
+</div>
+<p>A temporal operator applies to everything on its right up to the closing bracket of its group,
+following the ProbStarTL semantics of <code class="docutils literal notranslate"><span class="pre">dProbStarTL.Formula</span></code>.</p>
+</section>
+<section id="json-configuration">
+<h2>JSON configuration<a class="headerlink" href="#json-configuration" title="Link to this heading"></a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MNA5 circuit"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"StarV/util/data/lodes/MNA_5.mat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"A"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="nt">"B"</span><span class="p">:</span><span class="w"> </span><span class="s2">"B"</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"initial_state"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"ranges"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0:10"</span><span class="p">,</span><span class="w"> </span><span class="nt">"interval"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0002</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00025</span><span class="p">]}]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ranges"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0:5"</span><span class="p">,</span><span class="w"> </span><span class="nt">"interval"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">]},</span>
+<span class="w">               </span><span class="p">{</span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5:9"</span><span class="p">,</span><span class="w"> </span><span class="nt">"interval"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">]}]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"outputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"y1"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"y2"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"time_step"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"specifications"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"phi1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EVENTUALLY[0,200] y1 &gt;= 0.1 OR y2 &gt;= 0.15"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"phi2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ALWAYS[0,200] y1 &lt;= 0.1"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"krylov"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"m"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nt">"target_error"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">,</span><span class="w"> </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auto"</span><span class="p">,</span><span class="w"> </span><span class="nt">"projection"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auto"</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>key</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;file&quot;:</span> <span class="pre">&quot;.mat&quot;</span> <span class="pre">or</span> <span class="pre">&quot;.npz&quot;,</span> <span class="pre">&quot;A&quot;:</span> <span class="pre">var,</span> <span class="pre">&quot;B&quot;:</span> <span class="pre">var,</span> <span class="pre">&quot;C&quot;:</span> <span class="pre">var}</span></code> (variable names in the file; sparse matrices are accepted), or the matrices inline: <code class="docutils literal notranslate"><span class="pre">{&quot;A&quot;:</span> <span class="pre">[[...]],</span> <span class="pre">&quot;B&quot;:</span> <span class="pre">[[...]]}</span></code>. Relative paths are resolved from the JSON file, then from the StarV root.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_state</span></code>, <code class="docutils literal notranslate"><span class="pre">inputs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;lb&quot;:</span> <span class="pre">[...],</span> <span class="pre">&quot;ub&quot;:</span> <span class="pre">[...]}</span></code>, or <code class="docutils literal notranslate"><span class="pre">{&quot;default&quot;:</span> <span class="pre">[lb,</span> <span class="pre">ub],</span> <span class="pre">&quot;ranges&quot;:</span> <span class="pre">[{&quot;index&quot;:</span> <span class="pre">i</span> <span class="pre">|</span> <span class="pre">&quot;a:b&quot;</span> <span class="pre">|</span> <span class="pre">[i,</span> <span class="pre">j],</span> <span class="pre">&quot;interval&quot;:</span> <span class="pre">[lb,</span> <span class="pre">ub]}]}</span></code> for large systems</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outputs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;name&quot;:</span> <span class="pre">state_index}</span></code> or <code class="docutils literal notranslate"><span class="pre">{&quot;name&quot;:</span> <span class="pre">{&quot;i&quot;:</span> <span class="pre">coeff,</span> <span class="pre">...}}</span></code> (a row of <span class="math notranslate nohighlight">\(C\)</span>); <code class="docutils literal notranslate"><span class="pre">&quot;model&quot;</span></code> uses the <code class="docutils literal notranslate"><span class="pre">C</span></code> of the model file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">time_step</span></code>, <code class="docutils literal notranslate"><span class="pre">steps</span></code> / <code class="docutils literal notranslate"><span class="pre">horizon</span></code></p></td>
+<td><p>step size <span class="math notranslate nohighlight">\(h\)</span> and number of steps (or horizon <span class="math notranslate nohighlight">\(T = h \cdot\)</span> steps)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">specifications</span></code></p></td>
+<td><p>list or <code class="docutils literal notranslate"><span class="pre">{&quot;name&quot;:</span> <span class="pre">&quot;formula&quot;}</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">m</span></code> (initial Krylov dimension), <code class="docutils literal notranslate"><span class="pre">target_error</span></code>, <code class="docutils literal notranslate"><span class="pre">samples</span></code>, <code class="docutils literal notranslate"><span class="pre">tolerance</span></code>, <code class="docutils literal notranslate"><span class="pre">method</span></code> (<code class="docutils literal notranslate"><span class="pre">arnoldi</span></code>, <code class="docutils literal notranslate"><span class="pre">lanczos</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code> = Lanczos for symmetric dynamics), <code class="docutils literal notranslate"><span class="pre">projection</span></code> (<code class="docutils literal notranslate"><span class="pre">output</span></code>, <code class="docutils literal notranslate"><span class="pre">initial</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_factor</span></code></p></td>
+<td><p>standard deviations between interval centre and bounds (default 3)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The command prints one row per specification with <span class="math notranslate nohighlight">\(N_{adnf}\)</span>, <span class="math notranslate nohighlight">\(N_{cdnf}\)</span>, <span class="math notranslate nohighlight">\(p_{\min}\)</span>,
+<span class="math notranslate nohighlight">\(p_{\max}\)</span> (equal, <em>exact</em>, when the CDNF has at most ten disjuncts; otherwise optimistic
+<em>bounds</em>) and the reachability / checking / total times. <code class="docutils literal notranslate"><span class="pre">-o</span></code> writes the same as JSON;
+<code class="docutils literal notranslate"><span class="pre">--plot</span></code> draws the reachable sets of the first two outputs.</p>
+<p>Two ready-made configurations are in <code class="docutils literal notranslate"><span class="pre">examples/linear_systems/</span></code>: <code class="docutils literal notranslate"><span class="pre">harmonic_oscillator.json</span></code>
+(Example 1 of the paper, under a second) and <code class="docutils literal notranslate"><span class="pre">mna5.json</span></code> (the 10,922-dimensional MNA5 benchmark,
+about 25 s and 32 GB of RAM); both give the same results as the reproduction scripts.</p>
+</section>
+<section id="python-api">
+<h2>Python API<a class="headerlink" href="#python-api" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.verifier.krylov_func.linear_system_verifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">verify_linear_system</span>
+
+<span class="n">n</span> <span class="o">=</span> <span class="mi">1000</span>                                   <span class="c1"># heat rod with a heater at cell 0</span>
+<span class="n">A</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">A</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.5</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">));</span> <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">x0_lb</span><span class="p">,</span> <span class="n">x0_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">);</span> <span class="n">x0_lb</span><span class="p">[:</span><span class="mi">20</span><span class="p">],</span> <span class="n">x0_ub</span><span class="p">[:</span><span class="mi">20</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.1</span>
+<span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">));</span> <span class="n">C</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">verify_linear_system</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="p">{</span><span class="s1">'phi1'</span><span class="p">:</span> <span class="s1">'ALWAYS[50,end] T10 &gt;= 0.6'</span><span class="p">},</span> <span class="n">x0_lb</span><span class="p">,</span> <span class="n">x0_ub</span><span class="p">,</span>
+                           <span class="n">h</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="n">B</span><span class="p">,</span> <span class="n">u_lb</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">u_ub</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">],</span>
+                           <span class="n">C</span><span class="o">=</span><span class="n">C</span><span class="p">,</span> <span class="n">output_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'T10'</span><span class="p">,</span> <span class="s1">'T30'</span><span class="p">],</span> <span class="n">m</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s1">'results'</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># N_adnf, N_cdnf, p_min, p_max, exact, t_r, t_c, t_v</span>
+<span class="n">R</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s1">'signal'</span><span class="p">]</span>             <span class="c1"># the ProbStar signal R_0 .. R_100 on (T10, T30)</span>
+</pre></div>
+</div>
+<p>The complete example is <code class="docutils literal notranslate"><span class="pre">tutorials/probstar_temporal_logic/tutorial_verify_your_own_system.py</span></code>;
+the tests are in <code class="docutils literal notranslate"><span class="pre">tests/test_linear_system_verifier.py</span></code>. See the API reference of
+<a class="reference internal" href="api/StarV.verifier.krylov_func.linear_system_verifier.html#module-StarV.verifier.krylov_func.linear_system_verifier" title="StarV.verifier.krylov_func.linear_system_verifier"><code class="xref py py-mod docutils literal notranslate"><span class="pre">StarV.verifier.krylov_func.linear_system_verifier</span></code></a> for all parameters.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<p>The entry point inherits the scope of the method: discrete-time LTI systems, inputs constant over
+each step, bounded horizons, and linear atomic predicates; the <code class="docutils literal notranslate"><span class="pre">UNTIL</span></code> operator and negation of
+compound formulas are not supported. The exact probability is computed for CDNFs with at most ten
+disjuncts; long <em>always</em>/<em>eventually</em> windows over disjunctions can produce large CDNFs and long
+checking times.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="Quick start: the timed harmonic oscillator" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="architecture.html" class="btn btn-neutral float-right" title="Architecture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1143 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.layer.AvgPool2DLayer &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.layer.AvgPool2DLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.layer.AvgPool2DLayer</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">Average Pooling 2D Layer Class</span>
+<span class="sd">Sung Woo Choi, 11/16/2023</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.imagestar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparseimagestar2dcoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseImageStar2DCOO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparseimagestar2dcsr</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseImageStar2DCSR</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparseimagestar</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<div class="viewcode-block" id="AvgPool2DLayer">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AvgPool2DLayer</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" AvgPool2DLayer Class</span>
+<span class="sd">    </span>
+<span class="sd">        properties:</span>
+
+<span class="sd">        methods:</span>
+<span class="sd">        </span>
+
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">kernel_size</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="n">stride</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="c1"># e.g.: stride = (2, 2) or [3, 3] or 1</span>
+            <span class="n">padding</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="c1"># e.g.: padding = (0, 0) or [1, 1] or 2</span>
+            <span class="n">module</span> <span class="o">=</span> <span class="s1">'default'</span><span class="p">,</span> <span class="c1"># 'default' or 'pytorch'</span>
+            <span class="n">dtype</span> <span class="o">=</span> <span class="s1">'float64'</span><span class="p">,</span> <span class="c1"># 'float64' or 'float32'</span>
+        <span class="p">):</span>
+        
+        <span class="k">assert</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'default'</span><span class="p">,</span> <span class="s1">'pytorch'</span><span class="p">],</span> \
+        <span class="s1">'error: Conv2DLayer supports moudles: </span><span class="se">\'</span><span class="s1">default</span><span class="se">\'</span><span class="s1">, which use numpy kernels, and </span><span class="se">\'</span><span class="s1">pytorch</span><span class="se">\'</span><span class="s1">'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">=</span> <span class="n">module</span>
+
+        <span class="k">if</span> <span class="n">dtype</span> <span class="o">==</span> <span class="s1">'float32'</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">numpy_dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">torch_dtype</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">float32</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">numpy_dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">torch_dtype</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">float64</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">:</span>
+            <span class="c1"># check stride, padding, and dilation</span>
+
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kernel_size</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kernel_size</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> \
+                   <span class="nb">isinstance</span><span class="p">(</span><span class="n">kernel_size</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stride</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+            <span class="sa">f</span><span class="s1">'error: kernel_size should be a tuple, list, numpy ndarray, or int but received </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">kernel_size</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stride</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stride</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> \
+                   <span class="nb">isinstance</span><span class="p">(</span><span class="n">stride</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stride</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+            <span class="sa">f</span><span class="s1">'error: stride should be a tuple, list, numpy ndarray, or int but received </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">stride</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">padding</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">padding</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> \
+                   <span class="nb">isinstance</span><span class="p">(</span><span class="n">padding</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stride</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+            <span class="sa">f</span><span class="s1">'error: padding should be a tuple, list, numpy ndarray, or in tbut received </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kernel_size</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                <span class="k">assert</span> <span class="n">kernel_size</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: kernel size should non-negative integer'</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span><span class="o">*</span><span class="n">kernel_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kernel_size</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="k">assert</span> <span class="n">kernel_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: kernel size should non-negative integer'</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span><span class="o">*</span><span class="n">kernel_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">kernel_size</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="k">assert</span> <span class="n">kernel_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">kernel_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: kernel size should non-negative integers'</span>              
+                    <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">kernel_size</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: incorrect kernel size'</span><span class="p">)</span>
+ 
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">padding</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                <span class="k">assert</span> <span class="n">padding</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: padding should non-negative integers'</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">padding</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int16</span><span class="p">)</span><span class="o">*</span><span class="n">padding</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">padding</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span>
+                <span class="k">assert</span> <span class="p">(</span><span class="n">padding</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(),</span> <span class="s1">'error: padding should non-negative integers'</span>
+
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">padding</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int16</span><span class="p">)</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="n">padding</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">padding</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span>
+                            <span class="n">padding</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">2</span><span class="p">]])</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">padding</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span>
+            <span class="k">assert</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">padding</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(),</span> <span class="s1">'error: padding should be at most half of kernel size'</span>
+            
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stride</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                <span class="k">assert</span> <span class="n">stride</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: stride should positive integer'</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">stride</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span><span class="o">*</span><span class="n">stride</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stride</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="k">assert</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: stride should positive integer'</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">stride</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span><span class="o">*</span><span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">stride</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="k">assert</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: stride should positive integers'</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">stride</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">stride</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: incorrect padding'</span><span class="p">)</span>
+                
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'pytorch'</span><span class="p">:</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">layer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">AvgPool2d</span><span class="p">(</span>
+                <span class="n">kernel_size</span> <span class="o">=</span> <span class="n">kernel_size</span><span class="p">,</span>
+                <span class="n">stride</span> <span class="o">=</span> <span class="n">stride</span><span class="p">,</span>
+                <span class="n">padding</span> <span class="o">=</span> <span class="n">padding</span><span class="p">,</span>
+            <span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Average Pooling 2D Layer'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'module: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">module</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'kernel size: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'stride: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stride</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'padding: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">padding</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
+    
+<div class="viewcode-block" id="AvgPool2DLayer.info">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.info">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AvgPool2DLayer.pad_coo">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_coo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pad_coo</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">,</span> <span class="n">tocsr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">row</span> <span class="o">//</span> <span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">row</span> <span class="o">+=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="p">((</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+        <span class="n">mo</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">no</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">tocsr</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="nb">input</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="nb">input</span><span class="o">.</span><span class="n">col</span><span class="p">)),</span> <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">mo</span><span class="o">*</span><span class="n">no</span><span class="o">*</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">((</span><span class="nb">input</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="nb">input</span><span class="o">.</span><span class="n">col</span><span class="p">)),</span> <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">mo</span><span class="o">*</span><span class="n">no</span><span class="o">*</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">mo</span><span class="p">,</span> <span class="n">no</span></div>
+
+
+<div class="viewcode-block" id="AvgPool2DLayer.pad_csr_via_coo">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_csr_via_coo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pad_csr_via_coo</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">,</span> <span class="n">tocoo</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tocoo</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">pad_coo</span><span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">tocoo</span><span class="p">(</span><span class="kc">False</span><span class="p">),</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">pad_coo</span><span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">tocoo</span><span class="p">(</span><span class="kc">False</span><span class="p">),</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">,</span> <span class="n">tocsr</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="AvgPool2DLayer.pad_csr">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_csr">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pad_csr</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">pad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">pad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">pad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        
+        <span class="n">t</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">pad</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">+</span><span class="n">pad</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        <span class="n">bp</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">t</span><span class="o">*</span><span class="n">pad</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">pad</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+        <span class="n">ep</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">t</span><span class="o">*</span><span class="n">pad</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">pad</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="o">+</span><span class="mi">1</span>
+        
+        <span class="n">ptr</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">indptr</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="n">ptr</span><span class="o">.</span><span class="n">dtype</span>
+        <span class="n">indptr</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">bp</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)]</span>
+        
+        <span class="n">k</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">pad</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">+</span><span class="n">pad</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="o">*</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">i</span><span class="o">*</span><span class="n">k</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">k</span>
+            <span class="n">indptr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ptr</span><span class="p">[</span><span class="n">b</span><span class="p">:</span><span class="n">e</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+                <span class="n">indptr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ptr</span><span class="p">[</span><span class="n">e</span><span class="p">]</span><span class="o">*</span><span class="n">r</span><span class="p">)</span>
+
+        <span class="n">indptr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ptr</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">ep</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">))</span>
+        <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">indptr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        
+        <span class="n">mo</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">pad</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">pad</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">no</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">pad</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">pad</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        
+        <span class="n">output</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="nb">input</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="nb">input</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">mo</span><span class="o">*</span><span class="n">no</span><span class="o">*</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">mo</span><span class="p">,</span> <span class="n">no</span></div>
+
+    
+    <span class="c1"># def pad_csr(input, shape, padding, tocsc=False, tocoo=False):</span>
+    <span class="c1">#     output, mo, no = AvgPool2DLayer.pad_coo(input.tocoo(False), shape, padding, tocsc=tocsc)</span>
+    <span class="c1">#     if tocsc is True or tocoo is True:</span>
+    <span class="c1">#         return output, mo, no</span>
+    <span class="c1">#     else:</span>
+    <span class="c1">#         return output.tocsr(False), mo, no</span>
+        
+<div class="viewcode-block" id="AvgPool2DLayer.add_zero_padding">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.add_zero_padding">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_zero_padding</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">padding</span><span class="p">):</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+        <span class="s1">'error: input should be numpy ndarray'</span>
+
+        <span class="k">if</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">input</span>
+        
+        <span class="n">in_dim</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">ndim</span>
+        <span class="k">if</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">w</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">input</span><span class="o">.</span><span class="n">dtype</span>
+            <span class="p">)</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span><span class="n">h</span><span class="o">+</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span><span class="n">w</span><span class="o">+</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="nb">input</span>
+
+        <span class="k">elif</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">w</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">input</span><span class="o">.</span><span class="n">dtype</span>
+            <span class="p">)</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span><span class="n">h</span><span class="o">+</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span><span class="n">w</span><span class="o">+</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">:]</span> <span class="o">=</span> <span class="nb">input</span>
+
+        <span class="k">elif</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">w</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">input</span><span class="o">.</span><span class="n">dtype</span>
+            <span class="p">)</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span><span class="n">h</span><span class="o">+</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span><span class="n">w</span><span class="o">+</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">input</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
+                <span class="s1">'Invalid number of input dimensions; it should be between 2D and 4D'</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">out</span></div>
+
+    
+<div class="viewcode-block" id="AvgPool2DLayer.get_output_size">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.get_output_size">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_output_size</span><span class="p">(</span><span class="n">in_height</span><span class="p">,</span> <span class="n">in_width</span><span class="p">,</span> <span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">):</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">in_height</span><span class="p">,</span> <span class="n">in_width</span>
+        <span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="n">kernel_size</span>
+        <span class="n">ho</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span>
+            <span class="p">((</span><span class="n">h</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">H</span><span class="p">)</span> <span class="o">//</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">wo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span>
+            <span class="p">((</span><span class="n">w</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">W</span><span class="p">)</span> <span class="o">//</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="n">ho</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">wo</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: the shape of resulting output should be positive'</span>
+        <span class="k">return</span> <span class="n">ho</span><span class="p">,</span> <span class="n">wo</span></div>
+
+
+<div class="viewcode-block" id="AvgPool2DLayer.get_output_size_sparse">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.get_output_size_sparse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_output_size_sparse</span><span class="p">(</span><span class="n">in_height</span><span class="p">,</span> <span class="n">in_width</span><span class="p">,</span> <span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">):</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">in_height</span><span class="p">,</span> <span class="n">in_width</span>
+        <span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="n">kernel_size</span>
+
+        <span class="n">ho</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">H</span><span class="p">)</span> <span class="o">//</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">wo</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">W</span><span class="p">)</span> <span class="o">//</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+        
+        <span class="k">assert</span> <span class="n">ho</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">wo</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: the shape of resulting output should be positive'</span>
+        <span class="k">return</span> <span class="n">ho</span><span class="p">,</span> <span class="n">wo</span></div>
+
+        
+<div class="viewcode-block" id="AvgPool2DLayer.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.evaluate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            For module == 'default' set up:</span>
+<span class="sd">                @input: (H, W, C, N); H: height, W: width, C: input channel, N: batch or number of predicates</span>
+
+<span class="sd">            For module == 'pytorch' set up:</span>
+<span class="sd">                @input: (N, C, H, W); N: batch or number of predicates, C: input channel, H: height, W: width </span>
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'pytorch'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgpool2d_pytorch</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgpool2d</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span></div>
+
+        
+        
+<div class="viewcode-block" id="AvgPool2DLayer.avgpool2d_pytorch">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_pytorch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">avgpool2d_pytorch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Args:</span>
+<span class="sd">               @input: dataset in pytorch with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+
+<span class="sd">            Return: </span>
+<span class="sd">               @R: convolved dataset</span>
+<span class="sd">        """</span>
+        
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">AvgPool2d</span><span class="p">),</span> <span class="s1">'</span><span class="se">\'</span><span class="s1">layer</span><span class="se">\'</span><span class="s1"> should be torch.nn.AvgPool2d for </span><span class="se">\'</span><span class="s1">pytorch</span><span class="se">\'</span><span class="s1"> module'</span>
+
+        <span class="n">in_dim</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">ndim</span>
+        <span class="k">if</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">H</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">N</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span>
+        <span class="k">elif</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">H</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span>
+            <span class="n">N</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'input should be either 2D, 3D, or 4D tensor'</span><span class="p">)</span>
+        
+        <span class="nb">input</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+        <span class="c1"># change input shape from (H, W, C, N) to (N, C, H, W)</span>
+        <span class="nb">input</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">transpose</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+        <span class="nb">input</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span><span class="o">.</span><span class="n">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">torch_dtype</span><span class="p">)</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="c1"># change input shape to H, W, C, N</span>
+        <span class="n">output</span><span class="o">.</span><span class="n">transpose</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+        
+        <span class="c1"># if in_dim == 3:</span>
+        <span class="c1">#     output = output.reshape(H, W, C) </span>
+
+        <span class="k">return</span> <span class="n">output</span></div>
+
+
+
+<div class="viewcode-block" id="AvgPool2DLayer.avgpool2d_basic">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_basic">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">avgpool2d_basic</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" </span>
+<span class="sd">            Average pooling 2D</span>
+
+<span class="sd">            Args:</span>
+<span class="sd">               @input: dataset in numpy with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+
+<span class="sd">            Return: </span>
+<span class="sd">               @R: convolved dataset</span>
+<span class="sd">        </span>
+<span class="sd">        """</span>
+        <span class="n">stride</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stride</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">padding</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+        <span class="s1">'error: input should be numpy ndarray'</span>
+
+        <span class="n">dtype</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">dtype</span>
+        <span class="n">in_dim</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">ndim</span>
+        <span class="k">assert</span> <span class="n">in_dim</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">in_dim</span> <span class="o">&lt;=</span> <span class="mi">4</span><span class="p">,</span> \
+        <span class="s1">'error: input should be 2D, 3D, or 4D numpy ndarray'</span>
+
+        <span class="nb">input</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="nb">input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="nb">input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span>
+        
+        <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span>
+        <span class="n">ho</span><span class="p">,</span> <span class="n">wo</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">get_output_size</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+        <span class="c1"># pad_input = AvgPool2DLayer.add_zero_padding(input, padding)</span>
+        <span class="n">pad_input</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="p">((</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'constant'</span><span class="p">)</span>
+
+        <span class="n">output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">ho</span><span class="p">,</span> <span class="n">wo</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+                <span class="n">working_input</span> <span class="o">=</span> <span class="n">pad_input</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">k</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+                <span class="n">out_ch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">ho</span><span class="p">,</span> <span class="n">wo</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ho</span><span class="p">):</span>
+                    <span class="n">i_stride</span> <span class="o">=</span> <span class="n">i</span><span class="o">*</span><span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+                    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">wo</span><span class="p">):</span>
+                        <span class="n">j_stride</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                        <span class="n">out_ch</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">working_input</span><span class="p">[</span><span class="n">i_stride</span> <span class="p">:</span> <span class="n">i_stride</span><span class="o">+</span><span class="n">H</span><span class="p">,</span> 
+                                                            <span class="n">j_stride</span> <span class="p">:</span> <span class="n">j_stride</span><span class="o">+</span><span class="n">W</span><span class="p">])</span>
+
+                <span class="n">output</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">k</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_ch</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">output</span> <span class="o">/</span> <span class="p">(</span><span class="n">H</span><span class="o">*</span><span class="n">W</span><span class="p">)</span>
+
+        <span class="c1"># if in_dim == 2:</span>
+        <span class="c1">#     output = output.reshape(ho, wo)</span>
+        <span class="c1"># elif in_dim == 3:</span>
+        <span class="c1">#     output = output.reshape(ho, wo, c)</span>
+        <span class="k">return</span> <span class="n">output</span></div>
+
+    
+<div class="viewcode-block" id="AvgPool2DLayer.avgpool2d">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">avgpool2d</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" </span>
+<span class="sd">            Average pooling 2D</span>
+
+<span class="sd">            Args:</span>
+<span class="sd">               @input: dataset in numpy with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+
+<span class="sd">            Return: </span>
+<span class="sd">               @R: convolved dataset</span>
+<span class="sd">        </span>
+<span class="sd">        """</span>
+        <span class="n">stride</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stride</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">padding</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+        <span class="s1">'error: input should be numpy ndarray'</span>
+
+        <span class="n">dtype</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">dtype</span>
+        <span class="n">in_dim</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">ndim</span>
+        <span class="k">assert</span> <span class="n">in_dim</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">in_dim</span> <span class="o">&lt;=</span> <span class="mi">4</span><span class="p">,</span> \
+        <span class="s1">'error: input should be 2D, 3D, or 4D numpy ndarray'</span>
+
+        <span class="k">if</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="nb">input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">in_dim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="nb">input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span>
+        
+        <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span>
+        <span class="n">mo</span><span class="p">,</span> <span class="n">no</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">get_output_size</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">m</span> <span class="o">+=</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">n</span> <span class="o">+=</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">XF</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="p">((</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'constant'</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">m</span><span class="o">*</span><span class="n">n</span><span class="o">*</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">XF</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">m</span><span class="o">*</span><span class="n">n</span><span class="o">*</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+
+        <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">c</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">K</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">q</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'constant'</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">Z_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">noc</span> <span class="o">=</span> <span class="n">no</span><span class="o">*</span><span class="n">c</span>
+        <span class="n">ko</span> <span class="o">=</span> <span class="n">mo</span><span class="o">*</span><span class="n">noc</span>
+        
+        <span class="n">i_shift</span> <span class="o">=</span> <span class="n">n</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">j_shift</span> <span class="o">=</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">c</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">ko</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+        <span class="n">i_</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">mo</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">no</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+                    <span class="n">ind</span> <span class="o">=</span> <span class="n">i</span><span class="o">*</span><span class="n">i_shift</span> <span class="o">+</span> <span class="n">j</span><span class="o">*</span><span class="n">j_shift</span> <span class="o">+</span> <span class="n">k</span> <span class="o">+</span> <span class="n">Z_indices</span>
+                    <span class="n">output</span><span class="p">[</span><span class="n">i_</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">XF</span><span class="p">[</span><span class="n">ind</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="c1">#XF in [m*n*c, b]</span>
+                    <span class="n">i_</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">output</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span><span class="o">*</span><span class="n">q</span><span class="p">)</span>
+
+        <span class="c1"># i_shift = n * stride[0] * c</span>
+        <span class="c1"># j_shift = stride[1]</span>
+
+        <span class="c1"># noc = no*c</span>
+        <span class="c1"># ko = mo*noc</span>
+        <span class="c1"># output = np.zeros([ko, b])</span>
+        <span class="c1"># for i in range(ko):</span>
+        <span class="c1">#     ind = (i//noc)*i_shift + (i%noc)*j_shift + Z_indices</span>
+        <span class="c1">#     output[i, :] = XF[ind, :].sum(axis=0) #XF in [m*n*c, b]</span>
+        <span class="c1"># output = output / (p*q)</span>
+
+        <span class="c1">## slower</span>
+        <span class="c1"># output = np.zeros([ko, p*q, b])</span>
+        <span class="c1"># for i in range(ko):s</span>
+        <span class="c1">#     ind = (i//noc)*i_shift + (i%noc)*j_shift + Z_indices</span>
+        <span class="c1">#     output[i, :, :] = XF[ind, :] #XF in [m*n*c, b]</span>
+        <span class="c1"># output = output.sum(axis=1) / (p*q)</span>
+            
+        <span class="c1"># if in_dim == 2:</span>
+        <span class="c1">#     output = output.reshape(mo, no)</span>
+        <span class="c1"># elif in_dim == 3:</span>
+        <span class="c1">#     output = output.reshape(mo, no, c)</span>
+        <span class="c1"># else:</span>
+        <span class="c1">#     output = output.reshape(mo, no, c, b)</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="n">no</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output</span></div>
+
+    
+<div class="viewcode-block" id="AvgPool2DLayer.avgpool2d_sparse">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_sparse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">avgpool2d_sparse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Convolution 2D for sparse images</span>
+
+<span class="sd">            Args:</span>
+<span class="sd">                @input: dataset in numpy with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+<span class="sd">                @input: SparseImage</span>
+<span class="sd">            Return: </span>
+<span class="sd">               @R: convolved dataset</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">,</span> <span class="s1">'error: avgpool2d_sparse() support </span><span class="se">\'</span><span class="s1">default</span><span class="se">\'</span><span class="s1"> module'</span>
+        
+        <span class="n">stride</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stride</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">padding</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">dtype</span>
+        
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">SparseImage</span><span class="p">),</span> \
+        <span class="s1">'error: input should be a SparseImage'</span>
+
+        <span class="nb">input</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+        <span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span>
+        <span class="n">ho</span><span class="p">,</span> <span class="n">wo</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">get_output_size_sparse</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+
+        <span class="n">h</span> <span class="o">+=</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">w</span> <span class="o">+=</span> <span class="mi">2</span><span class="o">*</span><span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="n">div</span> <span class="o">=</span> <span class="n">H</span><span class="o">*</span><span class="n">W</span>
+        <span class="n">sp_im</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">n_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span> <span class="c1"># number of predicates</span>
+            
+            <span class="n">im3d</span> <span class="o">=</span> <span class="n">SparseImage3D</span><span class="p">(</span><span class="n">ho</span><span class="p">,</span> <span class="n">wo</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n_</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">c_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">c</span><span class="p">):</span> <span class="c1"># number of channels</span>
+                <span class="n">nnz</span><span class="p">,</span> <span class="n">val</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+                <span class="n">im</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">n_</span><span class="p">]</span><span class="o">.</span><span class="n">channel</span><span class="p">[</span><span class="n">c_</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">im</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                
+                <span class="c1"># apply padding to input</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">col</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">col</span> <span class="o">+</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">data</span>
+
+                <span class="n">rl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">ho</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">((</span><span class="n">row</span> <span class="o">-</span> <span class="n">H</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">])))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span>
+                <span class="n">ru</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">ho</span><span class="p">,</span> <span class="n">row</span> <span class="o">//</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span>
+
+                <span class="n">cl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">wo</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">((</span><span class="n">col</span> <span class="o">-</span> <span class="n">W</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">])))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span>
+                <span class="n">cu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">wo</span><span class="p">,</span> <span class="n">col</span> <span class="o">//</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span>
+
+                <span class="k">for</span> <span class="n">o_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)):</span>
+                    <span class="k">for</span> <span class="n">row_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rl</span><span class="p">[</span><span class="n">o_</span><span class="p">],</span> <span class="n">ru</span><span class="p">[</span><span class="n">o_</span><span class="p">]):</span>
+                        <span class="k">for</span> <span class="n">col_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cl</span><span class="p">[</span><span class="n">o_</span><span class="p">],</span> <span class="n">cu</span><span class="p">[</span><span class="n">o_</span><span class="p">]):</span>
+                            <span class="n">nnz</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">row_</span><span class="p">,</span> <span class="n">col_</span><span class="p">])</span>
+                            <span class="n">val</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">o_</span><span class="p">])</span>
+
+                <span class="n">nnz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">nnz</span><span class="p">)</span>
+                <span class="n">val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+                <span class="c1">#inverse_indices</span>
+                <span class="n">U</span><span class="p">,</span> <span class="n">inv_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">nnz</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">N</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+                <span class="n">new_v</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+                    <span class="n">new_v</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">val</span><span class="p">[</span><span class="n">inv_indices</span> <span class="o">==</span> <span class="n">q</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">div</span><span class="p">)</span>
+                <span class="n">new_v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">new_v</span><span class="p">)</span>
+
+                <span class="n">new_row</span> <span class="o">=</span> <span class="n">U</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">new_col</span> <span class="o">=</span> <span class="n">U</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+                <span class="n">im2d</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">((</span><span class="n">new_v</span><span class="p">,</span> <span class="p">(</span><span class="n">new_row</span><span class="p">,</span> <span class="n">new_col</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">ho</span><span class="p">,</span> <span class="n">wo</span><span class="p">))</span>
+                <span class="n">im3d</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">im2d</span><span class="p">,</span> <span class="n">c_</span><span class="p">,</span> <span class="n">n_</span><span class="p">)</span>
+            <span class="n">sp_im</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">im3d</span><span class="p">)</span>        
+        <span class="k">return</span> <span class="n">SparseImage</span><span class="p">(</span><span class="n">sp_im</span><span class="p">)</span></div>
+
+    
+
+<div class="viewcode-block" id="AvgPool2DLayer.favgpool2d_coo">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_coo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">favgpool2d_coo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Convolution 2D for sparse images</span>
+
+<span class="sd">            Args:</span>
+<span class="sd">                @input: dataset in numpy with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+<span class="sd">                @input: SparseImage</span>
+<span class="sd">            Return: </span>
+<span class="sd">               @R: convolved dataset</span>
+<span class="sd">        """</span>
+
+        <span class="n">stride</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stride</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">padding</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">),</span> \
+        <span class="s1">'error: input should be a scipy sparse coo array or matrix'</span>
+
+        <span class="n">b</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">shape</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span>
+        <span class="n">mo</span><span class="p">,</span> <span class="n">no</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">get_output_size</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">XF</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">pad_coo</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">,</span> <span class="n">tocsr</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">XF</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+        
+        <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">c</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">K</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">q</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'constant'</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">Z_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">i_shift</span> <span class="o">=</span> <span class="n">n</span><span class="o">*</span><span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">c</span>
+        <span class="n">j_shift</span> <span class="o">=</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">c</span>
+        
+
+        <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">col</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">noc</span> <span class="o">=</span> <span class="n">no</span><span class="o">*</span><span class="n">c</span>
+        <span class="n">ko</span> <span class="o">=</span> <span class="n">mo</span><span class="o">*</span><span class="n">noc</span>
+
+        <span class="n">i_</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">mo</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">no</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+                    <span class="n">ind</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="n">i_shift</span> <span class="o">+</span> <span class="n">j</span><span class="o">*</span><span class="n">j_shift</span> <span class="o">+</span> <span class="n">k</span> <span class="o">+</span> <span class="n">Z_indices</span>
+                    <span class="n">O</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">(</span><span class="n">XF</span><span class="p">[</span><span class="n">ind</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+                    <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">O</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+                    <span class="n">row</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">O</span><span class="o">.</span><span class="n">row</span><span class="o">+</span><span class="n">i_</span><span class="p">)</span>
+                    <span class="n">col</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">O</span><span class="o">.</span><span class="n">col</span><span class="p">)</span>
+                    <span class="n">i_</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="n">output</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">row</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">col</span><span class="p">))),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">ko</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+        <span class="n">output</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">data</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span><span class="o">*</span><span class="n">q</span><span class="p">)</span>
+        
+        <span class="c1"># for i in range(ko):</span>
+        <span class="c1">#     ind = (i//noc)*i_shift + (i%noc)*j_shift - i%2 + Z_indices</span>
+        <span class="c1">#     O = sp.coo_array(XF[ind, :].sum(axis=0))</span>
+        <span class="c1">#     data.append(O.data)</span>
+        <span class="c1">#     row.append(O.row+i)</span>
+        <span class="c1">#     col.append(O.col)</span>
+        <span class="c1"># output = sp.coo_array((np.hstack(data), (np.hstack(row), np.hstack(col))), shape=(ko, b))</span>
+        <span class="c1"># output.data = output.data / (p*q)</span>
+
+        <span class="n">out_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="n">no</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">out_shape</span></div>
+
+    
+<div class="viewcode-block" id="AvgPool2DLayer.favgpool2d_coo2">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_coo2">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">favgpool2d_coo2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Convolution 2D for sparse images</span>
+
+<span class="sd">            Args:</span>
+<span class="sd">                @input: dataset in numpy with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+<span class="sd">                @input: SparseImage</span>
+<span class="sd">            Return: </span>
+<span class="sd">               @R: convolved dataset</span>
+<span class="sd">        """</span>
+
+        <span class="n">stride</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stride</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">padding</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">dtype</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">),</span> \
+        <span class="s1">'error: input should be a scipy sparse coo array or matrix'</span>
+
+        <span class="n">b</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">shape</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span>
+        <span class="n">mo</span><span class="p">,</span> <span class="n">no</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">get_output_size</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">XF</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">pad_coo</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">XF</span> <span class="o">=</span> <span class="nb">input</span>
+        
+        <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">c</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">K</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">q</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'constant'</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">Z_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">z</span> <span class="o">=</span> <span class="n">p</span><span class="o">*</span><span class="n">q</span>
+        <span class="n">noc</span> <span class="o">=</span> <span class="n">no</span><span class="o">*</span><span class="n">c</span>
+        <span class="n">ko</span> <span class="o">=</span> <span class="n">mo</span><span class="o">*</span><span class="n">noc</span>
+        
+        <span class="n">i_shift</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ko</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span><span class="o">//</span><span class="n">noc</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> 
+        <span class="n">j_shift</span> <span class="o">=</span> <span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">no</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        
+        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">z</span><span class="o">*</span><span class="n">ko</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="p">(</span><span class="n">i_shift</span> <span class="o">+</span> <span class="n">j_shift</span> <span class="o">+</span> <span class="n">Z_indices</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ko</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">*</span><span class="n">z</span>
+
+
+        <span class="c1"># i_shift = n*stride[0]*c</span>
+        <span class="c1"># j_shift = stride[1]</span>
+
+        <span class="c1"># z = p*q</span>
+        <span class="c1"># noc = no*c</span>
+        <span class="c1"># ko = mo*noc</span>
+
+        <span class="c1"># data = np.ones(z*ko)</span>
+        <span class="c1"># indptr = np.arange(ko+1)*z</span>
+
+        <span class="c1"># indices = np.arange(ko)[:, np.newaxis] </span>
+        <span class="c1"># indices = (indices//noc)*i_shift + (indices%noc)*j_shift - indices%2 + Z_indices</span>
+            
+        <span class="n">TK</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">ko</span><span class="p">,</span> <span class="n">m</span><span class="o">*</span><span class="n">n</span><span class="o">*</span><span class="n">c</span><span class="p">))</span>
+        <span class="n">O</span> <span class="o">=</span> <span class="p">(</span><span class="n">TK</span> <span class="o">@</span> <span class="n">XF</span><span class="p">)</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+        <span class="n">O</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">O</span><span class="o">.</span><span class="n">data</span> <span class="o">/</span> <span class="n">z</span>
+        <span class="n">out_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="n">no</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">O</span><span class="p">,</span> <span class="n">out_shape</span></div>
+
+    
+<div class="viewcode-block" id="AvgPool2DLayer.favgpool2d_csr">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_csr">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">favgpool2d_csr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Convolution 2D for sparse images</span>
+
+<span class="sd">            Args:</span>
+<span class="sd">                @input: dataset in numpy with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+<span class="sd">                @input: SparseImage</span>
+<span class="sd">            Return: </span>
+<span class="sd">               @R: convolved dataset</span>
+<span class="sd">        """</span>
+
+        <span class="n">stride</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stride</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">padding</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">),</span> \
+        <span class="s1">'error: input should be a scipy sparse csr array or matrix'</span>
+
+        <span class="n">b</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">shape</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span>
+        <span class="n">mo</span><span class="p">,</span> <span class="n">no</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">get_output_size</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">XF</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">pad_csr</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">XF</span> <span class="o">=</span> <span class="nb">input</span>
+        
+        <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">c</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">K</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">q</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'constant'</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">Z_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">i_shift</span> <span class="o">=</span> <span class="n">n</span><span class="o">*</span><span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">c</span>
+        <span class="n">j_shift</span> <span class="o">=</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">c</span>
+
+        <span class="n">noc</span> <span class="o">=</span> <span class="n">no</span><span class="o">*</span><span class="n">c</span>
+        <span class="n">ko</span> <span class="o">=</span> <span class="n">mo</span><span class="o">*</span><span class="n">noc</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ko</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">i_</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">mo</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">no</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+                    <span class="n">ind</span> <span class="o">=</span> <span class="n">i</span><span class="o">*</span><span class="n">i_shift</span> <span class="o">+</span> <span class="n">j</span><span class="o">*</span><span class="n">j_shift</span> <span class="o">+</span> <span class="n">k</span> <span class="o">+</span> <span class="n">Z_indices</span>
+                    <span class="n">O</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">XF</span><span class="p">[</span><span class="n">ind</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+                    <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">O</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+                    <span class="n">indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">O</span><span class="o">.</span><span class="n">indices</span><span class="p">)</span>
+                    <span class="n">indptr</span><span class="p">[</span><span class="n">i_</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">O</span><span class="o">.</span><span class="n">nnz</span> <span class="o">+</span> <span class="n">indptr</span><span class="p">[</span><span class="n">i_</span><span class="p">]</span> 
+                    <span class="n">i_</span> <span class="o">+=</span> <span class="mi">1</span>    
+        <span class="n">output</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">indices</span><span class="p">),</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">ko</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+        <span class="n">output</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">data</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span><span class="o">*</span><span class="n">q</span><span class="p">)</span>
+
+        <span class="c1"># for i in range(ko):</span>
+        <span class="c1">#     ind = (i//noc)*i_shift + (i%noc)*j_shift - i%2 + Z_indices</span>
+        <span class="c1">#     O = sp.csr_array(XF[ind, :].sum(axis=0))</span>
+        <span class="c1">#     data.append(O.data)</span>
+        <span class="c1">#     indices.append(O.indices)</span>
+        <span class="c1">#     indptr[i+1] = O.nnz + indptr[i] </span>
+        <span class="c1"># output = sp.csr_array((np.hstack(data), np.hstack(indices), indptr), shape=(ko, b))</span>
+        <span class="c1"># output.data = output.data / (p*q)</span>
+        <span class="n">out_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="n">no</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">out_shape</span></div>
+
+    
+<div class="viewcode-block" id="AvgPool2DLayer.favgpool2d_csr2">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_csr2">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">favgpool2d_csr2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Convolution 2D for sparse images</span>
+
+<span class="sd">            Args:</span>
+<span class="sd">                @input: dataset in numpy with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+<span class="sd">                @input: SparseImage</span>
+<span class="sd">            Return: </span>
+<span class="sd">               @R: convolved dataset</span>
+<span class="sd">        """</span>
+
+        <span class="n">stride</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stride</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">padding</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">dtype</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">),</span> \
+        <span class="s1">'error: input should be a scipy sparse csr array or matrix'</span>
+
+        <span class="n">b</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">shape</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span>
+        <span class="n">mo</span><span class="p">,</span> <span class="n">no</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">get_output_size</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">padding</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">padding</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">XF</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">AvgPool2DLayer</span><span class="o">.</span><span class="n">pad_csr</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">padding</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">XF</span> <span class="o">=</span> <span class="nb">input</span>
+        
+        <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">c</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">K</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">q</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'constant'</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">Z_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">z</span> <span class="o">=</span> <span class="n">p</span><span class="o">*</span><span class="n">q</span>
+        <span class="n">noc</span> <span class="o">=</span> <span class="n">no</span><span class="o">*</span><span class="n">c</span>
+        <span class="n">ko</span> <span class="o">=</span> <span class="n">mo</span><span class="o">*</span><span class="n">noc</span>
+        
+        <span class="n">i_shift</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ko</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span><span class="o">//</span><span class="n">noc</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">stride</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> 
+        <span class="n">j_shift</span> <span class="o">=</span> <span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">no</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">stride</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        
+        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">z</span><span class="o">*</span><span class="n">ko</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="p">(</span><span class="n">i_shift</span> <span class="o">+</span> <span class="n">j_shift</span> <span class="o">+</span> <span class="n">Z_indices</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ko</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">*</span><span class="n">z</span>
+
+        <span class="c1"># i_shift = n*stride[0]*c</span>
+        <span class="c1"># j_shift = stride[1]</span>
+
+        <span class="c1"># z = p*q</span>
+        <span class="c1"># noc = no*c</span>
+        <span class="c1"># ko = mo*noc</span>
+
+        <span class="c1"># data = np.ones(z*ko)</span>
+        <span class="c1"># indices = []</span>
+        <span class="c1"># indptr = np.arange(ko+1)*z</span>
+
+        <span class="c1"># indices = np.arange(ko)[:, np.newaxis] </span>
+        <span class="c1"># indices = (indices//noc)*i_shift + (indices%noc)*j_shift - indices%2 + Z_indices</span>
+            
+        <span class="n">TK</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">ko</span><span class="p">,</span> <span class="n">m</span><span class="o">*</span><span class="n">n</span><span class="o">*</span><span class="n">c</span><span class="p">))</span>
+        <span class="n">O</span> <span class="o">=</span> <span class="p">(</span><span class="n">TK</span> <span class="o">@</span> <span class="n">XF</span><span class="p">)</span>
+        <span class="n">O</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">O</span><span class="o">.</span><span class="n">data</span> <span class="o">/</span> <span class="n">z</span>
+        <span class="n">out_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">mo</span><span class="p">,</span> <span class="n">no</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">O</span><span class="p">,</span> <span class="n">out_shape</span></div>
+
+    
+    <span class="c1"># def favgpool2d_csr3(self, input, shape):</span>
+    <span class="c1">#     """</span>
+    <span class="c1">#         Convolution 2D for sparse images</span>
+
+    <span class="c1">#         Args:</span>
+    <span class="c1">#             @input: dataset in numpy with shape of H, W, C, N, where H: height, W: width, C: input channel, N: number of batches</span>
+    <span class="c1">#             @input: SparseImage</span>
+    <span class="c1">#         Return: </span>
+    <span class="c1">#            @R: convolved dataset</span>
+    <span class="c1">#     """</span>
+
+    <span class="c1">#     stride = self.stride</span>
+    <span class="c1">#     padding = self.padding</span>
+
+    <span class="c1">#     assert isinstance(input, sp.csr_array) or isinstance(input, sp.csr_matrix), \</span>
+    <span class="c1">#     'error: input should be a scipy sparse csr array or matrix'</span>
+
+    <span class="c1">#     b = input.shape[1]</span>
+    <span class="c1">#     m, n, c = shape</span>
+    <span class="c1">#     p, q = self.kernel_size</span>
+    <span class="c1">#     mo, no = AvgPool2DLayer.get_output_size(m, n, self.kernel_size, stride, padding)</span>
+
+    <span class="c1">#     if padding[0] &gt; 0 or padding[1] &gt; 0:</span>
+    <span class="c1">#         XF, m, n = AvgPool2DLayer.pad_csr(input, shape, padding, tocoo=True)</span>
+    <span class="c1">#     else:</span>
+    <span class="c1">#         XF = input</span>
+        
+    <span class="c1">#     K = np.zeros([p, q, c], dtype=bool)</span>
+    <span class="c1">#     K[:, :, 0] = 1</span>
+    <span class="c1">#     Z = np.pad(K, ((0, 0), (0, n-q), (0, 0)), mode='constant').reshape(-1)</span>
+    <span class="c1">#     Z_indices = np.argwhere(Z &gt; 0).reshape(-1)</span>
+
+    <span class="c1">#     i_shift = n*stride[0]*c</span>
+    <span class="c1">#     j_shift = stride[1]</span>
+
+    <span class="c1">#     z = p*q</span>
+    <span class="c1">#     noc = no*c</span>
+    <span class="c1">#     ko = mo*noc</span>
+
+    <span class="c1">#     data = np.ones(z*ko)</span>
+    <span class="c1">#     indices = []</span>
+    <span class="c1">#     indptr = np.arange(ko+1)*z</span>
+
+    <span class="c1">#     # for i in range(ko):</span>
+    <span class="c1">#     #     indices.append((i//noc)*i_shift + (i%noc)*j_shift + Z_indices)</span>
+
+    <span class="c1">#     indices = np.arange(ko)[:, np.newaxis]</span>
+    <span class="c1">#     indices = (indices//noc)*i_shift + (indices%noc)*j_shift - indices%2 + Z_indices</span>
+            
+    <span class="c1">#     TK = sp.csr_array((data, np.hstack(indices), indptr), shape=(ko, m*n*c))</span>
+    <span class="c1">#     O = (TK @ XF)</span>
+    <span class="c1">#     O.data = O.data / z</span>
+    <span class="c1">#     out_shape = (mo, no, c)</span>
+    <span class="c1">#     return O, out_shape</span>
+
+
+    
+
+
+<div class="viewcode-block" id="AvgPool2DLayer.reachExactSingleInput">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.reachExactSingleInput">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachExactSingleInput</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">In</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">ImageStar</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'pytorch'</span><span class="p">:</span>
+                <span class="n">new_V</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgpool2d_pytorch</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">)</span>
+
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">:</span>
+                <span class="n">new_V</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgpool2d</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">ImageStar</span><span class="p">(</span><span class="n">new_V</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+        
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'pytorch'</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
+                    <span class="s1">'AvgPool2DLayer does not support </span><span class="se">\'</span><span class="s1">pyotrch</span><span class="se">\'</span><span class="s1"> moudle for SparseImageStar set'</span>
+                <span class="p">)</span>
+            
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">:</span>
+                <span class="n">new_c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgpool2d</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">c</span><span class="p">)</span>
+                <span class="n">new_V</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgpool2d_sparse</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">)</span>
+                
+            <span class="k">return</span> <span class="n">SparseImageStar</span><span class="p">(</span><span class="n">new_c</span><span class="p">,</span> <span class="n">new_V</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+        
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar2DCOO</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'pytorch'</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
+                    <span class="s1">'BatchNorm2DLayer does not support </span><span class="se">\'</span><span class="s1">pyotrch</span><span class="se">\'</span><span class="s1"> moudle for SparseImageStar2DCOO set'</span>
+                <span class="p">)</span>
+            
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">:</span>
+                <span class="n">new_c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgpool2d</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">new_V</span><span class="p">,</span> <span class="n">out_shape</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">favgpool2d_coo2</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+                
+            <span class="k">return</span> <span class="n">SparseImageStar2DCOO</span><span class="p">(</span><span class="n">new_c</span><span class="p">,</span> <span class="n">new_V</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">out_shape</span><span class="p">)</span>
+        
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar2DCSR</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'pytorch'</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
+                    <span class="s1">'BatchNorm2DLayer does not support </span><span class="se">\'</span><span class="s1">pyotrch</span><span class="se">\'</span><span class="s1"> moudle for SparseImageStar2DCSR set'</span>
+                <span class="p">)</span>
+            
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">module</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">:</span>
+                <span class="n">new_c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgpool2d</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">c</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">new_V</span><span class="p">,</span> <span class="n">out_shape</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">favgpool2d_csr2</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+                
+            <span class="k">return</span> <span class="n">SparseImageStar2DCSR</span><span class="p">(</span><span class="n">new_c</span><span class="p">,</span> <span class="n">new_V</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">out_shape</span><span class="p">)</span>
+        
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: AvgPool2DLayer support ImageStar and SparseImageStar'</span><span class="p">)</span></div>
+
+
+
+
+<div class="viewcode-block" id="AvgPool2DLayer.reach">
+<a class="viewcode-back" href="../../../api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.reach">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputSet</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Args:</span>
+<span class="sd">        </span>
+<span class="sd">        """</span>
+
+        <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+        
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputSet</span><span class="p">)):</span>
+                    <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">(</span><span class="n">inputSet</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">pool</span><span class="o">.</span><span class="n">Pool</span><span class="p">):</span>
+                <span class="n">S</span> <span class="o">=</span> <span class="n">S</span> <span class="o">+</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">,</span> <span class="n">inputSet</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown/unsupport pool type'</span><span class="p">)</span>         
+
+            <span class="k">return</span> <span class="n">S</span>
+        
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">(</span><span class="n">inputSet</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

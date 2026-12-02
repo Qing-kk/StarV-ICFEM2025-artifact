@@ -1,0 +1,445 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.net.network &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.net.network</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.net.network</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">  Generic Network Class</span>
+<span class="sd">  </span>
+<span class="sd">  Dung Tran, 9/10/2022</span>
+<span class="sd">  Update: 12/20/2024 (Sung Woo Choi, merging)</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.ReLULayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReLULayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.FlattenLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlattenLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.FullyConnectedLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">FullyConnectedLayer</span><span class="p">,</span> <span class="n">fullyConnectedLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.Conv2DLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Conv2DLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.ConvTranspose2DLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConvTranspose2DLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.AvgPool2DLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">AvgPool2DLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.MaxPool2DLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxPool2DLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.BatchNorm2DLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchNorm2DLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.LogSigLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogSigLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.TanSigLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">TanSigLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.PixelClassificationLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelClassificationLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.RecurrentLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecurrentLayer</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.probstar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProbStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+
+<div class="viewcode-block" id="NeuralNetwork">
+<a class="viewcode-back" href="../../../api/StarV.net.network.html#StarV.net.network.NeuralNetwork">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NeuralNetwork</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Generic serial Neural Network class</span>
+
+<span class="sd">    It can be:</span>
+<span class="sd">     * feedforward</span>
+<span class="sd">     * concolutional</span>
+<span class="sd">     * semantic segmentation</span>
+<span class="sd">     * recurrent (may be)</span>
+<span class="sd">     * binary</span>
+
+<span class="sd">    Properties:</span>
+<span class="sd">        @type: network type</span>
+<span class="sd">        @layers: a list of layers</span>
+<span class="sd">        @n_layers: number of layers</span>
+<span class="sd">        @in_dim: input dimension</span>
+<span class="sd">        @out_dim: output dimension</span>
+
+<span class="sd">    Methods:</span>
+<span class="sd">        @rand: randomly  generate a network</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layers</span><span class="p">,</span> <span class="n">net_type</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layers</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: layers should be a list'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="n">net_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layers</span> <span class="o">=</span> <span class="n">layers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span> <span class="o">=</span> <span class="n">layers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">in_dim</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">'out_dim'</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span> <span class="o">=</span> <span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">out_dim</span>
+                <span class="k">break</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""print information of the network"""</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">=============NETWORK==============='</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Network type: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">type</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Input Dimension: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Output Dimension: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Number of Layers: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Layer types:'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span><span class="p">):</span>
+            <span class="n">str_</span> <span class="o">=</span> <span class="s1">'Layer </span><span class="si">{}</span><span class="s1">: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+            <span class="n">layer_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">FullyConnectedLayer</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">fullyConnectedLayer</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">layer_</span><span class="o">.</span><span class="n">W</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (</span><span class="si">{}</span><span class="s1">, </span><span class="si">{}</span><span class="s1">, dtype=</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">in_dim</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">W</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (</span><span class="si">{}</span><span class="s1">, </span><span class="si">{}</span><span class="s1">, dtype=</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">in_dim</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">b</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">LogSigLayer</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">TanSigLayer</span><span class="p">):</span>
+                <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (opt = </span><span class="si">{}</span><span class="s1">, delta = </span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">opt</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">delta</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">Conv2DLayer</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">layer_</span><span class="o">.</span><span class="n">sparse</span><span class="p">:</span>
+                    <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (</span><span class="si">{}</span><span class="s1">, </span><span class="si">{}</span><span class="s1">, kernel_size = </span><span class="si">{}</span><span class="s1">, stride = </span><span class="si">{}</span><span class="s1">, padding = </span><span class="si">{}</span><span class="s1">, dtype=</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">in_shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">layer_</span><span class="o">.</span><span class="n">out_shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">layer_</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">stride</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">padding</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (</span><span class="si">{}</span><span class="s1">, </span><span class="si">{}</span><span class="s1">, kernel_size = </span><span class="si">{}</span><span class="s1">, stride = </span><span class="si">{}</span><span class="s1">, padding = </span><span class="si">{}</span><span class="s1">, dtype=</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">layer_</span><span class="o">.</span><span class="n">stride</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">padding</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">ConvTranspose2DLayer</span><span class="p">):</span>
+                <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (</span><span class="si">{}</span><span class="s1">, </span><span class="si">{}</span><span class="s1">, kernel_size = </span><span class="si">{}</span><span class="s1">, stride = </span><span class="si">{}</span><span class="s1">, padding = </span><span class="si">{}</span><span class="s1">, output_padding=</span><span class="si">{}</span><span class="s1">, dtype=</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">layer_</span><span class="o">.</span><span class="n">stride</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">padding</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">output_padding</span><span class="p">,</span>  <span class="n">layer_</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">AvgPool2DLayer</span><span class="p">):</span>
+                <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (kernel_size = </span><span class="si">{}</span><span class="s1">, stride = </span><span class="si">{}</span><span class="s1">, padding = </span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">stride</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">padding</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">MaxPool2DLayer</span><span class="p">):</span>
+                <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (kernel_size = </span><span class="si">{}</span><span class="s1">, stride = </span><span class="si">{}</span><span class="s1">, padding = </span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">stride</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">padding</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">BatchNorm2DLayer</span><span class="p">):</span>
+                <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (</span><span class="si">{}</span><span class="s1">, eps=</span><span class="si">{}</span><span class="s1">, dtype=</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">num_features</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">eps</span><span class="p">,</span> <span class="n">layer_</span><span class="o">.</span><span class="n">gamma</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer_</span><span class="p">,</span> <span class="n">FlattenLayer</span><span class="p">):</span>
+                <span class="n">str_</span> <span class="o">+=</span> <span class="s1">' (channel_last=</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">layer_</span><span class="o">.</span><span class="n">channel_last</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">str_</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s1">''</span>
+
+<div class="viewcode-block" id="NeuralNetwork.info">
+<a class="viewcode-back" href="../../../api/StarV.net.network.html#StarV.net.network.NeuralNetwork.info">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="NeuralNetwork.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.net.network.html#StarV.net.network.NeuralNetwork.evaluate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_vec</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="s1">'evaluate a network on a specific input vector'</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">input_vec</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s1">'error: input vector is not a numpy array'</span>
+        <span class="c1"># assert len(input_vec.shape) == 1, 'error: input vector should be a 1-d numpy array'</span>
+
+        <span class="n">y</span> <span class="o">=</span> <span class="n">input_vec</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"evaluating </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> layer: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"input shape: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"output shape: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">y</span></div>
+</div>
+
+
+<div class="viewcode-block" id="rand_ffnn">
+<a class="viewcode-back" href="../../../api/StarV.net.network.html#StarV.net.network.rand_ffnn">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rand_ffnn</span><span class="p">(</span><span class="n">arch</span><span class="p">,</span> <span class="n">actvs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""randomly generate feedforward neural network</span>
+<span class="sd">    Args:</span>
+<span class="sd">        @arch: network architecture list of layer's neurons ex. [2 3 2]</span>
+<span class="sd">        @actvs: list of activation functions</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arch</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: network architecture should be in a list object'</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">actvs</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: activation functions should be in a list object'</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">arch</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'error: network should have at least one layer'</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">arch</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">actvs</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'error: inconsistent between the network architecture and activation list'</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">arch</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">arch</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: invalid number of neural at </span><span class="si">{}</span><span class="s1">^th layer'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">actvs</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">actvs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'poslin'</span> <span class="ow">and</span> <span class="n">actvs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'relu'</span> <span class="ow">and</span> <span class="n">actvs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: </span><span class="si">{}</span><span class="s1"> is an unsupported/unknown activation function'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">actvs</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+
+    <span class="n">layers</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">actvs</span><span class="p">)):</span>
+        <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">arch</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">arch</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">arch</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fullyConnectedLayer</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">actvs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'poslin'</span> <span class="ow">or</span> <span class="n">actvs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'relu'</span><span class="p">:</span>
+            <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ReLULayer</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="n">NeuralNetwork</span><span class="p">(</span><span class="n">layers</span><span class="p">,</span> <span class="s1">'ffnn'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="filterProbStar">
+<a class="viewcode-back" href="../../../api/StarV.net.network.html#StarV.net.network.filterProbStar">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">filterProbStar</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Filtering out some probstars"""</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span>
+    <span class="n">p_filter</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">args1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">ProbStar</span><span class="p">),</span> <span class="s1">'error: input is not a probstar'</span>
+    <span class="n">prob</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">estimateProbability</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">prob</span> <span class="o">&gt;=</span> <span class="n">p_filter</span><span class="p">:</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">S</span>
+        <span class="n">p_ignored</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p_ignored</span> <span class="o">=</span> <span class="n">prob</span>
+
+    <span class="k">return</span> <span class="n">P</span><span class="p">,</span> <span class="n">p_ignored</span></div>
+
+    
+
+<div class="viewcode-block" id="reachExactBFS">
+<a class="viewcode-back" href="../../../api/StarV.net.network.html#StarV.net.network.reachExactBFS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reachExactBFS</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">inputSet</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute Reachable Set layer-by-layer"""</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">NeuralNetwork</span><span class="p">),</span> <span class="s1">'error: first input should be a NeuralNetwork object'</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: second input should be a list of Star/ProbStar set'</span>
+
+    <span class="n">S</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">inputSet</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">n_layers</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Computing layer </span><span class="si">{}</span><span class="s1"> </span><span class="si">{}</span><span class="s1"> reachable set...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'exact'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Number of stars/probstars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)))</span>
+
+    <span class="k">return</span> <span class="n">S</span></div>
+
+
+<div class="viewcode-block" id="reachApproxBFS">
+<a class="viewcode-back" href="../../../api/StarV.net.network.html#StarV.net.network.reachApproxBFS">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reachApproxBFS</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">inputSet</span><span class="p">,</span> <span class="n">p_filter</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute Approximate Reachable Set layer-by-layer"""</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">NeuralNetwork</span><span class="p">),</span> <span class="s1">'error: first input should be a NeuralNetwork object'</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="n">Star</span><span class="p">),</span> <span class="s1">'error: second input should be a list of Star/ProbStar set or just a Star set'</span>
+
+    <span class="c1"># compute and filter reachable sets</span>
+    <span class="n">I</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">inputSet</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputSet</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="n">p_ignored</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">n_layers</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'================ Layer </span><span class="si">{}</span><span class="s1"> ================='</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Computing layer </span><span class="si">{}</span><span class="s1"> reachable set...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'exact'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Number of probstars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)))</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Filtering probstars whose probabilities &lt; </span><span class="si">{}</span><span class="s1">...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p_filter</span><span class="p">))</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">S1</span> <span class="ow">in</span> <span class="n">S</span><span class="p">:</span>
+                    <span class="n">P1</span><span class="p">,</span> <span class="n">prob1</span> <span class="o">=</span> <span class="n">filterProbStar</span><span class="p">(</span><span class="n">p_filter</span><span class="p">,</span> <span class="n">S1</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">P1</span><span class="p">,</span> <span class="n">ProbStar</span><span class="p">):</span>
+                        <span class="n">P</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">P1</span><span class="p">)</span>
+                    <span class="n">p_ignored</span> <span class="o">=</span> <span class="n">p_ignored</span> <span class="o">+</span> <span class="n">prob1</span>  <span class="c1"># update the total probability of ignored sets</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">S1</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">filterProbStar</span><span class="p">,</span> <span class="nb">zip</span><span class="p">([</span><span class="n">p_filter</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">),</span> <span class="n">S</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">S2</span> <span class="ow">in</span> <span class="n">S1</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">S2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ProbStar</span><span class="p">):</span>
+                        <span class="n">P</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S2</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">p_ignored</span> <span class="o">=</span> <span class="n">p_ignored</span> <span class="o">+</span> <span class="n">S2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">P</span>            
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Number of ignored probstars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)))</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Number of remaining probstars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)))</span>
+
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">break</span>
+
+        <span class="k">return</span> <span class="n">I</span><span class="p">,</span> <span class="n">p_ignored</span>
+    
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">n_layers</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Computing layer </span><span class="si">{}</span><span class="s1"> </span><span class="si">{}</span><span class="s1"> reachable set...'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+                <span class="c1"># print('Computing layer {} reachable set...'.format(i))</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">)</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">S</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Number of stars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

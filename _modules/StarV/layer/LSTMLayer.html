@@ -1,0 +1,1262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.layer.LSTMLayer &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.layer.LSTMLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.layer.LSTMLayer</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">LSTM (Long Short Term-Memory) layer class</span>
+<span class="sd">Sung Woo Choi, 06/12/2023</span>
+<span class="sd">"""</span>
+
+<span class="c1"># !/usr/bin/python3</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">linprog</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">block_diag</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.fun.logsig</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogSig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.fun.tansig</span><span class="w"> </span><span class="kn">import</span> <span class="n">TanSig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.fun.identityXidentity</span><span class="w"> </span><span class="kn">import</span> <span class="n">IdentityXIdentity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.fun.logsigXidentity</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogsigXIdentity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.fun.logsigXtansig</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogsigXTansig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparsestar</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+
+
+<div class="viewcode-block" id="LSTMLayer">
+<a class="viewcode-back" href="../../../api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LSTMLayer</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" LSTMLayer class for qualitative reachability</span>
+<span class="sd">        Author: Sung Woo Choi</span>
+<span class="sd">        Date: 06/12/2023</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">output_mode</span><span class="o">=</span><span class="s1">'many'</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">'default'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float64'</span><span class="p">):</span>
+    
+        <span class="k">if</span> <span class="n">module</span> <span class="o">==</span> <span class="s1">'default'</span><span class="p">:</span>
+<span class="w">            </span><span class="sd">'''</span>
+<span class="sd">                layer = [L_0, L_1, ..., L_n], where</span>
+<span class="sd">                L_0 = [W, R, b].</span>
+<span class="sd">                </span>
+<span class="sd">                W is weight matrices for input, output, forget, and cell gates; i_t, f_t, o_t, g_t</span>
+<span class="sd">                R is recurrent weight matrices for input, output, forget, and cell gates; i_t, f_t, o_t, g_t</span>
+<span class="sd">                b is bias vectors of both input and reccurent</span>
+<span class="sd">            '''</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: provided layer is not a list'</span>
+
+            <span class="n">num_layers</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+
+            <span class="c1"># input weight matrix</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wo</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wf</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wg</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="c1"># recurrent weight matrix</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">Ri</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ro</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rf</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rg</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="c1"># input bias vector</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wi</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wo</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wf</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wg</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="c1"># recurrent bias vector</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ri</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ro</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rf</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rg</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_layers</span><span class="p">):</span>
+                <span class="n">W</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">layer</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">Wi</span><span class="p">,</span> <span class="n">Wo</span><span class="p">,</span> <span class="n">Wf</span><span class="p">,</span> <span class="n">Wg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wi</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Wo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wo</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Wf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wf</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Wg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wg</span><span class="p">)</span>
+                
+                <span class="n">Ri</span><span class="p">,</span> <span class="n">Ro</span><span class="p">,</span> <span class="n">Rf</span><span class="p">,</span> <span class="n">Rg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Ri</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Ri</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Ro</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Ro</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Rf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Rf</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Rg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Rg</span><span class="p">)</span>
+
+                <span class="n">wi</span><span class="p">,</span> <span class="n">wo</span><span class="p">,</span> <span class="n">wf</span><span class="p">,</span> <span class="n">wg</span><span class="p">,</span> <span class="n">ri</span><span class="p">,</span> <span class="n">ro</span><span class="p">,</span> <span class="n">rf</span><span class="p">,</span> <span class="n">rg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wi</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wo</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wf</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wg</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ri</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ri</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ro</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ro</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">rf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rf</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">rg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rg</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="p">[</span><span class="n">num_layers</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">batch_first</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">elif</span> <span class="n">module</span> <span class="o">==</span> <span class="s1">'pytorch'</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">LSTM</span><span class="p">),</span> <span class="s1">'error: provided layer is not torch.nn.LSTM layer'</span>
+
+            <span class="c1"># input weight matrix</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wf</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wo</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="c1"># recurrent weight matrix</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">Ri</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rf</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ro</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="c1"># input bias vector</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wi</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wf</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wo</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="c1"># recurrent bias vector</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ri</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rf</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ro</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+
+            <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">num_layers</span><span class="p">):</span>
+                <span class="n">Wi</span><span class="p">,</span> <span class="n">Wf</span><span class="p">,</span> <span class="n">Wg</span><span class="p">,</span> <span class="n">Wo</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"weight_ih_l</span><span class="si">{</span><span class="n">ln</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span> <span class="n">layer</span><span class="o">.</span><span class="n">hidden_size</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wi</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Wf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wf</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Wg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wg</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Wo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wo</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+
+                <span class="n">Ri</span><span class="p">,</span> <span class="n">Rf</span><span class="p">,</span> <span class="n">Rg</span><span class="p">,</span> <span class="n">Ro</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"weight_hh_l</span><span class="si">{</span><span class="n">ln</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span> <span class="n">layer</span><span class="o">.</span><span class="n">hidden_size</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Ri</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Ri</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Rf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Rf</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Rg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Rg</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Ro</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Ro</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+
+                <span class="n">wi</span><span class="p">,</span> <span class="n">wf</span><span class="p">,</span> <span class="n">wg</span><span class="p">,</span> <span class="n">wo</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"bias_ih_l</span><span class="si">{</span><span class="n">ln</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span> <span class="n">layer</span><span class="o">.</span><span class="n">hidden_size</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wi</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wf</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wg</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wo</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+
+                <span class="n">ri</span><span class="p">,</span> <span class="n">rf</span><span class="p">,</span> <span class="n">rg</span><span class="p">,</span> <span class="n">ro</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"bias_hh_l</span><span class="si">{</span><span class="n">ln</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span> <span class="n">layer</span><span class="o">.</span><span class="n">hidden_size</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ri</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ri</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">rf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rf</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">rg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rg</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ro</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ro</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">))</span>
+            
+            <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">input_size</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">hidden_size</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">num_layers</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">bias</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">batch_first</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">batch_first</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unsupported neural network module'</span><span class="p">)</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_mode</span> <span class="o">=</span> <span class="n">output_mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pool</span> <span class="o">=</span> <span class="n">pool</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lp_solver</span> <span class="o">=</span> <span class="n">lp_solver</span>  <span class="c1"># lp solver option, 'linprog' or 'glpk'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RF</span> <span class="o">=</span> <span class="n">RF</span>  <span class="c1"># use only for approx-star method</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">DR</span> <span class="o">=</span> <span class="n">DR</span>  <span class="c1"># use for predicate reduction based on the depth of predicate tree</span>
+    
+
+<div class="viewcode-block" id="LSTMLayer.info">
+<a class="viewcode-back" href="../../../api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.info">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'LSTM Layer'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'input dimension (input_size): </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'output dimension (hidden_size): </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'number of layers: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'output mode: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_mode</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'bias: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bias</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'batch_first: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">batch_first</span><span class="p">))</span></div>
+
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'(LSTM) </span><span class="si">{}</span><span class="s1"> layer'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ln</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wi: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Ri: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ri</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wi: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wi</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'ri: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ri</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wf: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wf</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Rf: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Rf</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wf: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wf</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'rf: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rf</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wg: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wg</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Rg: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Rg</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wg: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wg</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'rg: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rg</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wo: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wo</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Ro: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ro</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wo: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wo</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'ro: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ro</span><span class="p">[</span><span class="n">ln</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'(LSTM) </span><span class="si">{}</span><span class="s1"> layer'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ln</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wi: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Ri: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ri</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wi: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wi</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'ri: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ri</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wf: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wf</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Rf: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Rf</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wf: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wf</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'rf: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rf</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wg: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wg</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Rg: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Rg</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wg: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wg</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'rg: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rg</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wo: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wo</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Ro: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ro</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wo: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wo</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'ro: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ro</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
+
+
+<div class="viewcode-block" id="LSTMLayer.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.evaluate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">h0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">c0</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+<span class="sd">            f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+<span class="sd">            g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+<span class="sd">            o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+<span class="sd">            c[t] = f[t] o c[t-1] + i[t] o g[t]</span>
+<span class="sd">            h[t] = o[t] o tanh(c[t])</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+        <span class="s1">'x should be an numpy array'</span>
+
+        <span class="k">if</span> <span class="n">h0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">c0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">h0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+            <span class="s1">'h0 should be an numpy array'</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+            <span class="s1">'c0 should be an numpy array'</span>
+
+        <span class="c1">#     h0 = np.float64(h0)</span>
+        <span class="c1">#     c0 = np.float64(c0)</span>
+            
+        <span class="c1"># x = np.float64(x)</span>
+        
+        <span class="n">x_shape</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">x_shape</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_first</span><span class="p">:</span>
+                <span class="n">batch_size</span><span class="p">,</span> <span class="n">sequence</span><span class="p">,</span> <span class="n">input_size</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+<span class="w">                </span><span class="sd">''' transpose to (batch_size, input_size, sequence) '''</span>
+                <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">sequence</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">input_size</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+<span class="w">                </span><span class="sd">''' transpose to (batch_size, input_size, sequence) '''</span>
+                <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        
+        <span class="k">elif</span> <span class="n">x_shape</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+<span class="w">            </span><span class="sd">''' (input_size, sequence) '''</span>
+            <span class="n">input_size</span><span class="p">,</span> <span class="n">sequence</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+            <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
+        
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'samples, x, should be 2D or 3D numpy array'</span><span class="p">)</span>
+        
+        <span class="k">assert</span> <span class="n">input_size</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span><span class="p">,</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+            <span class="s1">'inconsistent dimension between the input vector and the network input'</span>
+        <span class="k">assert</span> <span class="n">sequence</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: invalid input sequence'</span>
+
+        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">l</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">hprev</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+
+            <span class="c1"># hidden state:</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">batch_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">sequence</span><span class="p">))</span>
+
+            <span class="n">bi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wi</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">ri</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+            <span class="n">bf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wf</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">rf</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+            <span class="n">bg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wg</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">rg</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+            <span class="n">bo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wo</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">ro</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+
+            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">batch_size</span><span class="p">):</span>
+                
+                <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">xl</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="p">:</span> <span class="p">,</span> <span class="p">:]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">xl</span> <span class="o">=</span> <span class="n">hprev</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="p">:</span> <span class="p">,</span> <span class="p">:]</span>
+
+                <span class="n">WI</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wi</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">xl</span><span class="p">)</span> <span class="o">+</span> <span class="n">bi</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+                <span class="n">WF</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wf</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">xl</span><span class="p">)</span> <span class="o">+</span> <span class="n">bf</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+                <span class="n">WG</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wg</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">xl</span><span class="p">)</span> <span class="o">+</span> <span class="n">bg</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+                <span class="n">WO</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Wo</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">xl</span><span class="p">)</span> <span class="o">+</span> <span class="n">bo</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+
+                <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sequence</span><span class="p">):</span>
+
+                    <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">h0</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">c0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">i</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">WI</span><span class="p">[:,</span> <span class="n">t</span><span class="p">])</span>
+                            <span class="n">f</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">WF</span><span class="p">[:,</span> <span class="n">t</span><span class="p">])</span>
+                            <span class="n">g</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">WG</span><span class="p">[:,</span> <span class="n">t</span><span class="p">])</span>
+                            <span class="n">o</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">WO</span><span class="p">[:,</span> <span class="n">t</span><span class="p">])</span>
+                            <span class="n">c</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="n">g</span>
+                            <span class="n">h</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="p">:,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">o</span> <span class="o">*</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+
+                            <span class="k">continue</span>
+                        
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">ht_1</span> <span class="o">=</span> <span class="n">h0</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="p">:]</span>
+                            <span class="n">ct_1</span> <span class="o">=</span> <span class="n">c0</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="p">:]</span>
+                            
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">ht_1</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="p">:,</span> <span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                        <span class="n">ct_1</span> <span class="o">=</span> <span class="n">c</span>
+
+                    <span class="n">i</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">WI</span><span class="p">[:,</span> <span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ri</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">ht_1</span><span class="p">))</span>
+                    <span class="n">f</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">WF</span><span class="p">[:,</span> <span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Rf</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">ht_1</span><span class="p">))</span>
+                    <span class="n">g</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">WG</span><span class="p">[:,</span> <span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Rg</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">ht_1</span><span class="p">))</span>
+                    <span class="n">o</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">WO</span><span class="p">[:,</span> <span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ro</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">ht_1</span><span class="p">))</span>
+                    <span class="n">c</span> <span class="o">=</span> <span class="n">f</span> <span class="o">*</span> <span class="n">ct_1</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">g</span>
+                    <span class="n">h</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="p">:,</span> <span class="n">t</span><span class="p">]</span>  <span class="o">=</span> <span class="n">o</span> <span class="o">*</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">f</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">x_shape</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_first</span><span class="p">:</span>
+                <span class="c1"># from (batch_size, onput_size, sequence)</span>
+                <span class="c1"># transpose to (batch_size, sequence, onput_size)</span>
+                <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_mode</span> <span class="o">==</span> <span class="s1">'one'</span><span class="p">:</span>
+                    <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># from (batch_size, output_size, sequence)</span>
+                <span class="c1"># transpose to (sequence, batch_size, output_size)</span>
+                <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_mode</span> <span class="o">==</span> <span class="s1">'one'</span><span class="p">:</span>
+                    <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+
+        <span class="k">elif</span> <span class="n">x_shape</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="c1"># from (batch_size, output_size, sequence)</span>
+<span class="w">            </span><span class="sd">''' transpose to (output_size, sequence) '''</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_mode</span> <span class="o">==</span> <span class="s1">'one'</span><span class="p">:</span>
+                <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">h</span></div>
+
+
+
+<div class="viewcode-block" id="LSTMLayer.reachApprox_identity">
+<a class="viewcode-back" href="../../../api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reachApprox_identity">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachApprox_identity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">H0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">C0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            @output_mode: -one: returns the single output reachable set of the last layer</span>
+<span class="sd">                         -many: returns many output reachable sets of the last layer</span>
+
+<span class="sd">            @H0: the initial hidden state for each sets in the input sequence.</span>
+<span class="sd">        </span>
+<span class="sd">            ## currently batch is not supported</span>
+
+<span class="sd">            input gate:</span>
+<span class="sd">              i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+<span class="sd">            forgate gate:</span>
+<span class="sd">              f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+<span class="sd">            cell gate:</span>
+<span class="sd">              g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+<span class="sd">            output gate:</span>
+<span class="sd">              o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+<span class="sd">            cell state:</span>
+<span class="sd">              c[t] = f[t] o c[t-1] + i[t] o g[t], where o is Hadamard product</span>
+<span class="sd">            hidden state:</span>
+<span class="sd">              h[t] = o[t] o tanh(c[t])</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+        <span class="s1">'the input, I, should be a list of sparse star sets'</span>
+
+        <span class="n">sequence</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+
+        <span class="n">Wi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wi</span>
+        <span class="n">Ri</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ri</span>
+        <span class="n">wi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wi</span>
+        <span class="n">ri</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ri</span>
+
+        <span class="n">Wf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wf</span>
+        <span class="n">Rf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rf</span>
+        <span class="n">wf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wf</span>
+        <span class="n">rf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rf</span>
+
+        <span class="n">Wg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wg</span>
+        <span class="n">Rg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rg</span>
+        <span class="n">wg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wg</span>
+        <span class="n">rg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rg</span>
+
+        <span class="n">Wo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wo</span>
+        <span class="n">Ro</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ro</span>
+        <span class="n">wo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wo</span>
+        <span class="n">ro</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ro</span>
+
+        <span class="k">if</span> <span class="n">DR</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">DR</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">DR</span>
+        <span class="k">if</span> <span class="n">RF</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">RF</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">RF</span>
+        <span class="k">if</span> <span class="n">lp_solver</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lp_solver</span>
+        <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool</span>
+
+        <span class="n">outMode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_mode</span> <span class="o">==</span> <span class="s1">'one'</span>
+        <span class="n">num_layers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span>
+
+        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_layers</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'(LSTM) layer: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">l</span><span class="p">))</span>
+            
+            <span class="n">WI</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">WF</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">WG</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">WO</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">Xl</span> <span class="o">=</span> <span class="n">I</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">Xl</span> <span class="o">=</span> <span class="n">H1</span>
+
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sequence</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">Star</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+                    <span class="s1">'Star and SparseStar are only supported for GRULayer reachability'</span>
+
+                <span class="n">WI</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Wi</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">wi</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="o">+</span><span class="n">ri</span><span class="p">[</span><span class="n">l</span><span class="p">]))</span>
+                <span class="n">WF</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Wf</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">wf</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="o">+</span><span class="n">rf</span><span class="p">[</span><span class="n">l</span><span class="p">]))</span>
+                <span class="n">WG</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Wg</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">wg</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="o">+</span><span class="n">rg</span><span class="p">[</span><span class="n">l</span><span class="p">]))</span>
+                <span class="n">WO</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Wo</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">wo</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="o">+</span><span class="n">ro</span><span class="p">[</span><span class="n">l</span><span class="p">]))</span>
+
+            <span class="n">H1</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sequence</span><span class="p">):</span>
+                
+                <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'(LSTM) t: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+
+                <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="w">                    </span><span class="sd">"""</span>
+<span class="sd">                        i[t] = sigmoid(Wi @ x[t] + wi + ri)</span>
+<span class="sd">                        f[t] = sigmoid(Wf @ x[t] + wf + rf)</span>
+<span class="sd">                        g[t] = tanh(Wg @ x[t] + wg + rg)</span>
+<span class="sd">                        o[t] = sigmoid(Wo @ x[t] + wo + ro)</span>
+<span class="sd">                        c[t] = i[t] o g[t], where o is Hadamard product</span>
+<span class="sd">                        h[t] = o[t] o tanh(c[t])</span>
+<span class="sd">                    """</span>
+
+                    <span class="k">if</span> <span class="n">H0</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">C0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">It</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">WI</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                        <span class="n">Ft</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">WF</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                        <span class="n">Gt</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">WG</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                        <span class="n">Ot</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">WO</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                        <span class="n">C1</span> <span class="o">=</span> <span class="n">IdentityXIdentity</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">It</span><span class="p">,</span> <span class="n">Gt</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                        <span class="n">TCt</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">C1</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">outMode</span> <span class="ow">and</span> <span class="n">l</span> <span class="o">==</span> <span class="n">num_layers</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="c1"># one output mode</span>
+                            <span class="n">H1</span> <span class="o">=</span> <span class="p">[</span><span class="n">IdentityXIdentity</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">Ot</span><span class="p">,</span> <span class="n">TCt</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)]</span>
+                        <span class="k">else</span><span class="p">:</span> <span class="c1"># many output mode</span>
+                            <span class="n">H1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">IdentityXIdentity</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">Ot</span><span class="p">,</span> <span class="n">TCt</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">))</span>
+
+                        <span class="k">continue</span>
+
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">Ht_1</span> <span class="o">=</span> <span class="n">H0</span>
+                        <span class="n">Ct_1</span> <span class="o">=</span> <span class="n">C0</span>
+                    
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">outMode</span> <span class="ow">and</span> <span class="n">l</span> <span class="o">==</span> <span class="n">num_layers</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="c1"># one output mode</span>
+                        <span class="n">Ht_1</span> <span class="o">=</span> <span class="n">H1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span> <span class="c1"># many output mode</span>
+                        <span class="n">Ht_1</span> <span class="o">=</span> <span class="n">H1</span><span class="p">[</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                    <span class="n">Ct_1</span> <span class="o">=</span> <span class="n">C1</span>
+
+<span class="w">                </span><span class="sd">"""</span>
+<span class="sd">                    i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+<span class="sd">                        =&gt; sigmoid(WI + RI_) = It</span>
+<span class="sd">                    f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+<span class="sd">                        =&gt; sigmoid(WF + RF_) = Ft</span>
+<span class="sd">                    g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+<span class="sd">                        =&gt; tanh(WG + RG_) = Gt</span>
+<span class="sd">                    o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+<span class="sd">                        =&gt; sigmoid(WO + RO_) = Ot</span>
+<span class="sd">                    c[t] = f[t] o c[t-1] + i[t] o g[t], where o is Hadamard product</span>
+<span class="sd">                        =&gt; IdentityXIdentity(Ft, C[t-1]) + IdentityXIdentity(It, Gt)</span>
+<span class="sd">                        = FCt_1 + IGt = Ct</span>
+<span class="sd">                    h[t] = o[t] o tanh(c[t])</span>
+<span class="sd">                        =&gt; IdentityXIdentity(Ot, TCt) = H1[t]</span>
+<span class="sd">                """</span>
+
+                <span class="n">RI_</span> <span class="o">=</span> <span class="n">Ht_1</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Ri</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+                <span class="n">WRi</span> <span class="o">=</span> <span class="n">RI_</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">WI</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+                <span class="n">It</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">WRi</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+
+                <span class="n">RF_</span> <span class="o">=</span> <span class="n">Ht_1</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Rf</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+                <span class="n">WRf</span> <span class="o">=</span> <span class="n">RF_</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">WF</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+                <span class="n">Ft</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">WRf</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+
+                <span class="n">RG_</span> <span class="o">=</span> <span class="n">Ht_1</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Rg</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+                <span class="n">WRg</span> <span class="o">=</span> <span class="n">RG_</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">WG</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+                <span class="n">Gt</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">WRg</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+
+                <span class="n">RO_</span> <span class="o">=</span> <span class="n">Ht_1</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Ro</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+                <span class="n">WRo</span> <span class="o">=</span> <span class="n">RO_</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">WO</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+                <span class="n">Ot</span> <span class="o">=</span> <span class="n">LogSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">WRo</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+
+                <span class="n">FCt_1</span> <span class="o">=</span> <span class="n">IdentityXIdentity</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">Ft</span><span class="p">,</span> <span class="n">Ct_1</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                <span class="n">IGt</span> <span class="o">=</span> <span class="n">IdentityXIdentity</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">It</span><span class="p">,</span> <span class="n">Gt</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+
+                <span class="n">C1</span> <span class="o">=</span> <span class="n">FCt_1</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">IGt</span><span class="p">)</span>
+
+                <span class="n">TCt</span> <span class="o">=</span> <span class="n">TanSig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">C1</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">outMode</span> <span class="ow">and</span> <span class="n">l</span> <span class="o">==</span> <span class="n">num_layers</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="c1"># one output mode</span>
+                    <span class="n">H1</span> <span class="o">=</span> <span class="p">[</span><span class="n">IdentityXIdentity</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">Ot</span><span class="p">,</span> <span class="n">TCt</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)]</span>
+                <span class="k">else</span><span class="p">:</span> <span class="c1"># many output mode</span>
+                    <span class="n">H1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">IdentityXIdentity</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">Ot</span><span class="p">,</span> <span class="n">TCt</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="n">H1</span></div>
+
+
+    <span class="c1"># def reach_withBatch(self, I, H0=None, C0=None,output_mode='one', method='approx', lp_solver=None, pool=None, RF=None, DR=None, show=False):</span>
+    <span class="c1">#     """</span>
+    <span class="c1">#         @output_mode: -one: returns the single output reachable set of the last layer</span>
+    <span class="c1">#                      -many: returns many output reachable sets of the last layer</span>
+
+    <span class="c1">#         @H0: the initial hidden state for each sets in the input sequence.</span>
+        
+    <span class="c1">#         ## currently batch is not supported</span>
+    <span class="c1">#     """</span>
+
+    <span class="c1">#     # input gate:</span>
+    <span class="c1">#     #   i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+        
+    <span class="c1">#     # forgate gate:</span>
+    <span class="c1">#     #   f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+
+    <span class="c1">#     # cell gate:</span>
+    <span class="c1">#     #   g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+
+    <span class="c1">#     # output gate:</span>
+    <span class="c1">#     #   o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+
+    <span class="c1">#     # cell state:</span>
+    <span class="c1">#     #   c[t] = f[t] o c[t-1] + i[t] o g[t], where o is Hadamard product</span>
+
+    <span class="c1">#     # hidden state:</span>
+    <span class="c1">#     #   h[t] = o[t] o tanh(c[t])</span>
+
+    <span class="c1">#     # check if there is batch in the input,</span>
+    <span class="c1">#     isBatch = isinstance(I[0], list)</span>
+    <span class="c1">#     if isBatch:</span>
+    <span class="c1">#         if self.batch_first:</span>
+    <span class="c1">#             batch_size = len(I)</span>
+    <span class="c1">#             sequence = len(I[0])</span>
+
+    <span class="c1">#         else:</span>
+    <span class="c1">#             batch_size = len(I[0])</span>
+    <span class="c1">#             sequence = len(I)</span>
+
+    <span class="c1">#     else:</span>
+    <span class="c1">#         batch_size = 1</span>
+    <span class="c1">#         sequence = len(I)</span>
+
+    <span class="c1">#     Wi = self.Wi</span>
+    <span class="c1">#     Ri = self.Ri</span>
+    <span class="c1">#     wi = self.wi</span>
+    <span class="c1">#     ri = self.ri</span>
+
+    <span class="c1">#     Wf = self.Wf</span>
+    <span class="c1">#     Rf = self.Rf</span>
+    <span class="c1">#     wf = self.wf</span>
+    <span class="c1">#     rf = self.rf</span>
+
+    <span class="c1">#     Wg = self.Wg</span>
+    <span class="c1">#     Rg = self.Rg</span>
+    <span class="c1">#     wg = self.wg</span>
+    <span class="c1">#     rg = self.rg</span>
+
+    <span class="c1">#     Wo = self.Wo</span>
+    <span class="c1">#     Ro = self.Ro</span>
+    <span class="c1">#     wo = self.wo</span>
+    <span class="c1">#     ro = self.ro</span>
+
+    <span class="c1">#     if DR is None:</span>
+    <span class="c1">#         DR = self.DR</span>
+    <span class="c1">#     if RF is None:</span>
+    <span class="c1">#         RF = self.RF</span>
+    <span class="c1">#     if lp_solver is None:</span>
+    <span class="c1">#         lp_solver = self.lp_solver</span>
+    <span class="c1">#     if pool is None:</span>
+    <span class="c1">#         pool = self.pool</span>
+
+    <span class="c1">#     outMode = output_mode == 'one'</span>
+
+    <span class="c1">#     for l in range(self.num_layers):</span>
+    <span class="c1">#         if l &gt; 0:</span>
+    <span class="c1">#             Hprev = copy.deepcopy(H1)</span>
+            
+    <span class="c1">#         if isBatch:</span>
+    <span class="c1">#             WI = []</span>
+    <span class="c1">#             WF = []</span>
+    <span class="c1">#             WG = []</span>
+    <span class="c1">#             WO = []</span>
+    <span class="c1">#             if l == 0:</span>
+    <span class="c1">#                 for i in range(sequence):</span>
+    <span class="c1">#                     assert isinstance(I[i], SparseStar) or isinstance(I[i], Star), 'error: ' + \</span>
+    <span class="c1">#                         'Star and SparseStar are only supported for GRULayer reachability'</span>
+
+    <span class="c1">#                     WI.append(I[b][i].affineMap(Wi[l], wi[l]+ri[l]))</span>
+    <span class="c1">#                     WF.append(I[b][i].affineMap(Wf[l], wf[l]+rf[l]))</span>
+    <span class="c1">#                     WG.append(I[b][i].affineMap(Wg[l], wg[l]+rg[l]))</span>
+    <span class="c1">#                     WO.append(I[b][i].affineMap(Wo[l], wo[l]+ro[l]))</span>
+
+    <span class="c1">#             else:</span>
+    <span class="c1">#                 for i in range(sequence):</span>
+    <span class="c1">#                     WI.append(Hprev[i].affineMap(Wi[l], wi[l]+ri[l]))</span>
+    <span class="c1">#                     WF.append(Hprev[i].affineMap(Wf[l], wf[l]+rf[l]))</span>
+    <span class="c1">#                     WG.append(Hprev[i].affineMap(Wg[l], wg[l]+rg[l]))</span>
+    <span class="c1">#                     WO.append(Hprev[i].affineMap(Wo[l], wo[l]+ro[l]))</span>
+
+    <span class="c1">#         else:</span>
+    <span class="c1">#             WI = []</span>
+    <span class="c1">#             WF = []</span>
+    <span class="c1">#             WG = []</span>
+    <span class="c1">#             WO = []</span>
+    <span class="c1">#             if l == 0:</span>
+    <span class="c1">#                 for i in range(sequence):</span>
+    <span class="c1">#                     assert isinstance(I[i], SparseStar) or isinstance(I[i], Star), 'error: ' + \</span>
+    <span class="c1">#                         'Star and SparseStar are only supported for GRULayer reachability'</span>
+
+    <span class="c1">#                     WI.append(I[i].affineMap(Wi[l], wi[l]+ri[l]))</span>
+    <span class="c1">#                     WF.append(I[i].affineMap(Wf[l], wf[l]+rf[l]))</span>
+    <span class="c1">#                     WG.append(I[i].affineMap(Wg[l], wg[l]+rg[l]))</span>
+    <span class="c1">#                     WO.append(I[i].affineMap(Wo[l], wo[l]+ro[l]))</span>
+
+    <span class="c1">#             else:</span>
+    <span class="c1">#                 for i in range(sequence):</span>
+    <span class="c1">#                     WI.append(Hprev[i].affineMap(Wi[l], wi[l]+ri[l]))</span>
+    <span class="c1">#                     WF.append(Hprev[i].affineMap(Wf[l], wf[l]+rf[l]))</span>
+    <span class="c1">#                     WG.append(Hprev[i].affineMap(Wg[l], wg[l]+rg[l]))</span>
+    <span class="c1">#                     WO.append(Hprev[i].affineMap(Wo[l], wo[l]+ro[l]))</span>
+
+    <span class="c1">#             H1 = []</span>
+    <span class="c1">#             for t in range(sequence):</span>
+    <span class="c1">#                 """</span>
+    <span class="c1">#                     i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+    <span class="c1">#                     f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+    <span class="c1">#                     g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+    <span class="c1">#                     o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+    <span class="c1">#                     c[t] = f[t] o c[t-1] + i[t] o g[t]</span>
+    <span class="c1">#                     h[t] = o[t] o tanh(c[t])</span>
+    <span class="c1">#                 """</span>
+
+    <span class="c1">#                 if show:</span>
+    <span class="c1">#                     print('\n (LSTM) t: %d\n' % t)</span>
+    <span class="c1">#                 if t == 0:</span>
+                        
+    <span class="c1">#                     if H0 is not None and C0 is not None:</span>
+    <span class="c1">#                         RI_ = H0.affineMap(Ri)</span>
+    <span class="c1">#                         WRi = RI_.minKowskiSum(WI[t])</span>
+    <span class="c1">#                         It = LogSig.reach(WRi, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                         RF_ = H0.affineMap(Rf)</span>
+    <span class="c1">#                         WRf = RF_.minKowskiSum(WF[t])</span>
+    <span class="c1">#                         Ft = LogSig.reach(WRf, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                         RG_ = H0.affineMap(Rg)</span>
+    <span class="c1">#                         WRg = RG_.minKowskiSum(WG[t])</span>
+    <span class="c1">#                         Gt = TanSig.reach(WRg, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                         RO_ = H0.affineMap(Ro)</span>
+    <span class="c1">#                         WRo = RO_.minKowskiSum(WO[t])</span>
+    <span class="c1">#                         Ot = LogSig.reach(WRo, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                         FCt_1 = IdentityXIdentity.reach(Ft, C0, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                         IGt = IdentityXIdentity.reach(It, Gt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                         C1 = FCt_1.minKowskiSum(IGt)</span>
+
+    <span class="c1">#                         TCt = TanSig.reach(C1)</span>
+    <span class="c1">#                         if outMode: # one output mode</span>
+    <span class="c1">#                             H1 = IdentityXIdentity.reach(Ot, TCt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                         else: # many output mode</span>
+    <span class="c1">#                             H1.append(IdentityXIdentity.reach(Ot, TCt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR))</span>
+                        
+    <span class="c1">#                     else:</span>
+    <span class="c1">#                         It = LogSig.reach(WI[t], lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                         Ft = LogSig.reach(WF[t], lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                         Gt = TanSig.reach(WG[t], lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                         Ot = LogSig.reach(WO[t], lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                         C1 = IdentityXIdentity.reach(It, Gt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                         TCt = TanSig.reach(C1)</span>
+    <span class="c1">#                         if outMode: # one output mode</span>
+    <span class="c1">#                             H1 = IdentityXIdentity.reach(Ot, TCt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                         else: # many output mode</span>
+    <span class="c1">#                             H1.append(IdentityXIdentity.reach(Ot, TCt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR))</span>
+
+    <span class="c1">#                 else:</span>
+    <span class="c1">#                     """</span>
+    <span class="c1">#                         i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+    <span class="c1">#                             =&gt; sigmoid(WI + RI_) = It</span>
+    <span class="c1">#                         f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+    <span class="c1">#                             =&gt; sigmoid(WF + RF_) = Ft</span>
+    <span class="c1">#                         g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+    <span class="c1">#                             =&gt; tanh(WG + RG_) = Gt</span>
+    <span class="c1">#                         o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+    <span class="c1">#                             =&gt; sigmoid(WO + RO_) = Ot</span>
+    <span class="c1">#                         c[t] = f[t] o c[t-1] + i[t] o g[t], where o is Hadamard product</span>
+    <span class="c1">#                             =&gt; IdentityXIdentity(Ft, C[t-1]) + IdentityXIdentity(It, Gt)</span>
+    <span class="c1">#                             = FCt_1 + IGt = Ct</span>
+    <span class="c1">#                         h[t] = o[t] o tanh(c[t])</span>
+    <span class="c1">#                             =&gt; IdentityXIdentity(Ot, TCt) = H1[t]</span>
+    <span class="c1">#                     """</span>
+    <span class="c1">#                     if outMode: # one output mode</span>
+    <span class="c1">#                         Ht_1 = H1</span>
+    <span class="c1">#                     else: # many output mode</span>
+    <span class="c1">#                         Ht_1 = H1[t-1]</span>
+
+    <span class="c1">#                     RI_ = Ht_1.affineMap(Ri)</span>
+    <span class="c1">#                     WRi = RI_.minKowskiSum(WI[t])</span>
+    <span class="c1">#                     It = LogSig.reach(WRi, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                     RF_ = Ht_1.affineMap(Rf)</span>
+    <span class="c1">#                     WRf = RF_.minKowskiSum(WF[t])</span>
+    <span class="c1">#                     Ft = LogSig.reach(WRf, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                     RG_ = Ht_1.affineMap(Rg)</span>
+    <span class="c1">#                     WRg = RG_.minKowskiSum(WG[t])</span>
+    <span class="c1">#                     Gt = TanSig.reach(WRg, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                     RO_ = Ht_1.affineMap(Ro)</span>
+    <span class="c1">#                     WRo = RO_.minKowskiSum(WO[t])</span>
+    <span class="c1">#                     Ot = LogSig.reach(WRo, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                     FCt_1 = IdentityXIdentity.reach(Ft, C1, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                     IGt = IdentityXIdentity.reach(It, Gt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+
+    <span class="c1">#                     C1 = FCt_1.minKowskiSum(IGt)</span>
+
+    <span class="c1">#                     TCt = TanSig.reach(C1)</span>
+    <span class="c1">#                     if outMode: # one output mode</span>
+    <span class="c1">#                         H1 = IdentityXIdentity.reach(Ot, TCt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR)</span>
+    <span class="c1">#                     else: # many output mode</span>
+    <span class="c1">#                         H1.append(IdentityXIdentity.reach(Ot, TCt, lp_solver=lp_solver, pool=pool, RF=RF, DR=DR))</span>
+    <span class="c1">#     return H1</span>
+
+
+    <span class="c1"># def get_weights(self, module='default'):</span>
+
+    <span class="c1">#     if module == 'default':</span>
+    <span class="c1">#         return self.Wi, self.Wf, self.Wg, self.Wo, \</span>
+    <span class="c1">#             self.Ri, self.Rf, self.Rg, self.Ro, \</span>
+    <span class="c1">#             self.wi, self.wf, self.wg, self.ro, \</span>
+    <span class="c1">#             self.ri, self.rf, self.rg, self.ro</span>
+
+    <span class="c1">#     elif module == 'pytorch':</span>
+    <span class="c1">#         # In PyTorch,</span>
+    <span class="c1">#         # i is input, h is recurrent</span>
+    <span class="c1">#         # i, f, g, o are the input, forget, cell, and output gates, respectively</span>
+    <span class="c1">#         # weight_ih_l0: (W_ii|W_if|W_ig|W_io)</span>
+    <span class="c1">#         weight_ih_l0 = torch.nn.Parameter(torch.from_numpy(</span>
+    <span class="c1">#             np.vstack((self.Wi, self.Wf, self.Wg, self.Wo))))</span>
+    <span class="c1">#         # weight_hh_l0: (W_hi|W_hf|W_hg|W_ho)</span>
+    <span class="c1">#         weight_hh_l0 = torch.nn.Parameter(torch.from_numpy(</span>
+    <span class="c1">#             np.vstack((self.Ri, self.Rf, self.Rg, self.Ro))))</span>
+    <span class="c1">#         # bias_ih_l0: (b_ii|b_if|b_ig|b_io)</span>
+    <span class="c1">#         bias_ih_l0 = torch.nn.Parameter(torch.from_numpy(</span>
+    <span class="c1">#             np.hstack((self.wi, self.wf, self.wg, self.wo))))</span>
+    <span class="c1">#         # bias_hh_l0: (b_hi|b_hf|b_hg|b_ho)</span>
+    <span class="c1">#         bias_hh_l0 = torch.nn.Parameter(torch.from_numpy(</span>
+    <span class="c1">#             np.hstack((self.ri, self.rf, self.rg, self.ro))))</span>
+    <span class="c1">#         return weight_ih_l0, weight_hh_l0, bias_ih_l0, bias_hh_l0</span>
+
+    <span class="c1">#     elif module == 'onnx':</span>
+    <span class="c1">#         # In Onnx,</span>
+    <span class="c1">#         raise Exception('error: ONNX network module is yet unsupported')</span>
+
+    <span class="c1">#     else:</span>
+    <span class="c1">#         raise Exception('error: unsupported network module')</span>
+
+<div class="viewcode-block" id="LSTMLayer.reachApprox">
+<a class="viewcode-back" href="../../../api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reachApprox">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachApprox</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">H0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">C0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            @output_mode: -one: returns the single output reachable set of the last layer</span>
+<span class="sd">                         -many: returns many output reachable sets of the last layer</span>
+
+<span class="sd">            @H0: the initial hidden state for each sets in the input sequence.</span>
+<span class="sd">        </span>
+<span class="sd">            ## currently batch is not supported</span>
+
+<span class="sd">            input gate:</span>
+<span class="sd">              i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+<span class="sd">            forgate gate:</span>
+<span class="sd">              f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+<span class="sd">            cell gate:</span>
+<span class="sd">              g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+<span class="sd">            output gate:</span>
+<span class="sd">              o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+<span class="sd">            cell state:</span>
+<span class="sd">              c[t] = f[t] o c[t-1] + i[t] o g[t], where o is Hadamard product</span>
+<span class="sd">            hidden state:</span>
+<span class="sd">              h[t] = o[t] o tanh(c[t])</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+        <span class="s1">'the input, I, should be a list of sparse star sets'</span>
+
+        <span class="n">sequence</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+
+        <span class="n">Wi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wi</span>
+        <span class="n">Ri</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ri</span>
+        <span class="n">wi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wi</span>
+        <span class="n">ri</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ri</span>
+
+        <span class="n">Wf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wf</span>
+        <span class="n">Rf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rf</span>
+        <span class="n">wf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wf</span>
+        <span class="n">rf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rf</span>
+
+        <span class="n">Wg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wg</span>
+        <span class="n">Rg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rg</span>
+        <span class="n">wg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wg</span>
+        <span class="n">rg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rg</span>
+
+        <span class="n">Wo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wo</span>
+        <span class="n">Ro</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ro</span>
+        <span class="n">wo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wo</span>
+        <span class="n">ro</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ro</span>
+
+        <span class="k">if</span> <span class="n">DR</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">DR</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">DR</span>
+        <span class="k">if</span> <span class="n">RF</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">RF</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">RF</span>
+        <span class="k">if</span> <span class="n">lp_solver</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lp_solver</span>
+        <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool</span>
+
+        <span class="n">outMode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_mode</span> <span class="o">==</span> <span class="s1">'one'</span>
+        <span class="n">num_layers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span>
+
+        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_layers</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'(LSTM) layer: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">l</span><span class="p">))</span>
+            
+            <span class="n">WI</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">WF</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">WG</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">WO</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">Xl</span> <span class="o">=</span> <span class="n">I</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">Xl</span> <span class="o">=</span> <span class="n">Ht</span>
+
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sequence</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">Star</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+                    <span class="s1">'Star and SparseStar are only supported for GRULayer reachability'</span>
+
+                <span class="n">WI</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Wi</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">wi</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="o">+</span><span class="n">ri</span><span class="p">[</span><span class="n">l</span><span class="p">]))</span>
+                <span class="n">WF</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Wf</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">wf</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="o">+</span><span class="n">rf</span><span class="p">[</span><span class="n">l</span><span class="p">]))</span>
+                <span class="n">WG</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Wg</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">wg</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="o">+</span><span class="n">rg</span><span class="p">[</span><span class="n">l</span><span class="p">]))</span>
+                <span class="n">WO</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Xl</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Wo</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">wo</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="o">+</span><span class="n">ro</span><span class="p">[</span><span class="n">l</span><span class="p">]))</span>
+
+            <span class="n">Ht</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sequence</span><span class="p">):</span>
+                
+                <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'(LSTM) t: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+
+                <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="w">                    </span><span class="sd">"""</span>
+<span class="sd">                        i[t] = sigmoid(Wi @ x[t] + wi + ri)</span>
+<span class="sd">                        f[t] = sigmoid(Wf @ x[t] + wf + rf)</span>
+<span class="sd">                        g[t] = tanh(Wg @ x[t] + wg + rg)</span>
+<span class="sd">                        o[t] = sigmoid(Wo @ x[t] + wo + ro)</span>
+<span class="sd">                        c[t] = i[t] o g[t], where o is Hadamard product</span>
+<span class="sd">                        h[t] = o[t] o tanh(c[t])</span>
+
+
+<span class="sd">                        WI = Wi @ x[t] + wi + ri</span>
+<span class="sd">                        WF = Wf @ x[t] + wf + rf</span>
+<span class="sd">                        WG = Wg @ x[t] + wg + rg</span>
+<span class="sd">                        WO = Wo @ x[t] + wo + ro</span>
+
+<span class="sd">                        Ct = sigmoid(WI) o tanh(WG)</span>
+<span class="sd">                        Ht = sigmoid(WO) o tanh(Ct)</span>
+<span class="sd">                    """</span>
+            
+                    <span class="k">if</span> <span class="n">H0</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">C0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">Ct</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">WI</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">H</span><span class="o">=</span><span class="n">WG</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">outMode</span> <span class="ow">and</span> <span class="n">l</span> <span class="o">==</span> <span class="n">num_layers</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="c1"># one output mode</span>
+                            <span class="n">T</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">WO</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">H</span><span class="o">=</span><span class="n">Ct</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                            <span class="n">Ht</span> <span class="o">=</span> <span class="p">[</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">T</span><span class="p">)]</span>
+                        <span class="k">else</span><span class="p">:</span> <span class="c1"># many output mode</span>
+                            <span class="n">T</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">WO</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">H</span><span class="o">=</span><span class="n">Ct</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                            <span class="n">Ht</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">T</span><span class="p">))</span>
+
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">Ht_1</span> <span class="o">=</span> <span class="n">H0</span>
+                        <span class="n">Ct_1</span> <span class="o">=</span> <span class="n">C0</span>
+                    
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">outMode</span> <span class="ow">and</span> <span class="n">l</span> <span class="o">==</span> <span class="n">num_layers</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="c1"># one output mode</span>
+                        <span class="n">Ht_1</span> <span class="o">=</span> <span class="n">Ht</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span> <span class="c1"># many output mode</span>
+                        <span class="n">Ht_1</span> <span class="o">=</span> <span class="n">Ht</span><span class="p">[</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                    <span class="n">Ct_1</span> <span class="o">=</span> <span class="n">Ct</span>
+
+<span class="w">                    </span><span class="sd">"""</span>
+<span class="sd">                        i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+<span class="sd">                            =&gt; sigmoid(WI + RI_) = It</span>
+<span class="sd">                        f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+<span class="sd">                            =&gt; sigmoid(WF + RF_) = Ft</span>
+<span class="sd">                        g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+<span class="sd">                            =&gt; tanh(WG + RG_) = Gt</span>
+<span class="sd">                        o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+<span class="sd">                            =&gt; sigmoid(WO + RO_) = Ot</span>
+<span class="sd">                        c[t] = f[t] o c[t-1] + i[t] o g[t], where o is Hadamard product</span>
+<span class="sd">                            =&gt; IdentityXIdentity(Ft, C[t-1]) + IdentityXIdentity(It, Gt)</span>
+<span class="sd">                            = FCt_1 + IGt = Ct</span>
+<span class="sd">                        h[t] = o[t] o tanh(c[t])</span>
+<span class="sd">                            =&gt; IdentityXIdentity(Ot, TCt) = H1[t]</span>
+<span class="sd">                    """</span>
+
+
+<span class="w">                    </span><span class="sd">"""</span>
+<span class="sd">                        input gate:</span>
+<span class="sd">                        i[t] = sigmoid(Wi @ x[t] + wi + Ri @ h[t-1] + ri)</span>
+<span class="sd">                        forgate gate:</span>
+<span class="sd">                        f[t] = sigmoid(Wf @ x[t] + wf + Rf @ h[t-1] + rf)</span>
+<span class="sd">                        cell gate:</span>
+<span class="sd">                        g[t] = tanh(Wg @ x[t] + wg + Rg @ h[t-1] + rg)</span>
+<span class="sd">                        output gate:</span>
+<span class="sd">                        o[t] = sigmoid(Wo @ x[t] + wo + Ro @ h[t-1] + ro)</span>
+<span class="sd">                        cell state:</span>
+<span class="sd">                        c[t] = f[t] o c[t-1] + i[t] o g[t], where o is Hadamard product</span>
+<span class="sd">                        hidden state:</span>
+<span class="sd">                        h[t] = o[t] o tanh(c[t])</span>
+<span class="sd">                        </span>
+<span class="sd">                        WI = Wi @ x[t] + wi + ri</span>
+<span class="sd">                        WF = Wf @ x[t] + wf + rf</span>
+<span class="sd">                        WG = Wg @ x[t] + wg + rg</span>
+<span class="sd">                        WO = Wo @ x[t] + wo + ro</span>
+
+<span class="sd">                        RI_ = Ri @ Ht</span>
+<span class="sd">                        RF_ = Rf @ Ht</span>
+<span class="sd">                        RG_ = Rg @ Ht</span>
+<span class="sd">                        RO_ = Ro @ Ht</span>
+
+<span class="sd">                        WRi = WI + RI</span>
+<span class="sd">                        WRf = WF + RF</span>
+<span class="sd">                        WRg = WG + RG</span>
+<span class="sd">                        WRo = WO + RO</span>
+<span class="sd">                        </span>
+<span class="sd">                        Ct = sigmoid(WRf) o Ct_1 + sigmoid(WRi) o tanh(WRg) = FCt + IGt</span>
+<span class="sd">                        Ht = sigmoid(WRo) o tanh(Ct)</span>
+<span class="sd">                    </span>
+<span class="sd">                    """</span>
+                    <span class="n">RI_</span> <span class="o">=</span> <span class="n">Ht_1</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Ri</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+                    <span class="n">WRi</span> <span class="o">=</span> <span class="n">RI_</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">WI</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+
+                    <span class="n">RF_</span> <span class="o">=</span> <span class="n">Ht_1</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Rf</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+                    <span class="n">WRf</span> <span class="o">=</span> <span class="n">RF_</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">WF</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+
+                    <span class="n">RG_</span> <span class="o">=</span> <span class="n">Ht_1</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Rg</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+                    <span class="n">WRg</span> <span class="o">=</span> <span class="n">RG_</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">WG</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+
+                    <span class="n">RO_</span> <span class="o">=</span> <span class="n">Ht_1</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="n">Ro</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+                    <span class="n">WRo</span> <span class="o">=</span> <span class="n">RO_</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">WO</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+
+                    <span class="n">FCt</span> <span class="o">=</span> <span class="n">LogsigXIdentity</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">WRf</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">Ct_1</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                    <span class="n">IGt</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">WRi</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">WRg</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                    <span class="n">Ct</span> <span class="o">=</span> <span class="n">FCt</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">IGt</span><span class="p">)</span>
+
+                    <span class="k">if</span> <span class="n">outMode</span> <span class="ow">and</span> <span class="n">l</span> <span class="o">==</span> <span class="n">num_layers</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="c1"># one output mode</span>
+                        <span class="n">T</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">WRo</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">Ct</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                        <span class="n">Ht</span> <span class="o">=</span> <span class="p">[</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">T</span><span class="p">)]</span>
+                    <span class="k">else</span><span class="p">:</span> <span class="c1"># many output mode</span>
+                        <span class="n">T</span> <span class="o">=</span> <span class="n">LogsigXTansig</span><span class="o">.</span><span class="n">reach</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">WRo</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">Ct</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+                        <span class="n">Ht</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">T</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">Ht</span></div>
+
+    
+
+<div class="viewcode-block" id="LSTMLayer.reach_identity">
+<a class="viewcode-back" href="../../../api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reach_identity">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach_identity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">In</span><span class="p">,</span> <span class="n">H0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">C0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""main reachability method</span>
+<span class="sd">            Args:</span>
+<span class="sd">                @In: an input set (Star, SparseStar, or Probstar)</span>
+<span class="sd">                @method: reachability method: 'approx' or 'exact'</span>
+<span class="sd">                @lp_solver: lp solver: 'gurobi' (default), 'glpk', or 'linprog'</span>
+<span class="sd">                @pool: parallel pool: None or multiprocessing.pool.Pool</span>
+<span class="sd">                @RF: relax-factor from 0 to 1 (0 by default)</span>
+<span class="sd">                @DR: depth reduction from 1 to k-Layers (0 by default)</span>
+<span class="sd">            </span>
+<span class="sd">            Return:</span>
+<span class="sd">                @R: a reachable set</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'exact'</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: exact method for GRU layer is not supported'</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'approx'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reachApprox_identity</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">H0</span><span class="o">=</span><span class="n">H0</span><span class="p">,</span> <span class="n">C0</span><span class="o">=</span><span class="n">C0</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown reachability method'</span><span class="p">)</span></div>
+
+    
+
+<div class="viewcode-block" id="LSTMLayer.reach">
+<a class="viewcode-back" href="../../../api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reach">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">In</span><span class="p">,</span> <span class="n">H0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">C0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""main reachability method</span>
+<span class="sd">            Args:</span>
+<span class="sd">                @In: an input set (Star, SparseStar, or Probstar)</span>
+<span class="sd">                @method: reachability method: 'approx' or 'exact'</span>
+<span class="sd">                @lp_solver: lp solver: 'gurobi' (default), 'glpk', or 'linprog'</span>
+<span class="sd">                @pool: parallel pool: None or multiprocessing.pool.Pool</span>
+<span class="sd">                @RF: relax-factor from 0 to 1 (0 by default)</span>
+<span class="sd">                @DR: depth reduction from 1 to k-Layers (0 by default)</span>
+<span class="sd">            </span>
+<span class="sd">            Return:</span>
+<span class="sd">                @R: a reachable set</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'exact'</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: exact method for GRU layer is not supported'</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'approx'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reachApprox</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">H0</span><span class="o">=</span><span class="n">H0</span><span class="p">,</span> <span class="n">C0</span><span class="o">=</span><span class="n">C0</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown reachability method'</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="LSTMLayer.rand">
+<a class="viewcode-back" href="../../../api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.rand">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rand</span><span class="p">(</span><span class="n">in_dim</span><span class="p">,</span> <span class="n">out_dim</span><span class="p">,</span> <span class="n">num_layers</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Randomly generate a LSTMLayer</span>
+<span class="sd">            Args:</span>
+<span class="sd">                @out_dim: number of hidden units</span>
+<span class="sd">                @in_dim: number of input units</span>
+<span class="sd">                @num_layers: number of layers</span>
+
+
+<span class="sd">            layer = [W, R, w, r], where</span>
+<span class="sd">                W = [Wi, Wf, Wg, Wo], a list of input weight matrices</span>
+<span class="sd">                R = [Ri, Rf, Rg, Ro], a list of reccurent weight matrices</span>
+<span class="sd">                w = [wi, wf, wg, wo], a list of input bias vectors</span>
+<span class="sd">                r = [ri, rf, rg, ro], a list of recurrent bias vectors</span>
+
+<span class="sd">            Wi = [W_ii[0], ... , W_ii[l]]</span>
+<span class="sd">            ...</span>
+<span class="sd">            Wo = [W_io[0], ... , W_io[l]]</span>
+
+<span class="sd">            wi = [w_ii[0], ... , w_ii[l]]</span>
+<span class="sd">            ...</span>
+<span class="sd">            wo = [w_io[0], ... , w_io[l]]</span>
+
+<span class="sd">            similiar logic applies to reccurent side</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="n">out_dim</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: invalid number of hidden units'</span>
+        <span class="k">assert</span> <span class="n">in_dim</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: invalid number of input units'</span>
+        <span class="k">assert</span> <span class="n">num_layers</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: invalid number of layers'</span>
+        
+        <span class="n">Wi</span><span class="p">,</span> <span class="n">Wf</span><span class="p">,</span> <span class="n">Wg</span><span class="p">,</span> <span class="n">Wo</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">Ri</span><span class="p">,</span> <span class="n">Rf</span><span class="p">,</span> <span class="n">Rg</span><span class="p">,</span> <span class="n">Ro</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">wi</span><span class="p">,</span> <span class="n">wf</span><span class="p">,</span> <span class="n">wg</span><span class="p">,</span> <span class="n">wo</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">ri</span><span class="p">,</span> <span class="n">rf</span><span class="p">,</span> <span class="n">rg</span><span class="p">,</span> <span class="n">ro</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_layers</span><span class="p">):</span>
+            <span class="n">Wi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">))</span>
+            <span class="n">Wf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">))</span>
+            <span class="n">Wg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">))</span>
+            <span class="n">Wo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">))</span>
+
+            <span class="n">Ri</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">))</span>
+            <span class="n">Rf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">))</span>
+            <span class="n">Rg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">))</span>
+            <span class="n">Ro</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">))</span>
+
+            <span class="n">wi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">))</span>
+            <span class="n">wf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">))</span>
+            <span class="n">wg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">))</span>
+            <span class="n">wo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">))</span>
+
+            <span class="n">ri</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">))</span>
+            <span class="n">rf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">))</span>
+            <span class="n">rg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">))</span>
+            <span class="n">ro</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">))</span>
+
+        <span class="n">W</span> <span class="o">=</span> <span class="p">[</span><span class="n">Wi</span><span class="p">,</span> <span class="n">Wf</span><span class="p">,</span> <span class="n">Wg</span><span class="p">,</span> <span class="n">Wo</span><span class="p">]</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="p">[</span><span class="n">Ri</span><span class="p">,</span> <span class="n">Rf</span><span class="p">,</span> <span class="n">Rg</span><span class="p">,</span> <span class="n">Ro</span><span class="p">]</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="n">wi</span><span class="p">,</span> <span class="n">wf</span><span class="p">,</span> <span class="n">wg</span><span class="p">,</span> <span class="n">wo</span><span class="p">]</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="p">[</span><span class="n">ri</span><span class="p">,</span> <span class="n">rf</span><span class="p">,</span> <span class="n">rg</span><span class="p">,</span> <span class="n">ro</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">LSTMLayer</span><span class="p">([</span><span class="n">W</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">r</span><span class="p">],</span> <span class="n">module</span><span class="o">=</span><span class="s1">'default'</span><span class="p">)</span></div>
+</div>
+
+    
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

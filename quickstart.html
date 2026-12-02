@@ -1,0 +1,285 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick start: the timed harmonic oscillator &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Verifying your own system" href="verify_own_system.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Quick start: the timed harmonic oscillator</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/quickstart.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="quick-start-the-timed-harmonic-oscillator">
+<h1>Quick start: the timed harmonic oscillator<a class="headerlink" href="#quick-start-the-timed-harmonic-oscillator" title="Link to this heading"></a></h1>
+<p>This walk-through reproduces Example 1, Figure 1 and Table 1 of the paper step by step with the
+low-level API. To verify your own linear system without writing this code, use the general
+entry point described in <a class="reference internal" href="verify_own_system.html"><span class="std std-doc">Verifying your own system</span></a>. The complete script is
+<code class="docutils literal notranslate"><span class="pre">artifacts/ICFEM2025_Massive_LS_ProbStarTL/ICFEM2025_Harmonic_Tab1.py</span></code>; a longer tutorial is
+<code class="docutils literal notranslate"><span class="pre">tutorials/probstar_temporal_logic/tutorial_ProbStarTL_linear_system.py</span></code>.</p>
+<section id="the-system">
+<h2>1. The system<a class="headerlink" href="#the-system" title="Link to this heading"></a></h2>
+<p>The timed harmonic oscillator <span class="math notranslate nohighlight">\(\dot x = y,\ \dot y = -x\)</span> with two constant inputs <span class="math notranslate nohighlight">\(u_1, u_2\)</span> is
+written as the four-dimensional autonomous system <span class="math notranslate nohighlight">\(\dot{\mathbf x} = A \mathbf x\)</span> with
+<span class="math notranslate nohighlight">\(\mathbf x = (x, y, u_1, u_2)^T\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+              <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+              <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+              <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span>            <span class="c1"># step size</span>
+<span class="n">N</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">h</span><span class="p">)</span>       <span class="c1"># number of steps (time bound T = pi)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-uncertain-initial-set-as-a-probstar">
+<h2>2. The uncertain initial set as a ProbStar<a class="headerlink" href="#the-uncertain-initial-set-as-a-probstar" title="Link to this heading"></a></h2>
+<p>The initial states are <span class="math notranslate nohighlight">\(x_0 \in [-6,-5]\)</span>, <span class="math notranslate nohighlight">\(y_0 \in [0,1]\)</span> and <span class="math notranslate nohighlight">\(u_1 = u_2 = 0.5\)</span>. A <code class="docutils literal notranslate"><span class="pre">Star</span></code> over
+these intervals is turned into a <code class="docutils literal notranslate"><span class="pre">ProbStar</span></code> by giving its predicate variables a truncated Gaussian
+distribution with mean at the centre and standard deviation <span class="math notranslate nohighlight">\(\sigma = (ub - \mu)/a\)</span>, <span class="math notranslate nohighlight">\(a = 3\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.probstar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProbStar</span>
+
+<span class="n">lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">X0</span> <span class="o">=</span> <span class="n">Star</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">)</span>
+
+<span class="n">mu</span>  <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">X0</span><span class="o">.</span><span class="n">pred_lb</span> <span class="o">+</span> <span class="n">X0</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">((</span><span class="n">X0</span><span class="o">.</span><span class="n">pred_ub</span> <span class="o">-</span> <span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">1e-10</span><span class="p">)</span>
+<span class="n">R0</span>  <span class="o">=</span> <span class="n">ProbStar</span><span class="p">(</span><span class="n">X0</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">X0</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">X0</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">sig</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span> <span class="n">X0</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">X0</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="probabilistic-reachability-the-probstar-signal">
+<h2>3. Probabilistic reachability: the ProbStar signal<a class="headerlink" href="#probabilistic-reachability-the-probstar-signal" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code> implements Algorithm 1 of the paper. The output space <code class="docutils literal notranslate"><span class="pre">O</span></code> selects the state
+variables the specification talks about (<span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> here); the initial space is the basis matrix of
+<code class="docutils literal notranslate"><span class="pre">R0</span></code>. With <code class="docutils literal notranslate"><span class="pre">use_init_space=False</span></code> the transposed dynamics are simulated once per row of <code class="docutils literal notranslate"><span class="pre">O</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">StarV.verifier.krylov_func.simKrylov_with_projection</span><span class="w"> </span><span class="kn">import</span> <span class="n">simReachKrylov</span>
+
+<span class="n">O</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+              <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">R</span><span class="p">,</span> <span class="n">krylov_time</span> <span class="o">=</span> <span class="n">simReachKrylov</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">R0</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span>
+                                <span class="n">m</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>             <span class="c1"># initial Krylov dimension</span>
+                                <span class="n">samples</span><span class="o">=</span><span class="mi">51</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">target_error</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span>
+                                <span class="n">initial_space</span><span class="o">=</span><span class="n">R0</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">output_space</span><span class="o">=</span><span class="n">O</span><span class="p">,</span>
+                                <span class="n">use_arnoldi</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">use_init_space</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1"># R = [R_0, R_1, ..., R_N]: a list of ProbStar sets, one per time step</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">R</span></code> can be plotted with <code class="docutils literal notranslate"><span class="pre">StarV.util.plot.plot_probstar_signal_contour(R)</span></code> (Figure 1a of the paper).</p>
+</section>
+<section id="temporal-specifications-in-probstartl">
+<h2>4. Temporal specifications in ProbStarTL<a class="headerlink" href="#temporal-specifications-in-probstartl" title="Link to this heading"></a></h2>
+<p>An atomic predicate <code class="docutils literal notranslate"><span class="pre">AtomicPredicate(A,</span> <span class="pre">b)</span></code> denotes the half-space <span class="math notranslate nohighlight">\(A x \le b\)</span> on the <em>output</em>
+variables. Formulas are written as a token list in prefix form:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">StarV.spec.dProbStarTL</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">AtomicPredicate</span><span class="p">,</span> <span class="n">Formula</span><span class="p">,</span> <span class="n">_ALWAYS_</span><span class="p">,</span> <span class="n">_EVENTUALLY_</span><span class="p">,</span>
+                                    <span class="n">_AND_</span><span class="p">,</span> <span class="n">_OR_</span><span class="p">,</span> <span class="n">_LeftBracket_</span><span class="p">,</span> <span class="n">_RightBracket_</span><span class="p">)</span>
+
+<span class="n">x_ge_4</span> <span class="o">=</span> <span class="n">AtomicPredicate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mi">4</span><span class="p">]))</span>   <span class="c1"># -x &lt;= -4  &lt;=&gt;  x &gt;= 4</span>
+<span class="n">x_le_4</span> <span class="o">=</span> <span class="n">AtomicPredicate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span> <span class="mi">4</span><span class="p">]))</span>   <span class="c1">#  x &lt;= 4</span>
+<span class="n">OR</span><span class="p">,</span> <span class="n">lb</span><span class="p">,</span> <span class="n">rb</span> <span class="o">=</span> <span class="n">_OR_</span><span class="p">(),</span> <span class="n">_LeftBracket_</span><span class="p">(),</span> <span class="n">_RightBracket_</span><span class="p">()</span>
+
+<span class="c1"># phi_1 = eventually_[0,4] (x &gt;= 4)</span>
+<span class="n">phi1</span> <span class="o">=</span> <span class="n">Formula</span><span class="p">([</span><span class="n">_EVENTUALLY_</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="n">x_ge_4</span><span class="p">])</span>
+<span class="c1"># phi_2 = always_[1,2] ( x &lt;= 4  or  eventually_[2,3] (x &gt;= 4) )</span>
+<span class="n">phi2</span> <span class="o">=</span> <span class="n">Formula</span><span class="p">([</span><span class="n">_ALWAYS_</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">lb</span><span class="p">,</span> <span class="n">x_le_4</span><span class="p">,</span> <span class="n">OR</span><span class="p">,</span> <span class="n">lb</span><span class="p">,</span> <span class="n">_EVENTUALLY_</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">x_ge_4</span><span class="p">,</span> <span class="n">rb</span><span class="p">,</span> <span class="n">rb</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="quantitative-verification">
+<h2>5. Quantitative verification<a class="headerlink" href="#quantitative-verification" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Formula.getDynamicFormula()</span></code> builds the <em>abstract</em> DNF of the specification (independent of the
+signal); <code class="docutils literal notranslate"><span class="pre">DynamicFormula.evaluate(R)</span></code> realises it on the ProbStar signal into the <em>computable</em> DNF
+and returns the probability bounds (Algorithm 2 of the paper):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">phi</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'phi_1'</span><span class="p">,</span> <span class="n">phi1</span><span class="p">),</span> <span class="p">(</span><span class="s1">'phi_2'</span><span class="p">,</span> <span class="n">phi2</span><span class="p">)]:</span>
+    <span class="n">adnf</span> <span class="o">=</span> <span class="n">phi</span><span class="o">.</span><span class="n">getDynamicFormula</span><span class="p">()</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">p_max</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">n_cdnf</span> <span class="o">=</span> <span class="n">adnf</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">: N_adnf=</span><span class="si">{</span><span class="n">adnf</span><span class="o">.</span><span class="n">length</span><span class="si">}</span><span class="s1"> N_cdnf=</span><span class="si">{</span><span class="n">n_cdnf</span><span class="si">}</span><span class="s1"> p_min=</span><span class="si">{</span><span class="n">p_min</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> p_max=</span><span class="si">{</span><span class="n">p_max</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Expected output (Table 1 of the paper; the last digits vary slightly between machines because the
+probability of a ProbStar is estimated numerically):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">phi_1</span><span class="p">:</span> <span class="n">N_adnf</span><span class="o">=</span><span class="mi">5</span> <span class="n">N_cdnf</span><span class="o">=</span><span class="mi">2</span> <span class="n">p_min</span><span class="o">=</span><span class="mf">0.993713</span> <span class="n">p_max</span><span class="o">=</span><span class="mf">0.993713</span>
+<span class="n">phi_2</span><span class="p">:</span> <span class="n">N_adnf</span><span class="o">=</span><span class="mi">9</span> <span class="n">N_cdnf</span><span class="o">=</span><span class="mi">6</span> <span class="n">p_min</span><span class="o">=</span><span class="mf">0.995154</span> <span class="n">p_max</span><span class="o">=</span><span class="mf">0.995154</span>
+</pre></div>
+</div>
+<p>Both CDNFs have fewer than 11 disjuncts, so the probabilities are exact (<span class="math notranslate nohighlight">\(p_{\min} = p_{\max}\)</span>):
+the oscillator reaches <span class="math notranslate nohighlight">\(x \ge 4\)</span> within the time bound with probability 0.9937.</p>
+</section>
+<section id="larger-systems">
+<h2>6. Larger systems<a class="headerlink" href="#larger-systems" title="Link to this heading"></a></h2>
+<p>The nine benchmarks of the paper are loaded with <code class="docutils literal notranslate"><span class="pre">StarV.util.load.load_building_model()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">load_iss_model()</span></code>, <code class="docutils literal notranslate"><span class="pre">load_beam_model()</span></code>, <code class="docutils literal notranslate"><span class="pre">load_pde_model()</span></code>, <code class="docutils literal notranslate"><span class="pre">load_MNA1_model()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">load_MNA5_model()</span></code>, <code class="docutils literal notranslate"><span class="pre">load_mcs_model()</span></code>, <code class="docutils literal notranslate"><span class="pre">load_fom_model()</span></code> and <code class="docutils literal notranslate"><span class="pre">load_heat_model()</span></code>. Each returns a
+plant with matrices <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>; <code class="docutils literal notranslate"><span class="pre">combine_mats(A,</span> <span class="pre">B)</span></code> folds the inputs into the state exactly as in
+step 1. See <code class="docutils literal notranslate"><span class="pre">artifacts/ICFEM2025_Massive_LS_ProbStarTL/ICFEM2025_Run_All_Benchmarks.py</span></code> for the full
+workflow on all benchmarks, including the Lanczos iteration (<code class="docutils literal notranslate"><span class="pre">use_arnoldi=False</span></code>) for the symmetric
+Heat3D model.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="verify_own_system.html" class="btn btn-neutral float-right" title="Verifying your own system" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

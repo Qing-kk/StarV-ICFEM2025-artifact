@@ -1,0 +1,2906 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Index</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#X"><strong>X</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.startree.html#StarV.set.startree.StarNode.add_child">add_child() (StarV.set.startree.StarNode method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.add_zero_padding">add_zero_padding() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.add_zero_padding">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.add_zero_padding_channel_first">add_zero_padding_channel_first() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.add_zero_padding_old">add_zero_padding_old() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.add_zero_padding_sparse">add_zero_padding_sparse() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.addConstraint">addConstraint() (StarV.set.probstar.ProbStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.addConstraint">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints">addConstraints() (StarV.fun.poslin.PosLin method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints_sparse">addConstraints_sparse() (StarV.fun.poslin.PosLin method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints_sparseimagestar">addConstraints_sparseimagestar() (StarV.fun.poslin.PosLin method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints_sparseimagestar2d_coo">addConstraints_sparseimagestar2d_coo() (StarV.fun.poslin.PosLin method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints_sparseimagestar2d_csr">addConstraints_sparseimagestar2d_csr() (StarV.fun.poslin.PosLin method)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.addConstraintWithoutUpdateBounds">addConstraintWithoutUpdateBounds() (StarV.set.probstar.ProbStar method)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.addMultipleConstraints">addMultipleConstraints() (StarV.set.probstar.ProbStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.addMultipleConstraints">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.addMultipleConstraintsWithoutUpdateBounds">addMultipleConstraintsWithoutUpdateBounds() (StarV.set.probstar.ProbStar method)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.AEBS_NNCS">AEBS_NNCS (class in StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.affineMap">affineMap() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.affineMap">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.affineMap">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.affineMap">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.affineMap">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.affineMap">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.ALWAYS_expand">ALWAYS_expand() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.ALWAYS_selfExpand">ALWAYS_selfExpand() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.AND_concatenate">AND_concatenate() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.AND_concatenate_multiple_formulas">AND_concatenate_multiple_formulas() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.AND_expand">AND_expand() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.append">append() (StarV.set.sparseimagestar.SparseImage method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage3D.append">(StarV.set.sparseimagestar.SparseImage3D method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.apply_padding">apply_padding() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.apply_padding_sparse">apply_padding_sparse() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.approx">approx() (StarV.fun.poslin.PosLin method)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.arnoldi_lanzcos.html#StarV.verifier.krylov_func.arnoldi_lanzcos.arnoldi">arnoldi() (in module StarV.verifier.krylov_func.arnoldi_lanzcos)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.AtomicPredicate.at_time">at_time() (StarV.spec.dProbStarTL.AtomicPredicate method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.AtomicPredicate">AtomicPredicate (class in StarV.spec.dProbStarTL)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d">avgpool2d() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_basic">avgpool2d_basic() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_pytorch">avgpool2d_pytorch() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.avgpool2d_sparse">avgpool2d_sparse() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer">AvgPool2DLayer (class in StarV.layer.AvgPool2DLayer)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.batchnorm2d">batchnorm2d() (StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.batchnorm2d_basis_matrix">batchnorm2d_basis_matrix() (StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.batchnorm2d_pytorch">batchnorm2d_pytorch() (StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.batchnorm2d_sparse">batchnorm2d_sparse() (StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer">BatchNorm2DLayer (class in StarV.layer.BatchNorm2DLayer)</a>
+</li>
+      <li><a href="api/StarV.util.attack.html#StarV.util.attack.brightening_attack">brightening_attack() (in module StarV.util.attack)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.c">c() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.c">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF">CDNF (class in StarV.spec.dProbStarTL)</a>
+</li>
+      <li><a href="api/StarV.verifier.certifier.html#StarV.verifier.certifier.Certifier">Certifier (class in StarV.verifier.certifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyPixelRobustness_single_input">certifyPixelRobustness_single_input() (in module StarV.verifier.certifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness">certifyRobustness() (in module StarV.verifier.certifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_pixel">certifyRobustness_pixel() (in module StarV.verifier.certifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_sequence">certifyRobustness_sequence() (in module StarV.verifier.certifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_sigmoid">certifyRobustness_sigmoid() (in module StarV.verifier.certifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_single_input">certifyRobustness_single_input() (in module StarV.verifier.certifier)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace">check_sat_on_trace() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace2">check_sat_on_trace2() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace_for_full_analysis">check_sat_on_trace_for_full_analysis() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.check_SAT_sim_trace">check_SAT_sim_trace() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.checkSafetyPoints">checkSafetyPoints() (in module StarV.verifier.verifier)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.checkSafetyPoints">(in module StarV.verifier.verifier_star)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.checkSafetyProbStar">checkSafetyProbStar() (in module StarV.verifier.verifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.checkSafetyStar">checkSafetyStar() (in module StarV.verifier.verifier)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.checkSafetyStar">(in module StarV.verifier.verifier_star)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.clone">clone() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.clone">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.clone">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.clone">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.clone">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.colperm">colperm() (StarV.util.minimax_tilting_sampler.TruncatedMVN method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#StarV.verifier.krylov_func.simKrylov_with_projection.combine_mats">combine_mats() (in module StarV.verifier.krylov_func.simKrylov_with_projection)</a>
+</li>
+      <li><a href="api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.combineInput">combineInput() (StarV.layer.RecurrentLayer.RecurrentLayer method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.combineProbStars">combineProbStars() (in module StarV.spec.dProbStarTL)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.combineProbStars_with_indexes">combineProbStars_with_indexes() (in module StarV.spec.dProbStarTL)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.compute_factors">compute_factors() (StarV.util.minimax_tilting_sampler.TruncatedMVN method)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.krylov_compute_error.html#StarV.verifier.krylov_func.krylov_compute_error.compute_ht">compute_ht() (in module StarV.verifier.krylov_func.krylov_compute_error)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.krylov_compute_error.html#StarV.verifier.krylov_func.krylov_compute_error.compute_posteriori_error">compute_posteriori_error() (in module StarV.verifier.krylov_func.krylov_compute_error)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.krylov_compute_error.html#StarV.verifier.krylov_func.krylov_compute_error.compute_v_A">compute_v_A() (in module StarV.verifier.krylov_func.krylov_compute_error)</a>
+</li>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.concatenate">concatenate() (StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.concatenate_with_vector">concatenate_with_vector() (StarV.set.probstar.ProbStar method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConcatenateLayer.html#StarV.layer.ConcatenateLayer.ConcatenateLayer">ConcatenateLayer (class in StarV.layer.ConcatenateLayer)</a>
+</li>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.contains">contains() (StarV.set.sparsestar.SparseStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.contains">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d">conv2d() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_basic">conv2d_basic() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_basic_channel_first">conv2d_basic_channel_first() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_pytorch">conv2d_pytorch() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_sparse">conv2d_sparse() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_sparse2d_as4d">conv2d_sparse2d_as4d() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_vec">conv2d_vec() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.conv2d_vec_channel_first">conv2d_vec_channel_first() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer">Conv2DLayer (class in StarV.layer.Conv2DLayer)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.convert_to_numpy">convert_to_numpy() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.convtrans2d">convtrans2d() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.convtrans2d_pytorch">convtrans2d_pytorch() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer">ConvTranspose2DLayer (class in StarV.layer.ConvTranspose2DLayer)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.density">density() (StarV.set.sparseimagestar.SparseImage method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.density">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.density">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.depthReduction">depthReduction() (StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      <li><a href="api/StarV.fun.log.html#StarV.fun.log.Log.df">df() (StarV.fun.log.Log static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.df">(StarV.fun.logsig.LogSig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.square.html#StarV.fun.square.Square.df">(StarV.fun.square.Square static method)</a>
+</li>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.df">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula">DynamicFormula (class in StarV.spec.dProbStarTL)</a>
+</li>
+      <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.dzx_">dzx_ (StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.dzx_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.dzx_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.dzy_">dzy_ (StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.dzy_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.dzy_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.estimateProbability">estimateProbability() (StarV.set.probstar.ProbStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF.estimateProbability">(StarV.spec.dProbStarTL.CDNF method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.estimateRange">estimateRange() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.estimateRange">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.estimateRange">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.estimateRange">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.estimateRange">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.estimateRange">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.estimateRange">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.estimateRanges">estimateRanges() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.estimateRanges">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.estimateRanges">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.estimateRanges">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.estimateRanges">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.estimateRanges">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.estimateRanges">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.evaluate">evaluate() (in module StarV.verifier.verifier)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.evaluate">(in module StarV.verifier.verifier_star)</a>
+</li>
+        <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.evaluate">(StarV.fun.identityXidentity.IdentityXIdentity static method)</a>
+</li>
+        <li><a href="api/StarV.fun.leakyrelu.html#StarV.fun.leakyrelu.LeakyReLU.evaluate">(StarV.fun.leakyrelu.LeakyReLU static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.evaluate">(StarV.fun.logsig.LogSig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.evaluate">(StarV.fun.logsigXidentity.LogsigXIdentity static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.evaluate">(StarV.fun.logsigXtansig.LogsigXTansig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.evaluate">(StarV.fun.omlogsigXtansig.OmLogsigXTansig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.evaluate">(StarV.fun.poslin.PosLin static method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlin.html#StarV.fun.satlin.SatLin.evaluate">(StarV.fun.satlin.SatLin static method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.evaluate">(StarV.fun.satlins.SatLins static method)</a>
+</li>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.evaluate">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+        <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.evaluate">(StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.evaluate">(StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConcatenateLayer.html#StarV.layer.ConcatenateLayer.ConcatenateLayer.evaluate">(StarV.layer.ConcatenateLayer.ConcatenateLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.evaluate">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.evaluate">(StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer.evaluate">(StarV.layer.FlattenLayer.FlattenLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.evaluate">(StarV.layer.FullyConnectedLayer.FullyConnectedLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.evaluate">(StarV.layer.GRULayer.GRULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer.evaluate">(StarV.layer.GRULayer_single.GRULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer.evaluate">(StarV.layer.LeakyReLULayer.LeakyReLULayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer.evaluate">(StarV.layer.LogSigLayer.LogSigLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.evaluate">(StarV.layer.LSTMLayer.LSTMLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single.evaluate">(StarV.layer.LSTMLayer_single.LSTMLayer_single method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.evaluate">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer.evaluate">(StarV.layer.MixedActivationLayer.MixedActivationLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer.evaluate">(StarV.layer.PixelClassificationLayer.PixelClassificationLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.evaluate">(StarV.layer.RecurrentLayer.RecurrentLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer.evaluate">(StarV.layer.ReLULayer.ReLULayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer.evaluate">(StarV.layer.SatLinLayer.SatLinLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer.evaluate">(StarV.layer.SatLinsLayer.SatLinsLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer.evaluate">(StarV.layer.TanSigLayer.TanSigLayer static method)</a>
+</li>
+        <li><a href="api/StarV.net.network.html#StarV.net.network.NeuralNetwork.evaluate">(StarV.net.network.NeuralNetwork method)</a>
+</li>
+        <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.evaluate">(StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.evaluate2">evaluate2() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.evaluate_for_full_analysis">evaluate_for_full_analysis() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.evaluate_for_full_analysis2">evaluate_for_full_analysis2() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.EVENTUALLY_expand">EVENTUALLY_expand() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.EVENTUALLY_selfExpand">EVENTUALLY_selfExpand() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.exactReach">exactReach() (StarV.layer.RecurrentLayer.RecurrentLayer method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.extend">extend() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.f">f() (StarV.fun.identityXidentity.IdentityXIdentity static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.log.html#StarV.fun.log.Log.f">(StarV.fun.log.Log static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.f">(StarV.fun.logsig.LogSig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.f">(StarV.fun.logsigXidentity.LogsigXIdentity method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.f">(StarV.fun.logsigXtansig.LogsigXTansig method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.f">(StarV.fun.omlogsigXtansig.OmLogsigXTansig method)</a>
+</li>
+        <li><a href="api/StarV.fun.square.html#StarV.fun.square.Square.f">(StarV.fun.square.Square static method)</a>
+</li>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.f">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_coo">favgpool2d_coo() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_coo2">favgpool2d_coo2() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_csr">favgpool2d_csr() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.favgpool2d_csr2">favgpool2d_csr2() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.fbatchnorm2d_coo">fbatchnorm2d_coo() (StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.fbatchnorm2d_csr">fbatchnorm2d_csr() (StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_coo">fconv2d_coo() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_coo_co_loop">fconv2d_coo_co_loop() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_coo_co_loop2">fconv2d_coo_co_loop2() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_csr">fconv2d_csr() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_csr_co_loop">fconv2d_csr_co_loop() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.fconv2d_csr_co_loop2">fconv2d_csr_co_loop2() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_coo">fconvtrans2d_coo() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_coo_co_loop">fconvtrans2d_coo_co_loop() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_coo_co_loop2">fconvtrans2d_coo_co_loop2() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_csr">fconvtrans2d_csr() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_csr_co_loop">fconvtrans2d_csr_co_loop() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.fconvtrans2d_csr_co_loop2">fconvtrans2d_csr_co_loop2() (StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.net.network.html#StarV.net.network.filterProbStar">filterProbStar() (in module StarV.net.network)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.filterProbStar">(in module StarV.verifier.verifier)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.krylov_func.krylov_compute_error.html#StarV.verifier.krylov_func.krylov_compute_error.find_max_eig_lanczos">find_max_eig_lanczos() (in module StarV.verifier.krylov_func.krylov_compute_error)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.find_node_with_input">find_node_with_input() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.flatten">flatten() (StarV.set.sparseimagestar.SparseImage method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.flatten">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.flatten_affineMap">flatten_affineMap() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.flatten_affineMap">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.flatten_affineMap">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.flatten_affineMap">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.flatten_affineMap_sparse">flatten_affineMap_sparse() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.flatten_affineMap_sparse">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer">FlattenLayer (class in StarV.layer.FlattenLayer)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.Formula">Formula (class in StarV.spec.dProbStarTL)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.from_numpy">from_numpy() (StarV.set.sparseimagestar.SparseImage static method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.from_numpy_array">from_numpy_array() (StarV.set.sparseimagestar.SparseImage static method)</a>
+</li>
+      <li><a href="api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer">FullyConnectedLayer (class in StarV.layer.FullyConnectedLayer)</a>
+</li>
+      <li><a href="api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.fullyConnectedLayer">fullyConnectedLayer (class in StarV.layer.FullyConnectedLayer)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.geNumAttackedPixels">geNumAttackedPixels() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.geNumAttackedPixels">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.geNumAttackedPixels">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.get_bounding_box">get_bounding_box() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.set.startree.html#StarV.set.startree.StarNode.get_child">get_child() (StarV.set.startree.StarNode method)</a>
+</li>
+      <li><a href="api/StarV.set.startree.html#StarV.set.startree.StarNode.get_childs">get_childs() (StarV.set.startree.StarNode method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.get_convolved_output_size_sparse">get_convolved_output_size_sparse() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.set.startree.html#StarV.set.startree.StarNode.get_data">get_data() (StarV.set.startree.StarNode method)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.get_gradient_function">get_gradient_function() (StarV.util.minimax_tilting_sampler.TruncatedMVN method)</a>
+</li>
+      <li><a href="api/StarV.util.vnnlib.html#StarV.util.vnnlib.get_io_nodes">get_io_nodes() (in module StarV.util.vnnlib)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_localMax_index">get_localMax_index() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_localMax_multi_index">get_localMax_multi_index() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_max_multi_pixels">get_max_multi_pixels() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_max_pixels">get_max_pixels() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.get_max_point_cadidates">get_max_point_cadidates() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.get_max_point_cadidates">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.get_max_point_cadidates">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.get_max_point_cadidates">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.get_max_point_cadidates">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.util.vnnlib.html#StarV.util.vnnlib.get_num_inputs_outputs">get_num_inputs_outputs() (in module StarV.util.vnnlib)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.get_output_size">get_output_size() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.get_output_size">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.get_output_size">(StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.get_output_size">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.get_output_size_sparse">get_output_size_sparse() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.get_output_size_sparse">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.get_output_size_sparse">(StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer.get_weights">get_weights() (StarV.layer.GRULayer_single.GRULayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single.get_weights">(StarV.layer.LSTMLayer_single.LSTMLayer_single method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF.getApproxSATProbability">getApproxSATProbability() (StarV.spec.dProbStarTL.CDNF method)</a>
+</li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.getConstraints">getConstraints() (StarV.fun.identityXidentity.IdentityXIdentity static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints">(StarV.fun.logsig.LogSig method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.getConstraints">(StarV.fun.logsigXidentity.LogsigXIdentity static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.getConstraints">(StarV.fun.logsigXtansig.LogsigXTansig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.getConstraints">(StarV.fun.omlogsigXtansig.OmLogsigXTansig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.getConstraints">(StarV.fun.tansig.TanSig method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.getConstraints_all">getConstraints_all() (StarV.fun.tansig.TanSig static method)</a>
+</li>
+      <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints_optimal">getConstraints_optimal() (StarV.fun.logsig.LogSig static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.getConstraints_optimal">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints_primary">getConstraints_primary() (StarV.fun.logsig.LogSig static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.getConstraints_primary">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints_primary2">getConstraints_primary2() (StarV.fun.logsig.LogSig static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.getConstraints_primary2">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.getConstraints_secondary">getConstraints_secondary() (StarV.fun.logsig.LogSig static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.getConstraints_secondary">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.Formula.getDynamicFormula">getDynamicFormula() (StarV.spec.dProbStarTL.Formula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF.getExactSATProbability">getExactSATProbability() (StarV.spec.dProbStarTL.CDNF method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.Formula.getInnerMostLoopFormula">getInnerMostLoopFormula() (StarV.spec.dProbStarTL.Formula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.Formula.getLoopIds">getLoopIds() (StarV.spec.dProbStarTL.Formula method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMax">getMax() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.getMax">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMax">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMax">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMax">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMax">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.getMax">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMax_hwc">getMax_hwc() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMax_hwc">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMax_index">getMax_index() (StarV.set.imagestar.ImageStar method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMaxs">getMaxs() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMaxs">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMaxs">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMaxs">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMaxs">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.getMaxs">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMaxs_all">getMaxs_all() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMaxs_all">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMaxs_all">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMaxs_all">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMin">getMin() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.getMin">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMin">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMin">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMin">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMin">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.getMin">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMin_hwc">getMin_hwc() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMin_hwc">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMin_index">getMin_index() (StarV.set.imagestar.ImageStar method)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.getMinimizedConstraints">getMinimizedConstraints() (StarV.set.probstar.ProbStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.getMinimizedConstraints">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMins">getMins() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMins">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMins">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMins">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMins">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.getMins">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMins_all">getMins_all() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMins_all">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMins_all">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMins_all">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.getMultiConstraints">getMultiConstraints() (StarV.fun.identityXidentity.IdentityXIdentity static method)</a>
+</li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.getO">getO() (StarV.fun.identityXidentity.IdentityXIdentity static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.getO">(StarV.fun.logsigXidentity.LogsigXIdentity static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.getO">(StarV.fun.logsigXtansig.LogsigXTansig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.getO">(StarV.fun.omlogsigXtansig.OmLogsigXTansig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getRange">getRange() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getRange">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getRange">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getRange">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getRange">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getRanges">getRanges() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.getRanges">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getRanges">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getRanges">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getRanges">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getRanges">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.getRanges">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRow">getRow() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRow_2D">getRow_2D() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRow_hwc">getRow_hwc() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRow_hwc_2D">getRow_hwc_2D() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRows">getRows() (StarV.set.sparseimagestar.SparseImage method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getRows">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRows_2D">getRows_2D() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRows_hwc">getRows_hwc() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRows_hwc_2D">getRows_hwc_2D() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF.getSATProbabilityBounds">getSATProbabilityBounds() (StarV.spec.dProbStarTL.CDNF method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.Formula.getSubFormula">getSubFormula() (StarV.spec.dProbStarTL.Formula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF.getTraceProbability">getTraceProbability() (StarV.spec.dProbStarTL.CDNF method)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.getVertices">getVertices() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.getX">getX() (StarV.fun.identityXidentity.IdentityXIdentity static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.getX">(StarV.fun.logsigXidentity.LogsigXIdentity static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.getX">(StarV.fun.logsigXtansig.LogsigXTansig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.getX">(StarV.fun.omlogsigXtansig.OmLogsigXTansig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.getY">getY() (StarV.fun.identityXidentity.IdentityXIdentity static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.getY">(StarV.fun.logsigXidentity.LogsigXIdentity static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.getY">(StarV.fun.logsigXtansig.LogsigXTansig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.getY">(StarV.fun.omlogsigXtansig.OmLogsigXTansig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.gf">gf() (StarV.fun.identityXidentity.IdentityXIdentity static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.gf">(StarV.fun.logsigXidentity.LogsigXIdentity static method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.gf">(StarV.fun.logsigXtansig.LogsigXTansig static method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.gf">(StarV.fun.omlogsigXtansig.OmLogsigXTansig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer">GRULayer (class in StarV.layer.GRULayer)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer">(class in StarV.layer.GRULayer_single)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.hwc_2index">hwc_2index() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO static method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.hwc_to1D">hwc_to1D() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity">IdentityXIdentity (class in StarV.fun.identityXidentity)</a>
+</li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.ilx_">ilx_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.ilx_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.ilx_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.ilx_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.ily_">ily_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.ily_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.ily_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.ily_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar">ImageStar (class in StarV.set.imagestar)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.index_2hwc">index_2hwc() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO static method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.index_to3D">index_to3D() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.index_to3D">(StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.inf_attack">inf_attack() (StarV.set.imagestar.ImageStar static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.inf_attack">(StarV.set.sparseimagestar.SparseImageStar static method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.inf_attack">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO static method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.inf_attack">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR static method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.inf_attack">(StarV.set.sparsestar.SparseStar static method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.inf_attack">(StarV.set.star.Star static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.inf_attack_sequence">inf_attack_sequence() (StarV.set.sparsestar.SparseStar static method)</a>
+</li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.info">info() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.info">(StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.info">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.info">(StarV.layer.FullyConnectedLayer.FullyConnectedLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.info">(StarV.layer.GRULayer.GRULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer.info">(StarV.layer.LeakyReLULayer.LeakyReLULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer.info">(StarV.layer.LogSigLayer.LogSigLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.info">(StarV.layer.LSTMLayer.LSTMLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.info">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer.info">(StarV.layer.ReLULayer.ReLULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer.info">(StarV.layer.SatLinLayer.SatLinLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer.info">(StarV.layer.SatLinsLayer.SatLinsLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer.info">(StarV.layer.TanSigLayer.TanSigLayer method)</a>
+</li>
+        <li><a href="api/StarV.net.network.html#StarV.net.network.NeuralNetwork.info">(StarV.net.network.NeuralNetwork method)</a>
+</li>
+        <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS.info">(StarV.nncs.nncs.NNCS method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.star.html#StarV.set.star.Star.intersectHalfSpace">intersectHalfSpace() (StarV.set.star.Star method)</a>
+</li>
+      <li><a href="api/StarV.set.star.html#StarV.set.star.Star.intersectStar">intersectStar() (StarV.set.star.Star method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.is_p1_larger_than_p2">is_p1_larger_than_p2() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.is_p1_larger_than_p2">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.is_p1_larger_than_p2">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.is_p1_larger_than_p2">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.is_p1_larger_than_p2">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.krylov_func.krylov_compute_error.html#StarV.verifier.krylov_func.krylov_compute_error.is_symmetric">is_symmetric() (in module StarV.verifier.krylov_func.krylov_compute_error)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#StarV.verifier.krylov_func.simKrylov_with_projection.is_symmetric">(in module StarV.verifier.krylov_func.simKrylov_with_projection)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.isEmptySet">isEmptySet() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.isEmptySet">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.isEmptySet">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.isEmptySet">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.isEmptySet">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.isEmptySet">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.isMax">isMax() (StarV.set.imagestar.ImageStar static method)</a>
+</li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.iux_">iux_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.iux_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.iux_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.iux_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.iuy_">iuy_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.iuy_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.iuy_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.iuy_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.l_">l_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.l_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.l_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.l_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.krylov_func.arnoldi_lanzcos.html#StarV.verifier.krylov_func.arnoldi_lanzcos.lanczos">lanczos() (in module StarV.verifier.krylov_func.arnoldi_lanzcos)</a>
+</li>
+      <li><a href="api/StarV.fun.leakyrelu.html#StarV.fun.leakyrelu.LeakyReLU">LeakyReLU (class in StarV.fun.leakyrelu)</a>
+</li>
+      <li><a href="api/StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer">LeakyReLULayer (class in StarV.layer.LeakyReLULayer)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.lnNormalProb">lnNormalProb() (in module StarV.util.minimax_tilting_sampler)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.lnPhi">lnPhi() (in module StarV.util.minimax_tilting_sampler)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_2017_IEEE_TNNLS">load_2017_IEEE_TNNLS() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_LeakyReLU">load_2017_IEEE_TNNLS_LeakyReLU() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_ReLU">load_2017_IEEE_TNNLS_ReLU() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_SatLin">load_2017_IEEE_TNNLS_SatLin() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_SatLins">load_2017_IEEE_TNNLS_SatLins() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_ACASXU">load_ACASXU() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_ACASXU_LeakyReLU">load_ACASXU_LeakyReLU() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_ACASXU_ReLU">load_ACASXU_ReLU() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_ACASXU_SatLin">load_ACASXU_SatLin() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_ACASXU_SatLins">load_ACASXU_SatLins() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_acc_model">load_acc_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_acc_trapezius">load_acc_trapezius() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_acc_trapezius_model">load_acc_trapezius_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_AEBS_model">load_AEBS_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_AEBS_temporal_specs">load_AEBS_temporal_specs() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_beam_model">load_beam_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_building_model">load_building_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_CAV2020_MNIST_Large_ConvNet">load_CAV2020_MNIST_Large_ConvNet() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_CAV2020_MNIST_Medium_ConvNet">load_CAV2020_MNIST_Medium_ConvNet() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_CAV2020_MNIST_Small_ConvNet">load_CAV2020_MNIST_Small_ConvNet() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.linear_system_verifier.html#StarV.verifier.krylov_func.linear_system_verifier.load_config">load_config() (in module StarV.verifier.krylov_func.linear_system_verifier)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_convnet">load_convnet() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_DRL">load_DRL() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load_fairness.html#StarV.util.load_fairness.load_fairness">load_fairness() (in module StarV.util.load_fairness)</a>
+</li>
+      <li><a href="api/StarV.util.load_fairness.html#StarV.util.load_fairness.load_fairness_adult">load_fairness_adult() (in module StarV.util.load_fairness)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.util.load_fairness.html#StarV.util.load_fairness.load_fairness_bank">load_fairness_bank() (in module StarV.util.load_fairness)</a>
+</li>
+      <li><a href="api/StarV.util.load_fairness.html#StarV.util.load_fairness.load_fairness_german">load_fairness_german() (in module StarV.util.load_fairness)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_fom_model">load_fom_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_GRU_network">load_GRU_network() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_harmonic_oscillator_model">load_harmonic_oscillator_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_HCAS_LeakyReLU">load_HCAS_LeakyReLU() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_HCAS_ReLU">load_HCAS_ReLU() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_HCAS_SatLin">load_HCAS_SatLin() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_HCAS_SatLins">load_HCAS_SatLins() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_heat_model">load_heat_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_helicopter_model">load_helicopter_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_iss_model">load_iss_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_LSTM_network">load_LSTM_network() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_mcs_model">load_mcs_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_MNA1_model">load_MNA1_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_MNA5_model">load_MNA5_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_neural_network">load_neural_network() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_neural_network_file">load_neural_network_file() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_onnx_network">load_onnx_network() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_pde_model">load_pde_model() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_scherlock_acc">load_scherlock_acc() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_sherlock_acc_trapezius">load_sherlock_acc_trapezius() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_sigmoidal_networks">load_sigmoidal_networks() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load.html#StarV.util.load.load_tiny_network">load_tiny_network() (in module StarV.util.load)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_tiny_network_LeakyReLU">load_tiny_network_LeakyReLU() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_tiny_network_ReLU">load_tiny_network_ReLU() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_tiny_network_SatLin">load_tiny_network_SatLin() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_tiny_network_SatLins">load_tiny_network_SatLins() (in module StarV.util.load_piecewise)</a>
+</li>
+      <li><a href="api/StarV.fun.log.html#StarV.fun.log.Log">Log (class in StarV.fun.log)</a>
+</li>
+      <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig">LogSig (class in StarV.fun.logsig)</a>
+</li>
+      <li><a href="api/StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer">LogSigLayer (class in StarV.layer.LogSigLayer)</a>
+</li>
+      <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity">LogsigXIdentity (class in StarV.fun.logsigXidentity)</a>
+</li>
+      <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig">LogsigXTansig (class in StarV.fun.logsigXtansig)</a>
+</li>
+      <li><a href="api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer">LSTMLayer (class in StarV.layer.LSTMLayer)</a>
+</li>
+      <li><a href="api/StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single">LSTMLayer_single (class in StarV.layer.LSTMLayer_single)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.verifier.krylov_func.linear_system_verifier.html#StarV.verifier.krylov_func.linear_system_verifier.main">main() (in module StarV.verifier.krylov_func.linear_system_verifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.linear_system_verifier.html#StarV.verifier.krylov_func.linear_system_verifier.make_initial_probstar">make_initial_probstar() (in module StarV.verifier.krylov_func.linear_system_verifier)</a>
+</li>
+      <li><a href="api/StarV.util.vnnlib.html#StarV.util.vnnlib.make_input_box_dict">make_input_box_dict() (in module StarV.util.vnnlib)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.maxpool2d">maxpool2d() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.maxpool2d_basic">maxpool2d_basic() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.maxpool2d_pytorch">maxpool2d_pytorch() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer">MaxPool2DLayer (class in StarV.layer.MaxPool2DLayer)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.minimizeConstraints">minimizeConstraints() (StarV.set.probstar.ProbStar method)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.minKowskiSum">minKowskiSum() (StarV.set.probstar.ProbStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.minKowskiSum">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.minKowskiSum">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer">MixedActivationLayer (class in StarV.layer.MixedActivationLayer)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="api/StarV.html#module-StarV">StarV</a>
+</li>
+        <li><a href="api/StarV.fun.html#module-StarV.fun">StarV.fun</a>
+</li>
+        <li><a href="api/StarV.fun.identityXidentity.html#module-StarV.fun.identityXidentity">StarV.fun.identityXidentity</a>
+</li>
+        <li><a href="api/StarV.fun.leakyrelu.html#module-StarV.fun.leakyrelu">StarV.fun.leakyrelu</a>
+</li>
+        <li><a href="api/StarV.fun.log.html#module-StarV.fun.log">StarV.fun.log</a>
+</li>
+        <li><a href="api/StarV.fun.logsig.html#module-StarV.fun.logsig">StarV.fun.logsig</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXidentity.html#module-StarV.fun.logsigXidentity">StarV.fun.logsigXidentity</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#module-StarV.fun.logsigXtansig">StarV.fun.logsigXtansig</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#module-StarV.fun.omlogsigXtansig">StarV.fun.omlogsigXtansig</a>
+</li>
+        <li><a href="api/StarV.fun.poslin.html#module-StarV.fun.poslin">StarV.fun.poslin</a>
+</li>
+        <li><a href="api/StarV.fun.satlin.html#module-StarV.fun.satlin">StarV.fun.satlin</a>
+</li>
+        <li><a href="api/StarV.fun.satlins.html#module-StarV.fun.satlins">StarV.fun.satlins</a>
+</li>
+        <li><a href="api/StarV.fun.square.html#module-StarV.fun.square">StarV.fun.square</a>
+</li>
+        <li><a href="api/StarV.fun.tansig.html#module-StarV.fun.tansig">StarV.fun.tansig</a>
+</li>
+        <li><a href="api/StarV.layer.html#module-StarV.layer">StarV.layer</a>
+</li>
+        <li><a href="api/StarV.layer.AvgPool2DLayer.html#module-StarV.layer.AvgPool2DLayer">StarV.layer.AvgPool2DLayer</a>
+</li>
+        <li><a href="api/StarV.layer.BatchNorm2DLayer.html#module-StarV.layer.BatchNorm2DLayer">StarV.layer.BatchNorm2DLayer</a>
+</li>
+        <li><a href="api/StarV.layer.ConcatenateLayer.html#module-StarV.layer.ConcatenateLayer">StarV.layer.ConcatenateLayer</a>
+</li>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#module-StarV.layer.Conv2DLayer">StarV.layer.Conv2DLayer</a>
+</li>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#module-StarV.layer.ConvTranspose2DLayer">StarV.layer.ConvTranspose2DLayer</a>
+</li>
+        <li><a href="api/StarV.layer.FlattenLayer.html#module-StarV.layer.FlattenLayer">StarV.layer.FlattenLayer</a>
+</li>
+        <li><a href="api/StarV.layer.FullyConnectedLayer.html#module-StarV.layer.FullyConnectedLayer">StarV.layer.FullyConnectedLayer</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer.html#module-StarV.layer.GRULayer">StarV.layer.GRULayer</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer_single.html#module-StarV.layer.GRULayer_single">StarV.layer.GRULayer_single</a>
+</li>
+        <li><a href="api/StarV.layer.LeakyReLULayer.html#module-StarV.layer.LeakyReLULayer">StarV.layer.LeakyReLULayer</a>
+</li>
+        <li><a href="api/StarV.layer.LogSigLayer.html#module-StarV.layer.LogSigLayer">StarV.layer.LogSigLayer</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer.html#module-StarV.layer.LSTMLayer">StarV.layer.LSTMLayer</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer_single.html#module-StarV.layer.LSTMLayer_single">StarV.layer.LSTMLayer_single</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#module-StarV.layer.MaxPool2DLayer">StarV.layer.MaxPool2DLayer</a>
+</li>
+        <li><a href="api/StarV.layer.MixedActivationLayer.html#module-StarV.layer.MixedActivationLayer">StarV.layer.MixedActivationLayer</a>
+</li>
+        <li><a href="api/StarV.layer.PixelClassificationLayer.html#module-StarV.layer.PixelClassificationLayer">StarV.layer.PixelClassificationLayer</a>
+</li>
+        <li><a href="api/StarV.layer.RecurrentLayer.html#module-StarV.layer.RecurrentLayer">StarV.layer.RecurrentLayer</a>
+</li>
+        <li><a href="api/StarV.layer.ReLULayer.html#module-StarV.layer.ReLULayer">StarV.layer.ReLULayer</a>
+</li>
+        <li><a href="api/StarV.layer.SatLinLayer.html#module-StarV.layer.SatLinLayer">StarV.layer.SatLinLayer</a>
+</li>
+        <li><a href="api/StarV.layer.SatLinsLayer.html#module-StarV.layer.SatLinsLayer">StarV.layer.SatLinsLayer</a>
+</li>
+        <li><a href="api/StarV.layer.TanSigLayer.html#module-StarV.layer.TanSigLayer">StarV.layer.TanSigLayer</a>
+</li>
+        <li><a href="api/StarV.net.html#module-StarV.net">StarV.net</a>
+</li>
+        <li><a href="api/StarV.net.network.html#module-StarV.net.network">StarV.net.network</a>
+</li>
+        <li><a href="api/StarV.nncs.html#module-StarV.nncs">StarV.nncs</a>
+</li>
+        <li><a href="api/StarV.nncs.nncs.html#module-StarV.nncs.nncs">StarV.nncs.nncs</a>
+</li>
+        <li><a href="api/StarV.set.html#module-StarV.set">StarV.set</a>
+</li>
+        <li><a href="api/StarV.set.imagestar.html#module-StarV.set.imagestar">StarV.set.imagestar</a>
+</li>
+        <li><a href="api/StarV.set.probstar.html#module-StarV.set.probstar">StarV.set.probstar</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#module-StarV.set.sparseimagestar">StarV.set.sparseimagestar</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#module-StarV.set.sparseimagestar2dcoo">StarV.set.sparseimagestar2dcoo</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#module-StarV.set.sparseimagestar2dcsr">StarV.set.sparseimagestar2dcsr</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#module-StarV.set.sparsestar">StarV.set.sparsestar</a>
+</li>
+        <li><a href="api/StarV.set.star.html#module-StarV.set.star">StarV.set.star</a>
+</li>
+        <li><a href="api/StarV.set.startree.html#module-StarV.set.startree">StarV.set.startree</a>
+</li>
+        <li><a href="api/StarV.spec.html#module-StarV.spec">StarV.spec</a>
+</li>
+        <li><a href="api/StarV.spec.dProbStarTL.html#module-StarV.spec.dProbStarTL">StarV.spec.dProbStarTL</a>
+</li>
+        <li><a href="api/StarV.util.html#module-StarV.util">StarV.util</a>
+</li>
+        <li><a href="api/StarV.util.attack.html#module-StarV.util.attack">StarV.util.attack</a>
+</li>
+        <li><a href="api/StarV.util.load.html#module-StarV.util.load">StarV.util.load</a>
+</li>
+        <li><a href="api/StarV.util.load_fairness.html#module-StarV.util.load_fairness">StarV.util.load_fairness</a>
+</li>
+        <li><a href="api/StarV.util.load_piecewise.html#module-StarV.util.load_piecewise">StarV.util.load_piecewise</a>
+</li>
+        <li><a href="api/StarV.util.minimax_tilting_sampler.html#module-StarV.util.minimax_tilting_sampler">StarV.util.minimax_tilting_sampler</a>
+</li>
+        <li><a href="api/StarV.util.plot.html#module-StarV.util.plot">StarV.util.plot</a>
+</li>
+        <li><a href="api/StarV.util.print_util.html#module-StarV.util.print_util">StarV.util.print_util</a>
+</li>
+        <li><a href="api/StarV.util.vnnlib.html#module-StarV.util.vnnlib">StarV.util.vnnlib</a>
+</li>
+        <li><a href="api/StarV.verifier.html#module-StarV.verifier">StarV.verifier</a>
+</li>
+        <li><a href="api/StarV.verifier.certifier.html#module-StarV.verifier.certifier">StarV.verifier.certifier</a>
+</li>
+        <li><a href="api/StarV.verifier.krylov_func.html#module-StarV.verifier.krylov_func">StarV.verifier.krylov_func</a>
+</li>
+        <li><a href="api/StarV.verifier.krylov_func.arnoldi_lanzcos.html#module-StarV.verifier.krylov_func.arnoldi_lanzcos">StarV.verifier.krylov_func.arnoldi_lanzcos</a>
+</li>
+        <li><a href="api/StarV.verifier.krylov_func.krylov_compute_error.html#module-StarV.verifier.krylov_func.krylov_compute_error">StarV.verifier.krylov_func.krylov_compute_error</a>
+</li>
+        <li><a href="api/StarV.verifier.krylov_func.LCS_verifier.html#module-StarV.verifier.krylov_func.LCS_verifier">StarV.verifier.krylov_func.LCS_verifier</a>
+</li>
+        <li><a href="api/StarV.verifier.krylov_func.linear_system_verifier.html#module-StarV.verifier.krylov_func.linear_system_verifier">StarV.verifier.krylov_func.linear_system_verifier</a>
+</li>
+        <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#module-StarV.verifier.krylov_func.simKrylov_with_projection">StarV.verifier.krylov_func.simKrylov_with_projection</a>
+</li>
+        <li><a href="api/StarV.verifier.verifier.html#module-StarV.verifier.verifier">StarV.verifier.verifier</a>
+</li>
+        <li><a href="api/StarV.verifier.verifier_star.html#module-StarV.verifier.verifier_star">StarV.verifier.verifier_star</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.multiStep_sparse">multiStep_sparse() (StarV.fun.identityXidentity.IdentityXIdentity method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.multiStep_sparse">(StarV.fun.logsigXidentity.LogsigXIdentity method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.multiStep_sparse">(StarV.fun.logsigXtansig.LogsigXTansig method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.multiStep_sparse">(StarV.fun.omlogsigXtansig.OmLogsigXTansig method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.multiStepLogsigXIdentity_sparse_multiConstraints">multiStepLogsigXIdentity_sparse_multiConstraints() (StarV.fun.logsigXidentity.LogsigXIdentity method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.multiStepReach">multiStepReach() (StarV.fun.poslin.PosLin static method)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.mvnrnd">mvnrnd() (StarV.util.minimax_tilting_sampler.TruncatedMVN method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.nbytes">nbytes() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.nbytes">(StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.nbytes">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.nbytes">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.nbytes">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.nbytes_constraints">nbytes_constraints() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.nbytes_constraints">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.nbytes_constraints">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.nbytes_generator">nbytes_generator() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.nbytes_generator">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.nbytes_generator">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.net.network.html#StarV.net.network.NeuralNetwork">NeuralNetwork (class in StarV.net.network)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS">NNCS (class in StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.nnz">nnz() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.ntail">ntail() (StarV.util.minimax_tilting_sampler.TruncatedMVN static method)</a>
+</li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.num_of_points">num_of_points (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.num_of_points">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.num_of_points">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.num_of_points">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig">OmLogsigXTansig (class in StarV.fun.omlogsigXtansig)</a>
+</li>
+      <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.optimal_iter_approx_lower">optimal_iter_approx_lower() (StarV.fun.logsig.LogSig static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.optimal_iter_approx_lower">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.optimal_iter_approx_upper">optimal_iter_approx_upper() (StarV.fun.logsig.LogSig static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.optimal_iter_approx_upper">(StarV.fun.tansig.TanSig static method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.OR_concatenate">OR_concatenate() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.OR_concatenate_multiple_formulas">OR_concatenate_multiple_formulas() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.OR_expand">OR_expand() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_coo">pad_coo() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.pad_coo">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.pad_coo">(StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.pad_coo">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_csr">pad_csr() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.pad_csr">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.pad_csr">(StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.pad_csr">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.pad_csr_via_coo">pad_csr_via_coo() (StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.pad_csr_via_coo">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.pad_csr_via_coo">(StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.pad_csr_via_coo">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.krylov_func.linear_system_verifier.html#StarV.verifier.krylov_func.linear_system_verifier.parse_spec">parse_spec() (in module StarV.verifier.krylov_func.linear_system_verifier)</a>
+</li>
+      <li><a href="api/StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer">PixelClassificationLayer (class in StarV.layer.PixelClassificationLayer)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_1D_Star">plot_1D_Star() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_1D_Star_time">plot_1D_Star_time() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_2D_Star">plot_2D_Star() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_2D_Star_with_sampling">plot_2D_Star_with_sampling() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_2D_UnsafeSpec">plot_2D_UnsafeSpec() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_3D_Star">plot_3D_Star() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_3D_Star_ax">plot_3D_Star_ax() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_3D_Star_single">plot_3D_Star_single() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_Mesh3D_Box">plot_Mesh3D_Box() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_Mesh3D_Star">plot_Mesh3D_Star() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_multivariate_normal_distribution">plot_multivariate_normal_distribution() (in module StarV.util.plot)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar">plot_probstar() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_contour">plot_probstar_contour() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_contour_general">plot_probstar_contour_general() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_contour_test">plot_probstar_contour_test() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_distribution">plot_probstar_distribution() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_distribution_error">plot_probstar_distribution_error() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_distribution_test">plot_probstar_distribution_test() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_reachset">plot_probstar_reachset() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_reachset_with_unsafeSpec">plot_probstar_reachset_with_unsafeSpec() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_signal">plot_probstar_signal() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_signal_contour">plot_probstar_signal_contour() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_probstar_signals">plot_probstar_signals() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_SAT_trace">plot_SAT_trace() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.util.plot.html#StarV.util.plot.plot_star">plot_star() (in module StarV.util.plot)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin">PosLin (class in StarV.fun.poslin)</a>
+</li>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.predReduction">predReduction() (StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.AtomicPredicate.print">print() (StarV.spec.dProbStarTL.AtomicPredicate method)</a>
+
+      <ul>
+        <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF.print">(StarV.spec.dProbStarTL.CDNF method)</a>
+</li>
+        <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.print">(StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+        <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.Formula.print">(StarV.spec.dProbStarTL.Formula method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.AtomicPredicate.print_info">print_info() (StarV.spec.dProbStarTL.AtomicPredicate method)</a>
+</li>
+      <li><a href="api/StarV.util.print_util.html#StarV.util.print_util.print_util">print_util() (in module StarV.util.print_util)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.printConstraints">printConstraints() (StarV.set.probstar.ProbStar method)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar">ProbStar (class in StarV.set.probstar)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.psy">psy() (StarV.util.minimax_tilting_sampler.TruncatedMVN method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.qualiVerifyApproxBFS">qualiVerifyApproxBFS() (in module StarV.verifier.verifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.qualiVerifyExactBFS">qualiVerifyExactBFS() (in module StarV.verifier.verifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.LCS_verifier.html#StarV.verifier.krylov_func.LCS_verifier.quantiVerifier_LCS">quantiVerifier_LCS() (in module StarV.verifier.krylov_func.LCS_verifier)</a>
+</li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.quantiVerifyBFS">quantiVerifyBFS() (in module StarV.verifier.verifier)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.quantiVerifyExactBFS">quantiVerifyExactBFS() (in module StarV.verifier.verifier)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.quantiVerifyExactBFS">(in module StarV.verifier.verifier_star)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.quantiVerifyMC">quantiVerifyMC() (in module StarV.verifier.verifier)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.quantiVerifyMC">(in module StarV.verifier.verifier_star)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.rand">rand() (StarV.layer.Conv2DLayer.Conv2DLayer static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.rand">(StarV.layer.FullyConnectedLayer.FullyConnectedLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.fullyConnectedLayer.rand">(StarV.layer.FullyConnectedLayer.fullyConnectedLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.rand">(StarV.layer.GRULayer.GRULayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer.rand">(StarV.layer.GRULayer_single.GRULayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.rand">(StarV.layer.LSTMLayer.LSTMLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single.rand">(StarV.layer.LSTMLayer_single.LSTMLayer_single static method)</a>
+</li>
+        <li><a href="api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.rand">(StarV.layer.RecurrentLayer.RecurrentLayer static method)</a>
+</li>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.rand">(StarV.set.probstar.ProbStar static method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.rand">(StarV.set.sparseimagestar.SparseImage static method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.rand">(StarV.set.sparsestar.SparseStar static method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.rand">(StarV.set.star.Star static method)</a>
+</li>
+        <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.AtomicPredicate.rand">(StarV.spec.dProbStarTL.AtomicPredicate static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.rand_bounds">rand_bounds() (StarV.set.imagestar.ImageStar static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.rand_bounds">(StarV.set.sparseimagestar.SparseImageStar static method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.rand_bounds">(StarV.set.sparsestar.SparseStar static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.net.network.html#StarV.net.network.rand_ffnn">rand_ffnn() (in module StarV.net.network)</a>
+</li>
+      <li><a href="api/StarV.set.star.html#StarV.set.star.Star.rand_polytope">rand_polytope() (StarV.set.star.Star static method)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#StarV.verifier.krylov_func.simKrylov_with_projection.random_two_dims_mapping">random_two_dims_mapping() (in module StarV.verifier.krylov_func.simKrylov_with_projection)</a>
+</li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.reach">reach() (StarV.fun.identityXidentity.IdentityXIdentity method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.log.html#StarV.fun.log.Log.reach">(StarV.fun.log.Log method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.reach">(StarV.fun.logsig.LogSig method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.reach">(StarV.fun.logsigXidentity.LogsigXIdentity method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.reach">(StarV.fun.logsigXtansig.LogsigXTansig method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.reach">(StarV.fun.omlogsigXtansig.OmLogsigXTansig method)</a>
+</li>
+        <li><a href="api/StarV.fun.square.html#StarV.fun.square.Square.reach">(StarV.fun.square.Square method)</a>
+</li>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.reach">(StarV.fun.tansig.TanSig method)</a>
+</li>
+        <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.reach">(StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.reach">(StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConcatenateLayer.html#StarV.layer.ConcatenateLayer.ConcatenateLayer.reach">(StarV.layer.ConcatenateLayer.ConcatenateLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.reach">(StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.reach">(StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer.reach">(StarV.layer.FlattenLayer.FlattenLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.reach">(StarV.layer.FullyConnectedLayer.FullyConnectedLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.reach">(StarV.layer.GRULayer.GRULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer.reach">(StarV.layer.GRULayer_single.GRULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer.reach">(StarV.layer.LeakyReLULayer.LeakyReLULayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer.reach">(StarV.layer.LogSigLayer.LogSigLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reach">(StarV.layer.LSTMLayer.LSTMLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single.reach">(StarV.layer.LSTMLayer_single.LSTMLayer_single method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer.reach">(StarV.layer.MixedActivationLayer.MixedActivationLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer.reach">(StarV.layer.PixelClassificationLayer.PixelClassificationLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.reach">(StarV.layer.RecurrentLayer.RecurrentLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer.reach">(StarV.layer.ReLULayer.ReLULayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer.reach">(StarV.layer.SatLinLayer.SatLinLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer.reach">(StarV.layer.SatLinsLayer.SatLinsLayer static method)</a>
+</li>
+        <li><a href="api/StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer.reach">(StarV.layer.TanSigLayer.TanSigLayer method)</a>
+</li>
+        <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS.reach">(StarV.nncs.nncs.NNCS method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach_approx_fmaxpool2d_coo">reach_approx_fmaxpool2d_coo() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach_approx_fmaxpool2d_csr">reach_approx_fmaxpool2d_csr() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach_approx_imagestar">reach_approx_imagestar() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reach_approx_imagestar_test">reach_approx_imagestar_test() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.reach_identity">reach_identity() (StarV.fun.logsigXtansig.LogsigXTansig method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.reach_identity">(StarV.layer.GRULayer.GRULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reach_identity">(StarV.layer.LSTMLayer.LSTMLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer.reach_relax_single">reach_relax_single() (StarV.layer.PixelClassificationLayer.PixelClassificationLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer.reach_single">reach_single() (StarV.layer.PixelClassificationLayer.PixelClassificationLayer method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.reachApprox">reachApprox() (StarV.fun.poslin.PosLin static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.reachApprox">(StarV.layer.GRULayer.GRULayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reachApprox">(StarV.layer.LSTMLayer.LSTMLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer.reachApprox_identity">reachApprox_identity() (StarV.layer.GRULayer.GRULayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer.reachApprox_identity">(StarV.layer.LSTMLayer.LSTMLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.reachApprox_sparse">reachApprox_sparse() (StarV.fun.identityXidentity.IdentityXIdentity method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.log.html#StarV.fun.log.Log.reachApprox_sparse">(StarV.fun.log.Log method)</a>
+</li>
+        <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.reachApprox_sparse">(StarV.fun.logsig.LogSig method)</a>
+</li>
+        <li><a href="api/StarV.fun.square.html#StarV.fun.square.Square.reachApprox_sparse">(StarV.fun.square.Square method)</a>
+</li>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.reachApprox_sparse">(StarV.fun.tansig.TanSig method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.logsig.html#StarV.fun.logsig.LogSig.reachApprox_star">reachApprox_star() (StarV.fun.logsig.LogSig method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.reachApprox_star">(StarV.fun.tansig.TanSig method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.net.network.html#StarV.net.network.reachApproxBFS">reachApproxBFS() (in module StarV.net.network)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.reachApproxSingleInput">reachApproxSingleInput() (StarV.fun.poslin.PosLin static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reachApproxSingleInput">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.reachApproxSparse">reachApproxSparse() (StarV.fun.logsigXidentity.LogsigXIdentity method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.reachApproxSparse">(StarV.fun.logsigXtansig.LogsigXTansig method)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.reachApproxSparse">(StarV.fun.omlogsigXtansig.OmLogsigXTansig method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig.reachApproxSparse2">reachApproxSparse2() (StarV.fun.tansig.TanSig method)</a>
+</li>
+      <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.reachApproxSparse4">reachApproxSparse4() (StarV.fun.logsigXidentity.LogsigXIdentity method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.reachApproxSparse4">(StarV.fun.logsigXtansig.LogsigXTansig method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.certifier.html#StarV.verifier.certifier.reachBFS">reachBFS() (in module StarV.verifier.certifier)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.reachBFS_AEBS">reachBFS_AEBS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.reachBFS_DLNNCS">reachBFS_DLNNCS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.reachDFS_DLNNCS">reachDFS_DLNNCS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.net.network.html#StarV.net.network.reachExactBFS">reachExactBFS() (in module StarV.net.network)</a>
+</li>
+      <li><a href="api/StarV.fun.leakyrelu.html#StarV.fun.leakyrelu.LeakyReLU.reachExactMultiInputs">reachExactMultiInputs() (StarV.fun.leakyrelu.LeakyReLU method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.reachExactMultiInputs">(StarV.fun.poslin.PosLin method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlin.html#StarV.fun.satlin.SatLin.reachExactMultiInputs">(StarV.fun.satlin.SatLin method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.reachExactMultiInputs">(StarV.fun.satlins.SatLins method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reachExactMultiInputs">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer.reachExactMultiInputs">(StarV.layer.MixedActivationLayer.MixedActivationLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.leakyrelu.html#StarV.fun.leakyrelu.LeakyReLU.reachExactSingleInput">reachExactSingleInput() (StarV.fun.leakyrelu.LeakyReLU static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.reachExactSingleInput">(StarV.fun.poslin.PosLin static method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlin.html#StarV.fun.satlin.SatLin.reachExactSingleInput">(StarV.fun.satlin.SatLin static method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.reachExactSingleInput">(StarV.fun.satlins.SatLins static method)</a>
+</li>
+        <li><a href="api/StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer.reachExactSingleInput">(StarV.layer.AvgPool2DLayer.AvgPool2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer.reachExactSingleInput">(StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer.reachExactSingleInput">(StarV.layer.FullyConnectedLayer.FullyConnectedLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.reachExactSingleInput">(StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer.reachExactSingleInput">(StarV.layer.MixedActivationLayer.MixedActivationLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.ReachPRM_NNCS">ReachPRM_NNCS (class in StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.reachRelax">reachRelax() (StarV.layer.RecurrentLayer.RecurrentLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer.reachSingleInput">reachSingleInput() (StarV.layer.Conv2DLayer.Conv2DLayer method)</a>
+
+      <ul>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer.reachSingleInput">(StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer method)</a>
+</li>
+        <li><a href="api/StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer.reachSingleInput">(StarV.layer.FlattenLayer.FlattenLayer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.util.vnnlib.html#StarV.util.vnnlib.read_statements">read_statements() (in module StarV.util.vnnlib)</a>
+</li>
+      <li><a href="api/StarV.util.vnnlib.html#StarV.util.vnnlib.read_vnnlib_simple">read_vnnlib_simple() (in module StarV.util.vnnlib)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.realization">realization() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer">RecurrentLayer (class in StarV.layer.RecurrentLayer)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.relax_by_area">relax_by_area() (StarV.fun.poslin.PosLin method)</a>
+</li>
+      <li><a href="api/StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer">ReLULayer (class in StarV.layer.ReLULayer)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.reset">reset() (StarV.util.minimax_tilting_sampler.TruncatedMVN method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.resetRow">resetRow() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.resetRow">(StarV.set.probstar.ProbStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.resetRow">(StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.resetRow">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRow">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRow">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.resetRow">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.resetRow_hwc">resetRow_hwc() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.resetRow_hwc">(StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRow_orig">resetRow_orig() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRow_V">resetRow_V() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRow_V">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.resetRows">resetRows() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.resetRows">(StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.resetRows">(StarV.set.sparseimagestar.SparseImageStar method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows">(StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRows">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.resetRows">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.resetRows">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.resetRows_hwc">resetRows_hwc() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.resetRows_hwc">(StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows_orig">resetRows_orig() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows_V">resetRows_V() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRows_V">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows_V2">resetRows_V2() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRows_V2">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows_V_orig">resetRows_V_orig() (StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRows_V_orig">(StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.resetRowWithFactor">resetRowWithFactor() (StarV.set.probstar.ProbStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.resetRowWithFactor">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.resetRowWithUpdatedCenter">resetRowWithUpdatedCenter() (StarV.set.probstar.ProbStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.resetRowWithUpdatedCenter">(StarV.set.star.Star method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.krylov_func.linear_system_verifier.html#StarV.verifier.krylov_func.linear_system_verifier.run_config">run_config() (in module StarV.verifier.krylov_func.linear_system_verifier)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.sample">sample() (StarV.set.sparsestar.SparseStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.sample">(StarV.set.star.Star method)</a>
+</li>
+        <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.sample">(StarV.util.minimax_tilting_sampler.TruncatedMVN method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.sampling">sampling() (StarV.set.probstar.ProbStar method)</a>
+</li>
+      <li><a href="api/StarV.fun.satlin.html#StarV.fun.satlin.SatLin">SatLin (class in StarV.fun.satlin)</a>
+</li>
+      <li><a href="api/StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer">SatLinLayer (class in StarV.layer.SatLinLayer)</a>
+</li>
+      <li><a href="api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins">SatLins (class in StarV.fun.satlins)</a>
+</li>
+      <li><a href="api/StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer">SatLinsLayer (class in StarV.layer.SatLinsLayer)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.set_time">set_time() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.shape">shape() (StarV.set.imagestar.ImageStar method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.shift">shift() (in module StarV.set.sparseimagestar2dcsr)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF.shorten">shorten() (StarV.spec.dProbStarTL.CDNF method)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#StarV.verifier.krylov_func.simKrylov_with_projection.sim_autotune">sim_autotune() (in module StarV.verifier.krylov_func.simKrylov_with_projection)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#StarV.verifier.krylov_func.simKrylov_with_projection.sim_with_error">sim_with_error() (in module StarV.verifier.krylov_func.simKrylov_with_projection)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#StarV.verifier.krylov_func.simKrylov_with_projection.simKrylov">simKrylov() (in module StarV.verifier.krylov_func.simKrylov_with_projection)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#StarV.verifier.krylov_func.simKrylov_with_projection.simReachKrylov">simReachKrylov() (in module StarV.verifier.krylov_func.simKrylov_with_projection)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.simulate_DLNNCS">simulate_DLNNCS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.size">size() (StarV.set.sparseimagestar.SparseImage method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage3D.size">(StarV.set.sparseimagestar.SparseImage3D method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage">SparseImage (class in StarV.set.sparseimagestar)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage3D">SparseImage3D (class in StarV.set.sparseimagestar)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar">SparseImageStar (class in StarV.set.sparseimagestar)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO">SparseImageStar2DCOO (class in StarV.set.sparseimagestar2dcoo)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR">SparseImageStar2DCSR (class in StarV.set.sparseimagestar2dcsr)</a>
+</li>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar">SparseStar (class in StarV.set.sparsestar)</a>
+</li>
+      <li><a href="api/StarV.fun.square.html#StarV.fun.square.Square">Square (class in StarV.fun.square)</a>
+</li>
+      <li><a href="api/StarV.set.star.html#StarV.set.star.Star">Star (class in StarV.set.star)</a>
+</li>
+      <li><a href="api/StarV.set.startree.html#StarV.set.startree.StarNode">StarNode (class in StarV.set.startree)</a>
+</li>
+      <li>
+    StarV
+
+      <ul>
+        <li><a href="api/StarV.html#module-StarV">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun
+
+      <ul>
+        <li><a href="api/StarV.fun.html#module-StarV.fun">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.identityXidentity
+
+      <ul>
+        <li><a href="api/StarV.fun.identityXidentity.html#module-StarV.fun.identityXidentity">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.leakyrelu
+
+      <ul>
+        <li><a href="api/StarV.fun.leakyrelu.html#module-StarV.fun.leakyrelu">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.log
+
+      <ul>
+        <li><a href="api/StarV.fun.log.html#module-StarV.fun.log">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.logsig
+
+      <ul>
+        <li><a href="api/StarV.fun.logsig.html#module-StarV.fun.logsig">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.logsigXidentity
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#module-StarV.fun.logsigXidentity">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.logsigXtansig
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXtansig.html#module-StarV.fun.logsigXtansig">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.omlogsigXtansig
+
+      <ul>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#module-StarV.fun.omlogsigXtansig">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.poslin
+
+      <ul>
+        <li><a href="api/StarV.fun.poslin.html#module-StarV.fun.poslin">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.satlin
+
+      <ul>
+        <li><a href="api/StarV.fun.satlin.html#module-StarV.fun.satlin">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.satlins
+
+      <ul>
+        <li><a href="api/StarV.fun.satlins.html#module-StarV.fun.satlins">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.square
+
+      <ul>
+        <li><a href="api/StarV.fun.square.html#module-StarV.fun.square">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.fun.tansig
+
+      <ul>
+        <li><a href="api/StarV.fun.tansig.html#module-StarV.fun.tansig">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer
+
+      <ul>
+        <li><a href="api/StarV.layer.html#module-StarV.layer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.AvgPool2DLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.AvgPool2DLayer.html#module-StarV.layer.AvgPool2DLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.BatchNorm2DLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.BatchNorm2DLayer.html#module-StarV.layer.BatchNorm2DLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.ConcatenateLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.ConcatenateLayer.html#module-StarV.layer.ConcatenateLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.Conv2DLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.Conv2DLayer.html#module-StarV.layer.Conv2DLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.ConvTranspose2DLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.ConvTranspose2DLayer.html#module-StarV.layer.ConvTranspose2DLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.FlattenLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.FlattenLayer.html#module-StarV.layer.FlattenLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.FullyConnectedLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.FullyConnectedLayer.html#module-StarV.layer.FullyConnectedLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.GRULayer
+
+      <ul>
+        <li><a href="api/StarV.layer.GRULayer.html#module-StarV.layer.GRULayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.GRULayer_single
+
+      <ul>
+        <li><a href="api/StarV.layer.GRULayer_single.html#module-StarV.layer.GRULayer_single">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.LeakyReLULayer
+
+      <ul>
+        <li><a href="api/StarV.layer.LeakyReLULayer.html#module-StarV.layer.LeakyReLULayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.LogSigLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.LogSigLayer.html#module-StarV.layer.LogSigLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.LSTMLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.LSTMLayer.html#module-StarV.layer.LSTMLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.LSTMLayer_single
+
+      <ul>
+        <li><a href="api/StarV.layer.LSTMLayer_single.html#module-StarV.layer.LSTMLayer_single">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.MaxPool2DLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.MaxPool2DLayer.html#module-StarV.layer.MaxPool2DLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.MixedActivationLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.MixedActivationLayer.html#module-StarV.layer.MixedActivationLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.PixelClassificationLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.PixelClassificationLayer.html#module-StarV.layer.PixelClassificationLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.RecurrentLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.RecurrentLayer.html#module-StarV.layer.RecurrentLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.ReLULayer
+
+      <ul>
+        <li><a href="api/StarV.layer.ReLULayer.html#module-StarV.layer.ReLULayer">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    StarV.layer.SatLinLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.SatLinLayer.html#module-StarV.layer.SatLinLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.SatLinsLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.SatLinsLayer.html#module-StarV.layer.SatLinsLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.layer.TanSigLayer
+
+      <ul>
+        <li><a href="api/StarV.layer.TanSigLayer.html#module-StarV.layer.TanSigLayer">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.net
+
+      <ul>
+        <li><a href="api/StarV.net.html#module-StarV.net">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.net.network
+
+      <ul>
+        <li><a href="api/StarV.net.network.html#module-StarV.net.network">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.nncs
+
+      <ul>
+        <li><a href="api/StarV.nncs.html#module-StarV.nncs">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.nncs.nncs
+
+      <ul>
+        <li><a href="api/StarV.nncs.nncs.html#module-StarV.nncs.nncs">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set
+
+      <ul>
+        <li><a href="api/StarV.set.html#module-StarV.set">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set.imagestar
+
+      <ul>
+        <li><a href="api/StarV.set.imagestar.html#module-StarV.set.imagestar">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set.probstar
+
+      <ul>
+        <li><a href="api/StarV.set.probstar.html#module-StarV.set.probstar">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set.sparseimagestar
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar.html#module-StarV.set.sparseimagestar">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set.sparseimagestar2dcoo
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcoo.html#module-StarV.set.sparseimagestar2dcoo">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set.sparseimagestar2dcsr
+
+      <ul>
+        <li><a href="api/StarV.set.sparseimagestar2dcsr.html#module-StarV.set.sparseimagestar2dcsr">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set.sparsestar
+
+      <ul>
+        <li><a href="api/StarV.set.sparsestar.html#module-StarV.set.sparsestar">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set.star
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#module-StarV.set.star">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.set.startree
+
+      <ul>
+        <li><a href="api/StarV.set.startree.html#module-StarV.set.startree">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.spec
+
+      <ul>
+        <li><a href="api/StarV.spec.html#module-StarV.spec">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.spec.dProbStarTL
+
+      <ul>
+        <li><a href="api/StarV.spec.dProbStarTL.html#module-StarV.spec.dProbStarTL">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util
+
+      <ul>
+        <li><a href="api/StarV.util.html#module-StarV.util">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util.attack
+
+      <ul>
+        <li><a href="api/StarV.util.attack.html#module-StarV.util.attack">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util.load
+
+      <ul>
+        <li><a href="api/StarV.util.load.html#module-StarV.util.load">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util.load_fairness
+
+      <ul>
+        <li><a href="api/StarV.util.load_fairness.html#module-StarV.util.load_fairness">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util.load_piecewise
+
+      <ul>
+        <li><a href="api/StarV.util.load_piecewise.html#module-StarV.util.load_piecewise">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util.minimax_tilting_sampler
+
+      <ul>
+        <li><a href="api/StarV.util.minimax_tilting_sampler.html#module-StarV.util.minimax_tilting_sampler">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util.plot
+
+      <ul>
+        <li><a href="api/StarV.util.plot.html#module-StarV.util.plot">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util.print_util
+
+      <ul>
+        <li><a href="api/StarV.util.print_util.html#module-StarV.util.print_util">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.util.vnnlib
+
+      <ul>
+        <li><a href="api/StarV.util.vnnlib.html#module-StarV.util.vnnlib">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier
+
+      <ul>
+        <li><a href="api/StarV.verifier.html#module-StarV.verifier">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.certifier
+
+      <ul>
+        <li><a href="api/StarV.verifier.certifier.html#module-StarV.verifier.certifier">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.krylov_func
+
+      <ul>
+        <li><a href="api/StarV.verifier.krylov_func.html#module-StarV.verifier.krylov_func">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.krylov_func.arnoldi_lanzcos
+
+      <ul>
+        <li><a href="api/StarV.verifier.krylov_func.arnoldi_lanzcos.html#module-StarV.verifier.krylov_func.arnoldi_lanzcos">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.krylov_func.krylov_compute_error
+
+      <ul>
+        <li><a href="api/StarV.verifier.krylov_func.krylov_compute_error.html#module-StarV.verifier.krylov_func.krylov_compute_error">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.krylov_func.LCS_verifier
+
+      <ul>
+        <li><a href="api/StarV.verifier.krylov_func.LCS_verifier.html#module-StarV.verifier.krylov_func.LCS_verifier">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.krylov_func.linear_system_verifier
+
+      <ul>
+        <li><a href="api/StarV.verifier.krylov_func.linear_system_verifier.html#module-StarV.verifier.krylov_func.linear_system_verifier">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.krylov_func.simKrylov_with_projection
+
+      <ul>
+        <li><a href="api/StarV.verifier.krylov_func.simKrylov_with_projection.html#module-StarV.verifier.krylov_func.simKrylov_with_projection">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.verifier
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier.html#module-StarV.verifier.verifier">module</a>
+</li>
+      </ul></li>
+      <li>
+    StarV.verifier.verifier_star
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier_star.html#module-StarV.verifier.verifier_star">module</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.leakyrelu.html#StarV.fun.leakyrelu.LeakyReLU.stepReach">stepReach() (StarV.fun.leakyrelu.LeakyReLU static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.stepReach">(StarV.fun.poslin.PosLin static method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlin.html#StarV.fun.satlin.SatLin.stepReach">(StarV.fun.satlin.SatLin static method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.stepReach">(StarV.fun.satlins.SatLins static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_AEBS">stepReach_AEBS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_AEBS_multipleInitSets">stepReach_AEBS_multipleInitSets() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_DLNNCS">stepReach_DLNNCS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_DLNNCS_extended">stepReach_DLNNCS_extended() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.stepReachApprox">stepReachApprox() (StarV.fun.poslin.PosLin method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.stepReachMultiInputs">stepReachMultiInputs() (StarV.fun.poslin.PosLin static method)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.satlin.html#StarV.fun.satlin.SatLin.stepReachMultiInputs">(StarV.fun.satlin.SatLin static method)</a>
+</li>
+        <li><a href="api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.stepReachMultiInputs">(StarV.fun.satlins.SatLins static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.leakyrelu.html#StarV.fun.leakyrelu.LeakyReLU.stepReachMultipleInputs">stepReachMultipleInputs() (StarV.fun.leakyrelu.LeakyReLU static method)</a>
+</li>
+      <li><a href="api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.stepReachStarApprox">stepReachStarApprox() (StarV.fun.poslin.PosLin static method)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.stepSim_DLNNCS">stepSim_DLNNCS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.stepSplit">stepSplit() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer.stepSplitMultiInputs">stepSplitMultiInputs() (StarV.layer.MaxPool2DLayer.MaxPool2DLayer method)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.subFormula_expand">subFormula_expand() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.tansig.html#StarV.fun.tansig.TanSig">TanSig (class in StarV.fun.tansig)</a>
+</li>
+      <li><a href="api/StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer">TanSigLayer (class in StarV.layer.TanSigLayer)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.tn">tn() (StarV.util.minimax_tilting_sampler.TruncatedMVN static method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.to_2D">to_2D() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.to_dense">to_dense() (StarV.set.sparseimagestar.SparseImage method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.to_SIM">to_SIM() (StarV.set.imagestar.ImageStar method)</a>
+</li>
+      <li><a href="api/StarV.set.star.html#StarV.set.star.Star.toPolytope">toPolytope() (StarV.set.star.Star method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF.toProbStarSignals">toProbStarSignals() (StarV.spec.dProbStarTL.CDNF method)</a>
+</li>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.toStar">toStar() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.toStar">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.trandn">trandn() (StarV.util.minimax_tilting_sampler.TruncatedMVN static method)</a>
+</li>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.translation">translation() (StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN.trnd">trnd() (StarV.util.minimax_tilting_sampler.TruncatedMVN static method)</a>
+</li>
+      <li><a href="api/StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN">TruncatedMVN (class in StarV.util.minimax_tilting_sampler)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.u_">u_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.u_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.u_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.u_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.util.vnnlib.html#StarV.util.vnnlib.update_rv_tuple">update_rv_tuple() (in module StarV.util.vnnlib)</a>
+</li>
+      <li><a href="api/StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula.update_time">update_time() (StarV.spec.dProbStarTL.DynamicFormula method)</a>
+</li>
+      <li><a href="api/StarV.set.probstar.html#StarV.set.probstar.ProbStar.updatePredicateRanges">updatePredicateRanges() (StarV.set.probstar.ProbStar class method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.star.html#StarV.set.star.Star.updatePredicateRanges">(StarV.set.star.Star class method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.V">V() (StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.Verifier">Verifier (class in StarV.verifier.verifier)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.Verifier">(class in StarV.verifier.verifier_star)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.verifier.verifier.html#StarV.verifier.verifier.Verifier.verify">verify() (StarV.verifier.verifier.Verifier method)</a>
+
+      <ul>
+        <li><a href="api/StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.Verifier.verify">(StarV.verifier.verifier_star.Verifier method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_DLNNCS_MonteCarlo">verify_DLNNCS_MonteCarlo() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.verifier.krylov_func.linear_system_verifier.html#StarV.verifier.krylov_func.linear_system_verifier.verify_linear_system">verify_linear_system() (in module StarV.verifier.krylov_func.linear_system_verifier)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS">verify_temporal_specs_DLNNCS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis">verify_temporal_specs_DLNNCS_for_full_analysis() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis2">verify_temporal_specs_DLNNCS_for_full_analysis2() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_with_timeOut">verify_temporal_specs_DLNNCS_with_timeOut() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.verifyBFS_DLNNCS">verifyBFS_DLNNCS() (in module StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.VerifyPRM_NNCS">VerifyPRM_NNCS (class in StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.VerifyRes_NNCS">VerifyRes_NNCS (class in StarV.nncs.nncs)</a>
+</li>
+      <li><a href="api/StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS.visualizeReachSet">visualizeReachSet() (StarV.nncs.nncs.NNCS method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="X">X</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.X">X() (StarV.set.imagestar.ImageStar method)</a>
+
+      <ul>
+        <li><a href="api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.X">(StarV.set.sparsestar.SparseStar method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.x_">x_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.x_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.x_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.x_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.y_">y_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.y_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.y_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.y_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.z_">z_ (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.z_">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.z_">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.z_">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.z_max">z_max (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.z_max">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.z_max">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.z_max">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity.z_min">z_min (StarV.fun.identityXidentity.IdentityXIdentity attribute)</a>
+
+      <ul>
+        <li><a href="api/StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity.z_min">(StarV.fun.logsigXidentity.LogsigXIdentity attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig.z_min">(StarV.fun.logsigXtansig.LogsigXTansig attribute)</a>
+</li>
+        <li><a href="api/StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig.z_min">(StarV.fun.omlogsigXtansig.OmLogsigXTansig attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

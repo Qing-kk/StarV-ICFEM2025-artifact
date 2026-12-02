@@ -1,0 +1,504 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.spec.dProbStarTL module &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="StarV.util package" href="StarV.util.html" />
+    <link rel="prev" title="StarV.spec package" href="StarV.spec.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="StarV.html">StarV package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="StarV.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API reference</a></li>
+          <li class="breadcrumb-item"><a href="StarV.html">StarV package</a></li>
+          <li class="breadcrumb-item"><a href="StarV.spec.html">StarV.spec package</a></li>
+      <li class="breadcrumb-item active">StarV.spec.dProbStarTL module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/StarV.spec.dProbStarTL.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-StarV.spec.dProbStarTL">
+<span id="starv-spec-dprobstartl-module"></span><h1>StarV.spec.dProbStarTL module<a class="headerlink" href="#module-StarV.spec.dProbStarTL" title="Link to this heading"></a></h1>
+<p>Probabilistic Star Temporal Logic Specification Language in discrete-time domain</p>
+<p>Author: Dung Tran
+Date: 12/2/2022
+Update: 7/4/2024</p>
+<ul class="simple">
+<li><p>This specification language enables quantitative monitoring and verification</p></li>
+</ul>
+<p>of temporal behaviors of Autonomous CPS and Learning-enabled CPS</p>
+<ul class="simple">
+<li><p>This replies on Probabilistic Star Reachable Set</p></li>
+<li><p>Unlike Signal Temporal Logic (STL) or Linear Temporal Logic, ProbStarTL defines</p></li>
+</ul>
+<p>on a reachable set called reachable set signal, not the traditional signal or trace</p>
+<ul class="simple">
+<li><p>ProbStarTL has similar syntax as STL</p></li>
+<li><p>ProbStarTL has quantitative semantics that allows answering the probability of</p></li>
+</ul>
+<p>a system satisfying a property.</p>
+<ul class="simple">
+<li><p>Unlike STL, Quantitative semantics of ProbStarTL is defined based on probability</p></li>
+</ul>
+<hr class="docutils" />
+<section id="dprobstartl-syntax">
+<h2>dProbStarTL SYNTAX<a class="headerlink" href="#dprobstartl-syntax" title="Link to this heading"></a></h2>
+<ul>
+<li><p>Atomic Predicate (AP): a single linear constraint of the form:</p>
+<blockquote>
+<div><p>AP: Ax &lt;= b, A in R^{1 x n}, x in R^n, b in R^n</p>
+</div></blockquote>
+</li>
+<li><p>Operators:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>logic operators: NOT, AND, OR</p></li>
+<li><p>temporal operators: NEXT (NE), ALWAYS (AW), EVENTUALLY (ET), UNTIL (UT)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Formulas: p:= T | AP | NOT p | p AND w | p U_[a,b] w</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Eventually: ET_[a,b] p = T U_[a,b] p</p></li>
+<li><p>Always: AW_[a,b] p = NOT (ET_[a,b] NOT p)</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="dprobstartl-boolean-semantics">
+<h2>dProbStarTL BOOLEAN SEMANTICS<a class="headerlink" href="#dprobstartl-boolean-semantics" title="Link to this heading"></a></h2>
+<p>Defined on BOUNDED TIME REACHABLE SET X = [X[1], X[2], ….. X[T]]</p>
+<p>The satisfaction (<a href="#id1"><span class="problematic" id="id2">|</span></a>=) of a formula p by a reachable set X at time step 1 &lt;= t &lt;= T</p>
+<ul>
+<li><p>(X, t) <a href="#id3"><span class="problematic" id="id4">|</span></a>= AP &lt;=&gt; exist x in X[t], Ax &lt;= b &lt;=&gt; X[t] AND AP is feasible</p></li>
+<li><p>(X, t) <a href="#id5"><span class="problematic" id="id6">|</span></a>= p AND AP &lt;=&gt; X[t] AND p AND AP is feasible (different from STL semantics)</p></li>
+<li><p>(X, t) <a href="#id7"><span class="problematic" id="id8">|</span></a>= NOT p &lt;=&gt; X[t] AND NOT p is feasiable</p></li>
+<li><p>(X, t) <a href="#id9"><span class="problematic" id="id10">|</span></a>= p U_[a, b] w &lt;=&gt; exist t’ in [t + a, t + b] such that (X, t’) <a href="#id11"><span class="problematic" id="id12">|</span></a>= w AND for all t’’ in [t, t’], (X, t’’) <a href="#id13"><span class="problematic" id="id14">|</span></a>= p</p></li>
+<li><p>Eventually: ET_[a, b] p = T U_[a, b] p</p>
+<p>(X, t) <a href="#id15"><span class="problematic" id="id16">|</span></a>= ET_[a, b] w &lt;=&gt; exist t’ in [t + a, t + b] such that (x, t’) <a href="#id17"><span class="problematic" id="id18">|</span></a>= w</p>
+</li>
+<li><p>Always: AW_[a, b] p = NOT (ET_[a, b] NOT p)</p>
+<p>(X, t) <a href="#id19"><span class="problematic" id="id20">|</span></a>= AW_[a, b] &lt;=&gt; for all t’ in [t + a, t + b] such that (X, t’) <a href="#id21"><span class="problematic" id="id22">|</span></a>= w</p>
+</li>
+</ul>
+<hr class="docutils" />
+<p>dProbStarTL QUANTITATIVE SEMANTICS</p>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.AtomicPredicate">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.spec.dProbStarTL.</span></span><span class="sig-name descname"><span class="pre">AtomicPredicate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#AtomicPredicate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.AtomicPredicate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>P:= Ax &lt;= b</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.AtomicPredicate.at_time">
+<span class="sig-name descname"><span class="pre">at_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#AtomicPredicate.at_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.AtomicPredicate.at_time" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.AtomicPredicate.print">
+<span class="sig-name descname"><span class="pre">print</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#AtomicPredicate.print"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.AtomicPredicate.print" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.AtomicPredicate.print_info">
+<span class="sig-name descname"><span class="pre">print_info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#AtomicPredicate.print_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.AtomicPredicate.print_info" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.AtomicPredicate.rand">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nVars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#AtomicPredicate.rand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.AtomicPredicate.rand" title="Link to this definition"></a></dt>
+<dd><p>generate random predicate</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.spec.dProbStarTL.</span></span><span class="sig-name descname"><span class="pre">CDNF</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">constraints</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_probstar</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>This is the computable disjuctive normal form of a formula</p>
+<p>Dung Tran: 1/24/2024</p>
+<p>Update: 7/8/2024</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF.print">
+<span class="sig-name descname"><span class="pre">print</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF.print"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF.print" title="Link to this definition"></a></dt>
+<dd><p>print cdnf formula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF.getTraceProbability">
+<span class="sig-name descname"><span class="pre">getTraceProbability</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF.getTraceProbability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF.getTraceProbability" title="Link to this definition"></a></dt>
+<dd><p>get probability of a trace, it is the base probstar probability</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF.estimateProbability">
+<span class="sig-name descname"><span class="pre">estimateProbability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">combination_ids</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF.estimateProbability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF.estimateProbability" title="Link to this definition"></a></dt>
+<dd><p>estimate probability of a combination of constraints</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF.toProbStarSignals">
+<span class="sig-name descname"><span class="pre">toProbStarSignals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probstar_signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF.toProbStarSignals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF.toProbStarSignals" title="Link to this definition"></a></dt>
+<dd><p>return a set of probstar signals (for plotting)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF.shorten">
+<span class="sig-name descname"><span class="pre">shorten</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF.shorten"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF.shorten" title="Link to this definition"></a></dt>
+<dd><p>shorten CDNF to new CDNF with length n, i.e., n stars with highest probability</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF.getSATProbabilityBounds">
+<span class="sig-name descname"><span class="pre">getSATProbabilityBounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF.getSATProbabilityBounds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF.getSATProbabilityBounds" title="Link to this definition"></a></dt>
+<dd><p>compute the upper/lower bounds probability of satisfaction</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF.getExactSATProbability">
+<span class="sig-name descname"><span class="pre">getExactSATProbability</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF.getExactSATProbability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF.getExactSATProbability" title="Link to this definition"></a></dt>
+<dd><p>compute exact probability of an CDNF</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.CDNF.getApproxSATProbability">
+<span class="sig-name descname"><span class="pre">getApproxSATProbability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#CDNF.getApproxSATProbability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.CDNF.getApproxSATProbability" title="Link to this definition"></a></dt>
+<dd><p>compute approximate bound of probability of Satisfaction by split an CDNF into two CDNF of length n and CDNF.length - n</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.Formula">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.spec.dProbStarTL.</span></span><span class="sig-name descname"><span class="pre">Formula</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">formula</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#Formula"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.Formula" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Specification is made by Predicate &amp; OPERATORS &amp; Brackets
+A list of objects including Predicate, OPERATORS and Brackets</p>
+<p>This is abstract disjunctive normal form (ADNF)</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.Formula.print">
+<span class="sig-name descname"><span class="pre">print</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#Formula.print"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.Formula.print" title="Link to this definition"></a></dt>
+<dd><p>Print the formula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.Formula.getDynamicFormula">
+<span class="sig-name descname"><span class="pre">getDynamicFormula</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#Formula.getDynamicFormula"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.Formula.getDynamicFormula" title="Link to this definition"></a></dt>
+<dd><p>automatically generate dynamic formula: a abstract disjunctive normal form for verification</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.Formula.getSubFormula">
+<span class="sig-name descname"><span class="pre">getSubFormula</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#Formula.getSubFormula"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.Formula.getSubFormula" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.Formula.getInnerMostLoopFormula">
+<span class="sig-name descname"><span class="pre">getInnerMostLoopFormula</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#Formula.getInnerMostLoopFormula"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.Formula.getInnerMostLoopFormula" title="Link to this definition"></a></dt>
+<dd><p>get the inner most loop subformula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.Formula.getLoopIds">
+<span class="sig-name descname"><span class="pre">getLoopIds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#Formula.getLoopIds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.Formula.getLoopIds" title="Link to this definition"></a></dt>
+<dd><p>get all loop ids</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.combineProbStars">
+<span class="sig-prename descclassname"><span class="pre">StarV.spec.dProbStarTL.</span></span><span class="sig-name descname"><span class="pre">combineProbStars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probstar_sig</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#combineProbStars"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.combineProbStars" title="Link to this definition"></a></dt>
+<dd><p>combine multiple probstars with the same distribution for the predicates into a single one</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.combineProbStars_with_indexes">
+<span class="sig-prename descclassname"><span class="pre">StarV.spec.dProbStarTL.</span></span><span class="sig-name descname"><span class="pre">combineProbStars_with_indexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probstar_sig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idxs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#combineProbStars_with_indexes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.combineProbStars_with_indexes" title="Link to this definition"></a></dt>
+<dd><p>combine ProbStars in a probstar signal with specific indexes</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.spec.dProbStarTL.</span></span><span class="sig-name descname"><span class="pre">DynamicFormula</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">F</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Dynamic formula F = [[P0] [P1] [P2] [] … [Pn]] list of n lists</p>
+<p>Dynamic formula F is in disjunctive normal form (DNF): i.e., P0 OR P1 OR P2 … OR Pn</p>
+<p>[Pi] : [C1 C2 … Ck], Ci: is a timed atomic predicate (TAP) (a linear constraint)</p>
+<p>Timed atomic predicate: is a predicate at a time step t</p>
+<p>Author: Dung Tran, Date 4/3/2022, last update: 23/6/2023</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.print">
+<span class="sig-name descname"><span class="pre">print</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.print"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.print" title="Link to this definition"></a></dt>
+<dd><p>print the dynamic formula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.OR_expand">
+<span class="sig-name descname"><span class="pre">OR_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.OR_expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.OR_expand" title="Link to this definition"></a></dt>
+<dd><p>expand the formula with OR operation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.OR_concatenate">
+<span class="sig-name descname"><span class="pre">OR_concatenate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.OR_concatenate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.OR_concatenate" title="Link to this definition"></a></dt>
+<dd><p>or expand with other dynamics formula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.OR_concatenate_multiple_formulas">
+<span class="sig-name descname"><span class="pre">OR_concatenate_multiple_formulas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dfs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.OR_concatenate_multiple_formulas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.OR_concatenate_multiple_formulas" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.AND_concatenate">
+<span class="sig-name descname"><span class="pre">AND_concatenate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.AND_concatenate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.AND_concatenate" title="Link to this definition"></a></dt>
+<dd><p>AND expansion with other dynamic formula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.AND_concatenate_multiple_formulas">
+<span class="sig-name descname"><span class="pre">AND_concatenate_multiple_formulas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dfs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.AND_concatenate_multiple_formulas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.AND_concatenate_multiple_formulas" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.EVENTUALLY_expand">
+<span class="sig-name descname"><span class="pre">EVENTUALLY_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_final</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.EVENTUALLY_expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.EVENTUALLY_expand" title="Link to this definition"></a></dt>
+<dd><p>only work when self is an empty dynamicformula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.EVENTUALLY_selfExpand">
+<span class="sig-name descname"><span class="pre">EVENTUALLY_selfExpand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_final</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.EVENTUALLY_selfExpand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.EVENTUALLY_selfExpand" title="Link to this definition"></a></dt>
+<dd><p>work when self is a none-empty dynamicformula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.ALWAYS_expand">
+<span class="sig-name descname"><span class="pre">ALWAYS_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_final</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.ALWAYS_expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.ALWAYS_expand" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.ALWAYS_selfExpand">
+<span class="sig-name descname"><span class="pre">ALWAYS_selfExpand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_final</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.ALWAYS_selfExpand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.ALWAYS_selfExpand" title="Link to this definition"></a></dt>
+<dd><p>work when self is a none-empty dynamicformula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.AND_expand">
+<span class="sig-name descname"><span class="pre">AND_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.AND_expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.AND_expand" title="Link to this definition"></a></dt>
+<dd><p>expand the formula with AND operation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.update_time">
+<span class="sig-name descname"><span class="pre">update_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_offset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.update_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.update_time" title="Link to this definition"></a></dt>
+<dd><p>update time information of all predicates in a dynamic formula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.set_time">
+<span class="sig-name descname"><span class="pre">set_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.set_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.set_time" title="Link to this definition"></a></dt>
+<dd><p>set time information of all predicates in a dynamic formula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.subFormula_expand">
+<span class="sig-name descname"><span class="pre">subFormula_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub_formula</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.subFormula_expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.subFormula_expand" title="Link to this definition"></a></dt>
+<dd><p>generate subdynamic formula from inner subformula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.realization">
+<span class="sig-name descname"><span class="pre">realization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probstar_sig</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.realization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.realization" title="Link to this definition"></a></dt>
+<dd><p>realization of abstract, timed dynamic formula on a probstar signal</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probstar_sig</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.evaluate" title="Link to this definition"></a></dt>
+<dd><p>evaluate the satisfaction of the abtract-timed dyanmic formula on a probstar signal</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.evaluate2">
+<span class="sig-name descname"><span class="pre">evaluate2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probstar_sig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.evaluate2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.evaluate2" title="Link to this definition"></a></dt>
+<dd><p>evaluate the satisfaction of the abtract-timed dyanmic formula on a probstar signal</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.evaluate_for_full_analysis2">
+<span class="sig-name descname"><span class="pre">evaluate_for_full_analysis2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probstar_sig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.evaluate_for_full_analysis2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.evaluate_for_full_analysis2" title="Link to this definition"></a></dt>
+<dd><p>improved evaluation of the abstract-timed dynamic formula on a probstar signal</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.spec.dProbStarTL.DynamicFormula.evaluate_for_full_analysis">
+<span class="sig-name descname"><span class="pre">evaluate_for_full_analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probstar_sig</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/spec/dProbStarTL.html#DynamicFormula.evaluate_for_full_analysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.spec.dProbStarTL.DynamicFormula.evaluate_for_full_analysis" title="Link to this definition"></a></dt>
+<dd><p>evaluate the satisfaction of the abtract-timed dyanmic formula on a probstar signal</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="StarV.spec.html" class="btn btn-neutral float-left" title="StarV.spec package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="StarV.util.html" class="btn btn-neutral float-right" title="StarV.util package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

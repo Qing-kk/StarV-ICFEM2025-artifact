@@ -1,0 +1,1306 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.set.sparsestar &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.set.sparsestar</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.set.sparsestar</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">Sparse Star Class</span>
+<span class="sd">Sung Woo Choi, 04/03/2023</span>
+
+<span class="sd">"""</span>
+
+<span class="c1"># !/usr/bin/python3</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">linprog</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">block_diag</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">polytope</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">glpk</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gurobipy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gurobipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRB</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+
+
+<div class="viewcode-block" id="SparseStar">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SparseStar</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">        SparseStar Class for reachability</span>
+<span class="sd">        author: Sung Woo Choi</span>
+<span class="sd">        date: 04/03/2023</span>
+<span class="sd">        Representation of a SparseStar</span>
+<span class="sd">        ===========================================================================================================================</span>
+<span class="sd">        SparseStar set defined by</span>
+
+<span class="sd">        ===========================================================================================================================</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">copy_</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Key Attributes:</span>
+<span class="sd">            A = []; % independent basis matrix </span>
+<span class="sd">            C = []; % constraint matrixg</span>
+<span class="sd">            d = []; % constraint vector</span>
+<span class="sd">            dim = 0; % dimension of the sparse star set</span>
+<span class="sd">            nVars = 0; % number of predicate variables</span>
+<span class="sd">            nZVars = 0; % number of non-basis (dependent) predicate varaibles</span>
+<span class="sd">            pred_lb = []; % lower bound of predicate variables</span>
+<span class="sd">            pred_ub = []; % upper bound of predicate variables</span>
+<span class="sd">            pred_depth = []; % depth of predicate varaibles</span>
+<span class="sd">        """</span>
+
+        <span class="n">len_</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">len_</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span>
+
+            <span class="k">if</span> <span class="n">copy_</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="p">[</span><span class="n">A</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">pred_lb</span><span class="p">,</span> <span class="n">pred_ub</span><span class="p">,</span> <span class="n">pred_depth</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="p">[</span><span class="n">A</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">pred_lb</span><span class="p">,</span> <span class="n">pred_ub</span><span class="p">,</span> <span class="n">pred_depth</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+                
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+            <span class="s1">'error: basis matrix should be a 2D numpy array'</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+            <span class="s1">'error: lower bound vector should be a 1D numpy array'</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+            <span class="s1">'error: upper bound vector should be a 1D numpy array'</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span>  \
+            <span class="s1">'error: basis matrix should be a 2D numpy array'</span>
+
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_array</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">),</span> \
+                <span class="s1">'error: constraint matrix should be a 2D scipy sparse csc matrix'</span>
+                <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+                <span class="s1">'error: constraint vector should be a 1D numpy array'</span>
+                <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> \
+                <span class="s1">'error: constraint matrix should be a 2D numpy array'</span>
+                <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> \
+                <span class="s1">'error: constraint vector should be a 1D numpy array'</span>
+                <span class="k">assert</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">d</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> \
+                <span class="s1">'error: inconsistency between constraint matrix and constraint vector'</span>
+                <span class="k">assert</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">pred_lb</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> \
+                <span class="s1">'error: inconsistent number of predicatve variables between constratint matrix and predicate bound vectors'</span>
+
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">pred_lb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> \
+            <span class="s1">'error: lower bound vector should be a 1D numpy array'</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">pred_ub</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> \
+            <span class="s1">'error: upper bound vector should be a 1D numpy array'</span>
+            <span class="k">assert</span> <span class="n">pred_ub</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">pred_lb</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> \
+            <span class="s1">'error: inconsistent number of predicate variables between predicate lower- and upper-boud vectors'</span>
+            <span class="k">assert</span> <span class="n">pred_lb</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">pred_depth</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> \
+            <span class="s1">'error: inconsistent number of predicate variables between predicate bounds and predicate depth'</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">A</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">=</span> <span class="n">C</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">d</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span> <span class="o">=</span> <span class="n">pred_lb</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span> <span class="o">=</span> <span class="n">pred_ub</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span> <span class="o">=</span> <span class="n">pred_depth</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="c1">#number of predicate variables</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># number of dependent predicate variables</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nIVars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span> <span class="c1">#number of independent variables</span>
+
+
+
+            <span class="c1"># if len(d) &gt; 0:</span>
+            <span class="c1"># self.nVars = self.C.shape[1]</span>
+            <span class="c1"># self.nZVars = self.C.shape[1] + 1 - self.A.shape[1]</span>
+            <span class="c1"># else:</span>
+            <span class="c1">#     self.nVars = self.A.shape[1] - 1</span>
+            <span class="c1">#     self.nZVars = 0</span>
+
+        <span class="c1"># elif len_ == 2:</span>
+        <span class="c1">#     [lb, ub] = copy.deepcopy(args)</span>
+
+        <span class="c1">#     assert isinstance(lb, np.ndarray), 'error: ' + \</span>
+        <span class="c1">#     'lower bound vector should be a 1D numpy array'</span>
+        <span class="c1">#     assert isinstance(ub, np.ndarray), 'error: ' + \</span>
+        <span class="c1">#     'upper bound vector should be a 1D numpy array'</span>
+        <span class="c1">#     assert len(lb.shape) == 1, 'error: ' + \</span>
+        <span class="c1">#     'lower bound vector should be a 1D numpy array'</span>
+        <span class="c1">#     assert len(ub.shape) == 1, 'error: ' + \</span>
+        <span class="c1">#     'upper bound vector should be a 1D numpy array'</span>
+
+        <span class="c1">#     assert lb.shape[0] == ub.shape[0], 'error: ' + \</span>
+        <span class="c1">#     'inconsistency between predicate lower bound and upper bound'</span>
+        <span class="c1">#     if np.any(ub &lt; lb):</span>
+        <span class="c1">#         raise RuntimeError(</span>
+        <span class="c1">#             "The upper bounds must not be less than the lower bounds for all dimensions")</span>
+
+        <span class="c1">#     self.dim = lb.shape[0]</span>
+        <span class="c1">#     nv = int(sum(ub &gt; lb))</span>
+        <span class="c1">#     c = 0.5 * (lb + ub)</span>
+        <span class="c1">#     if self.dim == nv:</span>
+        <span class="c1">#         v = np.diag(0.5 * (ub - lb))</span>
+        <span class="c1">#     else:</span>
+        <span class="c1">#         v = np.zeros((self.dim, nv))</span>
+        <span class="c1">#         j = 0</span>
+        <span class="c1">#         for i in range(self.dim):</span>
+        <span class="c1">#             if ub[i] &gt; lb[i]:</span>
+        <span class="c1">#                 v[i, j] = 0.5 * (ub[i] - lb[i])</span>
+        <span class="c1">#                 j += 1</span>
+
+        <span class="c1">#     self.A = np.column_stack([c, v])</span>
+        <span class="c1">#     self.C = sp.csc_matrix((0, self.dim))</span>
+        <span class="c1">#     self.d = np.empty([0])</span>
+        <span class="c1">#     self.pred_lb = -np.ones(self.dim)</span>
+        <span class="c1">#     self.pred_ub = np.ones(self.dim)</span>
+        <span class="c1">#     self.pred_depth = np.zeros(self.dim)</span>
+        <span class="c1">#     self.dim = self.dim</span>
+        <span class="c1">#     self.nVars = self.dim</span>
+        <span class="c1">#     self.nZVars = self.dim + 1 - self.A.shape[1]</span>
+
+        <span class="k">elif</span> <span class="n">len_</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            
+            <span class="k">if</span> <span class="n">copy_</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="p">[</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="p">[</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+                
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+            <span class="s1">'error: lower bound vector should be a 1D numpy array'</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ub</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+            <span class="s1">'error: upper bound vector should be a 1D numpy array'</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">lb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> \
+            <span class="s1">'error: lower bound vector should be a 1D numpy array'</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">ub</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> \
+            <span class="s1">'error: upper bound vector should be a 1D numpy array'</span>
+
+            <span class="k">assert</span> <span class="n">lb</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">ub</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> \
+            <span class="s1">'error: inconsistency between predicate lower bound and upper bound'</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">ub</span> <span class="o">&lt;</span> <span class="n">lb</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
+                    <span class="s1">'error: the upper bounds must not be less than the lower bounds for all dimensions'</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">=</span> <span class="n">lb</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="c1"># nv = int(sum(ub &gt;= lb)) # if using predicate bounds</span>
+            <span class="n">indx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">ub</span> <span class="o">&gt;</span> <span class="n">lb</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+            <span class="n">nv</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indx</span><span class="p">)</span>
+            <span class="c1"># nv = int(sum(ub &gt; lb))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">nv</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">ub</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">lb</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="c1"># if ub[i] &gt;= lb[i]:</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+                    <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+            
+            <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">nv</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">indx</span><span class="p">]</span> <span class="c1">#lb</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span> <span class="o">=</span> <span class="n">ub</span><span class="p">[</span><span class="n">indx</span><span class="p">]</span> <span class="c1">#ub</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nv</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span> <span class="o">=</span> <span class="n">nv</span> <span class="c1">#self.dim</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span> <span class="o">=</span> <span class="n">nv</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="c1">#self.dim + 1 - self.A.shape[1]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nIVars</span> <span class="o">=</span> <span class="n">nv</span> <span class="c1">#self.dim</span>
+
+        <span class="k">elif</span> <span class="n">len_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">P</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">pc</span><span class="o">.</span><span class="n">Polytope</span><span class="p">),</span> \
+            <span class="s1">'error: input set is not a polytope Polytope'</span>
+
+            <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">P</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">c</span><span class="p">,</span> <span class="n">I</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">b</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">dim</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">dim</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nIVars</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">dim</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getRanges</span><span class="p">()</span>
+
+        <span class="k">elif</span> <span class="n">len_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nIVars</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
+                <span class="s1">'error: invalid number of input arguments (should be 0, 1, 2, 6)'</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">toDense</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'SparseStar Set:'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'A: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">toDense</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'C_</span><span class="si">{}</span><span class="s1">: </span><span class="se">\n</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">getformat</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">todense</span><span class="p">()))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'C: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'d: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'pred_lb: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'pred_ub: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'pred_depth: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'dim: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'nVars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'nZVars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'nIVars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nIVars</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'SparseStar Set:'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'A: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'C_</span><span class="si">{}</span><span class="s1">: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">getformat</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'d: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'pred_lb: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'pred_ub: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'pred_depth: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'dim: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'nVars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'nZVars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'nIVars: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nIVars</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">1</span>
+
+<div class="viewcode-block" id="SparseStar.c">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.c">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get center column vector of SparseStar"""</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.X">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.X">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">X</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get basis matrix of dependent predicate variables"""</span>
+        <span class="n">mA</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="n">mA</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="n">mA</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.V">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.V">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">V</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get basis matrix"""</span>
+        <span class="n">mA</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">)),</span> <span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">()])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">row</span><span class="p">)])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">)),</span> <span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">row</span><span class="p">)])</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.translation">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.translation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">translation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Translation of a sparse star: S = self + v"""</span>
+        <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">and</span> <span class="n">v</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> \
+            <span class="s1">'error: the translation vector should be a 1D numpy array or an integer'</span>
+            <span class="k">assert</span> <span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> \
+            <span class="s1">'error: inconsistency between translation vector and SparseStar dimension'</span>
+
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
+            <span class="k">pass</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'the translation vector, v, should a 1D numpy array, an integer, or a float'</span><span class="p">)</span>
+
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">v</span>
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.affineMap">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.affineMap">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">affineMap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">W</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Affine mapping of a sparse star: S = W*self + b"""</span>
+
+        <span class="k">if</span> <span class="n">W</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">W</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+            <span class="s1">'the mapping matrix should be a 2D numpy array'</span>
+            <span class="k">assert</span> <span class="n">W</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+            <span class="s1">'inconsistency between mapping matrix and SparseStar dimension'</span>
+
+            <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+            <span class="s1">'the offset vector should be a 1D numpy array'</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+            <span class="s1">'offset vector should be a 1D numpy array'</span>
+
+            <span class="k">if</span> <span class="n">W</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">assert</span> <span class="n">W</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+                <span class="s1">'inconsistency between mapping matrix and offset'</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">assert</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+                <span class="s1">'inconsistency between offset vector and SparseStar dimension'</span>
+
+            <span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">b</span>
+
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.getMin">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMin">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getMin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the minimum value of state x[index] by solving LP</span>
+<span class="sd">            lp_solver = 'gurobi', 'linprog', or 'glpk'</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="n">index</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">index</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'error: invalid index'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lp_solver</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span> <span class="s1">'error: lp_solver is not a string'</span>
+
+        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">V</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">f</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="n">xmin</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'gurobi'</span><span class="p">:</span>  <span class="c1"># gurobi is the preferred LP solver</span>
+
+                <span class="n">min_</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">()</span>
+                <span class="n">min_</span><span class="o">.</span><span class="n">Params</span><span class="o">.</span><span class="n">LogToConsole</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="n">min_</span><span class="o">.</span><span class="n">Params</span><span class="o">.</span><span class="n">OptimalityTol</span> <span class="o">=</span> <span class="mf">1e-9</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                    <span class="n">x</span> <span class="o">=</span> <span class="n">min_</span><span class="o">.</span><span class="n">addMVar</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span>
+                                     <span class="n">lb</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">x</span> <span class="o">=</span> <span class="n">min_</span><span class="o">.</span><span class="n">addMVar</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)</span>
+                <span class="n">min_</span><span class="o">.</span><span class="n">setObjective</span><span class="p">(</span><span class="n">f</span> <span class="o">@</span> <span class="n">x</span><span class="p">,</span> <span class="n">GRB</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
+                    <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)))</span>
+                    <span class="n">d</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="n">min_</span><span class="o">.</span><span class="n">addConstr</span><span class="p">(</span><span class="n">C</span> <span class="o">@</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">d</span><span class="p">)</span>
+                <span class="n">min_</span><span class="o">.</span><span class="n">optimize</span><span class="p">()</span>
+
+                <span class="k">if</span> <span class="n">min_</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="n">xmin</span> <span class="o">=</span> <span class="n">min_</span><span class="o">.</span><span class="n">objVal</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: cannot find an optimal solution, '</span> <span class="o">+</span> \
+                        <span class="s1">'exitflag = </span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">min_</span><span class="o">.</span><span class="n">status</span><span class="p">))</span>
+
+            <span class="k">elif</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'linprog'</span><span class="p">:</span>
+
+                <span class="c1"># https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">))</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">A</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span>
+
+                <span class="n">lb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span>
+                <span class="n">ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span>
+                <span class="n">lb</span> <span class="o">=</span> <span class="n">lb</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="n">ub</span> <span class="o">=</span> <span class="n">ub</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="n">linprog</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">A_ub</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">b_ub</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">)))</span>
+
+                <span class="k">if</span> <span class="n">res</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">xmin</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">fun</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: cannot find an optimal solution, '</span> <span class="o">+</span> \
+                        <span class="s1">'exitflag = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">status</span><span class="p">))</span>
+
+            <span class="k">elif</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'glpk'</span><span class="p">:</span>
+
+                <span class="c1">#  https://pyglpk.readthedocs.io/en/latest/examples.html</span>
+                <span class="c1">#  https://pyglpk.readthedocs.io/en/latest/</span>
+
+                <span class="n">glpk</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">term_on</span> <span class="o">=</span> <span class="kc">False</span>
+
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">))</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">A</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span>
+
+                <span class="n">lb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span>
+                <span class="n">ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span>
+                <span class="n">lb</span> <span class="o">=</span> <span class="n">lb</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="n">ub</span> <span class="o">=</span> <span class="n">ub</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+                <span class="n">lp</span> <span class="o">=</span> <span class="n">glpk</span><span class="o">.</span><span class="n">LPX</span><span class="p">()</span>  <span class="c1"># create the empty problem instance</span>
+                <span class="n">lp</span><span class="o">.</span><span class="n">obj</span><span class="o">.</span><span class="n">maximize</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">lp</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># append rows to this instance</span>
+                <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">lp</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+                    <span class="n">r</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="s1">'p'</span><span class="p">)</span> <span class="o">+</span> <span class="n">r</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>  <span class="c1"># name rows if we want</span>
+                    <span class="n">lp</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">bounds</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+
+                <span class="n">lp</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">lp</span><span class="o">.</span><span class="n">cols</span><span class="p">:</span>
+                    <span class="n">c</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'x</span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="n">c</span><span class="o">.</span><span class="n">index</span>
+                    <span class="n">c</span><span class="o">.</span><span class="n">bounds</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">index</span><span class="p">],</span> <span class="n">ub</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+
+                <span class="n">lp</span><span class="o">.</span><span class="n">obj</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+                <span class="n">B</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],)</span>
+                <span class="n">lp</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+                <span class="c1"># lp.interior()</span>
+                <span class="n">lp</span><span class="o">.</span><span class="n">simplex</span><span class="p">()</span>
+                <span class="c1"># default choice, interior may have a big floating point error</span>
+
+                <span class="k">if</span> <span class="n">lp</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s1">'opt'</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: cannot find an optimal solution, '</span> <span class="o">+</span> \
+                        <span class="s1">'lp.status = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">lp</span><span class="o">.</span><span class="n">status</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">xmin</span> <span class="o">=</span> <span class="n">lp</span><span class="o">.</span><span class="n">obj</span><span class="o">.</span><span class="n">value</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
+                    <span class="s1">'error: unknown lp solver, should be gurobi or linprog or glpk'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">xmin</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.getMax">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMax">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getMax</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the minimum value of state x[index] by solving LP</span>
+<span class="sd">            lp_solver = 'gurobi', 'linprog', or 'glpk'</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="n">index</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">index</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'error: invalid index'</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lp_solver</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span> <span class="s1">'error: lp_solver is not a string'</span>
+
+        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">V</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">f</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="n">xmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'gurobi'</span><span class="p">:</span>  <span class="c1"># gurobi is the preferred LP solver</span>
+
+                <span class="n">max_</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">()</span>
+                <span class="n">max_</span><span class="o">.</span><span class="n">Params</span><span class="o">.</span><span class="n">LogToConsole</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="n">max_</span><span class="o">.</span><span class="n">Params</span><span class="o">.</span><span class="n">OptimalityTol</span> <span class="o">=</span> <span class="mf">1e-9</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                    <span class="n">x</span> <span class="o">=</span> <span class="n">max_</span><span class="o">.</span><span class="n">addMVar</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span>
+                                     <span class="n">lb</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">x</span> <span class="o">=</span> <span class="n">max_</span><span class="o">.</span><span class="n">addMVar</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)</span>
+                <span class="n">max_</span><span class="o">.</span><span class="n">setObjective</span><span class="p">(</span><span class="n">f</span> <span class="o">@</span> <span class="n">x</span><span class="p">,</span> <span class="n">GRB</span><span class="o">.</span><span class="n">MAXIMIZE</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
+                    <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)))</span>
+                    <span class="n">d</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="n">max_</span><span class="o">.</span><span class="n">addConstr</span><span class="p">(</span><span class="n">C</span> <span class="o">@</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">d</span><span class="p">)</span>
+                <span class="n">max_</span><span class="o">.</span><span class="n">optimize</span><span class="p">()</span>
+
+                <span class="k">if</span> <span class="n">max_</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="n">xmax</span> <span class="o">=</span> <span class="n">max_</span><span class="o">.</span><span class="n">objVal</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: cannot find an optimal solution, </span><span class="se">\</span>
+<span class="s1">                    exitflag = </span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">max_</span><span class="o">.</span><span class="n">status</span><span class="p">))</span>
+
+            <span class="k">elif</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'linprog'</span><span class="p">:</span>
+                <span class="c1"># https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">))</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">A</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span>
+
+                <span class="n">lb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span>
+                <span class="n">ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span>
+                <span class="n">lb</span> <span class="o">=</span> <span class="n">lb</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="n">ub</span> <span class="o">=</span> <span class="n">ub</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="n">linprog</span><span class="p">(</span><span class="o">-</span><span class="n">f</span><span class="p">,</span> <span class="n">A_ub</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">b_ub</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">)))</span>
+                <span class="k">if</span> <span class="n">res</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">xmax</span> <span class="o">=</span> <span class="o">-</span><span class="n">res</span><span class="o">.</span><span class="n">fun</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: cannot find an optimal solution, </span><span class="se">\</span>
+<span class="s1">                    exitflag = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">status</span><span class="p">))</span>
+
+            <span class="k">elif</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'glpk'</span><span class="p">:</span>
+
+                <span class="c1"># https://pyglpk.readthedocs.io/en/latest/examples.html</span>
+                <span class="c1"># https://pyglpk.readthedocs.io/en/latest/</span>
+
+                <span class="n">glpk</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">term_on</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># turn off messages/display</span>
+
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">))</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">A</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span>
+
+                <span class="n">lb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span>
+                <span class="n">ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span>
+                <span class="n">lb</span> <span class="o">=</span> <span class="n">lb</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="n">ub</span> <span class="o">=</span> <span class="n">ub</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+                <span class="n">lp</span> <span class="o">=</span> <span class="n">glpk</span><span class="o">.</span><span class="n">LPX</span><span class="p">()</span>  <span class="c1"># create the empty problem instance</span>
+                <span class="n">lp</span><span class="o">.</span><span class="n">obj</span><span class="o">.</span><span class="n">maximize</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">lp</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># append rows to this instance</span>
+                <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">lp</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+                    <span class="n">r</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="s1">'p'</span><span class="p">)</span> <span class="o">+</span> <span class="n">r</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>  <span class="c1"># name rows if we want</span>
+                    <span class="n">lp</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">bounds</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+
+                <span class="n">lp</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">lp</span><span class="o">.</span><span class="n">cols</span><span class="p">:</span>
+                    <span class="n">c</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'x</span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="n">c</span><span class="o">.</span><span class="n">index</span>
+                    <span class="n">c</span><span class="o">.</span><span class="n">bounds</span> <span class="o">=</span> <span class="n">lb</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">index</span><span class="p">],</span> <span class="n">ub</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+
+                <span class="n">lp</span><span class="o">.</span><span class="n">obj</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+                <span class="n">B</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],)</span>
+                <span class="n">lp</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+                <span class="c1"># lp.interior()</span>
+                <span class="c1"># default choice, interior may have a big floating point error</span>
+                <span class="n">lp</span><span class="o">.</span><span class="n">simplex</span><span class="p">()</span>
+
+                <span class="k">if</span> <span class="n">lp</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s1">'opt'</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: cannot find an optimal solution, </span><span class="se">\</span>
+<span class="s1">                    lp.status = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">lp</span><span class="o">.</span><span class="n">status</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">xmax</span> <span class="o">=</span> <span class="n">lp</span><span class="o">.</span><span class="n">obj</span><span class="o">.</span><span class="n">value</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">                unknown lp solver, should be gurobi or linprog or glpk'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">xmax</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.getMins">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMins">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getMins</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">map</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">):</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+        <span class="n">xmin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="n">xmin</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMin</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">xmin</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.getMaxs">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMaxs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getMaxs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">map</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">):</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+        <span class="n">xmax</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="n">xmax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMax</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">xmax</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.estimateRange">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.estimateRange">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimateRange</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Estimate the minimum and maximum values of a state x[index]"""</span>
+
+        <span class="n">mA</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">n</span><span class="o">-</span><span class="n">mA</span><span class="o">+</span><span class="mi">1</span>
+
+        <span class="n">l</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="n">p</span><span class="p">:</span><span class="n">n</span><span class="p">]</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="n">p</span><span class="p">:</span><span class="n">n</span><span class="p">]</span>
+
+        <span class="n">pos_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">index</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">neg_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">index</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="n">xmin</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">pos_f</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">neg_f</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+        <span class="n">xmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">neg_f</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">pos_f</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.estimateRanges">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.estimateRanges">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimateRanges</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Estimate the lower and upper bounds of x"""</span>
+
+        <span class="n">mA</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">nIVars</span>
+
+        <span class="n">l</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="n">p</span><span class="p">:</span><span class="n">n</span><span class="p">]</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="n">p</span><span class="p">:</span><span class="n">n</span><span class="p">]</span>
+
+        <span class="n">pos_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(),</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">neg_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(),</span> <span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="n">xmin</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">pos_f</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">neg_f</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+        <span class="n">xmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">neg_f</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">pos_f</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.getRange">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getRange">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getRange</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the lower and upper bounds of x[index]"""</span>
+
+        <span class="k">if</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'estimate'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">estimateRange</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">l</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMin</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMax</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.getRanges">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getRanges">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getRanges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">0.98</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the lower and upper bound vectors of the state</span>
+<span class="sd">            Args:</span>
+<span class="sd">                lp_solver: linear programming solver. e.g.: 'gurobi', 'estimate', 'linprog'</span>
+<span class="sd">                RF: relaxation factor in [0.0, 1.0]</span>
+<span class="sd">        """</span>
+        
+        <span class="k">if</span> <span class="n">RF</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">estimateRanges</span><span class="p">()</span>
+
+        <span class="k">elif</span> <span class="n">RF</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'estimate'</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">estimateRanges</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">l</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMins</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">),</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+                <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMaxs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">),</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="n">RF</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">RF</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">,</span> \
+            <span class="s1">'error: relaxation factor should be greater than 0.0 but less than or equal to 1.0'</span>
+            <span class="n">l</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">estimateRanges</span><span class="p">()</span>
+            <span class="n">n1</span> <span class="o">=</span> <span class="nb">round</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">RF</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">layer</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'logsig'</span><span class="p">,</span> <span class="s1">'tansig'</span><span class="p">]:</span>
+                <span class="n">midx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">((</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">))[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">midb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">((</span><span class="n">l</span><span class="p">[</span><span class="n">midx</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="n">delta</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">midx</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">delta</span><span class="p">))</span>
+                
+                <span class="n">n2</span> <span class="o">=</span> <span class="n">n1</span>
+                <span class="n">check</span> <span class="o">=</span> <span class="n">midb</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">n2</span> <span class="o">&gt;</span> <span class="n">check</span><span class="p">:</span>
+                    <span class="n">n2</span> <span class="o">=</span> <span class="n">check</span>
+
+                <span class="n">mid</span> <span class="o">=</span> <span class="n">midx</span><span class="p">[</span><span class="n">midb</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">n2</span><span class="p">]]</span>
+                <span class="n">l1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMins</span><span class="p">(</span><span class="n">mid</span><span class="p">)</span>
+                <span class="n">u1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMaxs</span><span class="p">(</span><span class="n">mid</span><span class="p">)</span>
+                <span class="n">l</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="o">=</span> <span class="n">l1</span>
+                <span class="n">u</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="o">=</span> <span class="n">u1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">midx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">((</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">))[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">mid</span> <span class="o">=</span> <span class="n">midx</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">n1</span><span class="p">]</span>
+                <span class="n">l1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMins</span><span class="p">(</span><span class="n">mid</span><span class="p">)</span>
+                <span class="n">u1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMaxs</span><span class="p">(</span><span class="n">mid</span><span class="p">)</span>
+                <span class="n">l</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="o">=</span> <span class="n">l1</span>
+                <span class="n">u</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="o">=</span> <span class="n">u1</span>
+            <span class="k">return</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.predReduction">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.predReduction">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predReduction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Remove selected predicate variables in p_map"""</span>
+
+        <span class="k">assert</span> <span class="p">(</span><span class="n">p_map</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span><span class="n">p_map</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="s1">'error: '</span> <span class="o">+</span> \
+        <span class="s1">'invalid predicate indexes, should be between </span><span class="si">{}</span><span class="s1"> and </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)</span>
+
+        <span class="n">C</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">)</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">pred_lb</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">)</span>
+        <span class="n">pred_ub</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+        <span class="n">pred_depth</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span>
+
+        <span class="n">nC</span> <span class="o">=</span> <span class="n">C</span><span class="p">[:,</span> <span class="n">p_map</span><span class="p">]</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">nC</span><span class="p">)</span>
+
+        <span class="n">pm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">setdiff1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">p_map</span><span class="p">)</span>
+        <span class="n">pn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">setdiff1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">q</span><span class="p">)</span>
+
+        <span class="c1"># remove linear constraints of predicate variables in p_map</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="n">pn</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">pn</span><span class="p">]</span>
+        <span class="c1"># remove predicate variables in p_map</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">C</span><span class="p">[:,</span> <span class="n">pm</span><span class="p">]</span>
+        <span class="n">pred_lb</span> <span class="o">=</span> <span class="n">pred_lb</span><span class="p">[</span><span class="n">pm</span><span class="p">]</span>
+        <span class="n">pred_ub</span> <span class="o">=</span> <span class="n">pred_ub</span><span class="p">[</span><span class="n">pm</span><span class="p">]</span>
+        <span class="n">pred_depth</span> <span class="o">=</span> <span class="n">pred_depth</span><span class="p">[</span><span class="n">pm</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">pred_lb</span><span class="p">,</span> <span class="n">pred_ub</span><span class="p">,</span> <span class="n">pred_depth</span><span class="p">)</span></div>
+
+    
+    <span class="c1"># def predReduction2(self, p_map):</span>
+    <span class="c1">#     """Remove predicate variables that are not listed in p_map"""</span>
+
+    <span class="c1">#     assert (p_map &gt;= 0).all() and (p_map &lt; self.nVars).all(), 'error: ' + \</span>
+    <span class="c1">#     'invalid predicate indexes, should be between {} and {}'.format(0, self.nVars)</span>
+
+    <span class="c1">#     C = copy.deepcopy(self.C)</span>
+    <span class="c1">#     d = copy.deepcopy(self.d)</span>
+    <span class="c1">#     pred_lb = copy.deepcopy(self.pred_lb)</span>
+    <span class="c1">#     pred_ub = copy.deepcopy(self.pred_ub)</span>
+    <span class="c1">#     pred_depth = copy.deepcopy(self.pred_depth)</span>
+
+    <span class="c1">#     nC = C[:, p_map].nonzero()[0] # get linear constraints of predicate variables in p_map</span>
+    <span class="c1">#     q = np.unique(nC)</span>
+
+    <span class="c1">#     # keep linear constraints of predicate variables in p_map</span>
+    <span class="c1">#     C = C[q, :]</span>
+    <span class="c1">#     d = d[q]</span>
+    <span class="c1">#     # keep predicate variables in p_map</span>
+    <span class="c1">#     C = C[:, p_map]</span>
+    <span class="c1">#     pred_lb = pred_lb[p_map]</span>
+    <span class="c1">#     pred_ub = pred_ub[p_map]</span>
+    <span class="c1">#     pred_depth = pred_depth[p_map]</span>
+
+    <span class="c1">#     return SparseStar(self.A, C, d, pred_lb, pred_ub, pred_depth)</span>
+
+<div class="viewcode-block" id="SparseStar.depthReduction">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.depthReduction">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">depthReduction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">DR</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Reduce predicate variables based on the depth of predicate varibles</span>
+<span class="sd">        Args:</span>
+<span class="sd">            DR: (depth reduction) maximum allowed depth of predicate variables</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="n">DR</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: maximum allowed predicate variables depth should be non-negative'</span>
+
+        <span class="n">max_depth</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">DR</span> <span class="o">&gt;</span> <span class="n">max_depth</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+        <span class="n">p_map</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span> <span class="o">&gt;=</span> <span class="n">DR</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">predReduction</span><span class="p">(</span><span class="n">p_map</span><span class="p">)</span></div>
+
+    
+    <span class="c1"># def depthReduction2(self, DR):</span>
+    <span class="c1">#     """</span>
+    <span class="c1">#     Reduce predicate variables based on the depth of predicate varibles</span>
+    <span class="c1">#     Args:</span>
+    <span class="c1">#         DR: (depth reduction) maximum allowed depth of predicate variables</span>
+    <span class="c1">#     """</span>
+
+    <span class="c1">#     assert DR &gt;= 0, 'error: maximum allowed predicate variables depth should be non-negative'</span>
+
+    <span class="c1">#     max_depth = self.pred_depth.max()</span>
+    <span class="c1">#     if DR &gt; max_depth:</span>
+    <span class="c1">#         return copy.deepcopy(self)</span>
+    
+    <span class="c1">#     p_map = np.where(self.pred_depth &lt; DR)[0]</span>
+    <span class="c1">#     return self.predReduction2(p_map)</span>
+
+
+<div class="viewcode-block" id="SparseStar.resetRows">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.resetRows">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resetRows</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Reset a row with a map of indexes"""</span>
+
+        <span class="n">A</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span>
+        <span class="n">A</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.isEmptySet">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.isEmptySet">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isEmptySet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check if a SparseStar is an empty set"""</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">getMin</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">res</span>  </div>
+
+
+<div class="viewcode-block" id="SparseStar.minKowskiSum">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.minKowskiSum">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">minKowskiSum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">S</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Minkowski Sum of two sparse stars"""</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">),</span> <span class="s1">'error: input is not a SparseStar'</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="n">S</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: inconsistent dimension between the input and the self object'</span>
+
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(),</span> <span class="n">S</span><span class="o">.</span><span class="n">X</span><span class="p">()))</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">()</span> <span class="o">+</span> <span class="n">S</span><span class="o">.</span><span class="n">c</span><span class="p">()</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">c</span><span class="p">,</span> <span class="n">X</span><span class="p">))</span>
+
+        <span class="n">OC1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">]</span>
+        <span class="n">OC2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">]</span>
+
+        <span class="n">SC1</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">]</span>
+        <span class="n">SC2</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nVars</span><span class="p">]</span>
+
+        <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">block_diag</span><span class="p">((</span><span class="n">OC1</span><span class="p">,</span> <span class="n">SC1</span><span class="p">))</span>
+        <span class="n">C2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">block_diag</span><span class="p">((</span><span class="n">OC2</span><span class="p">,</span> <span class="n">SC2</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">C1</span><span class="o">.</span><span class="n">nnz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">C2</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        
+        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">d</span><span class="p">))</span>
+        
+        <span class="n">pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>          <span class="n">S</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                             <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        <span class="n">pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>          <span class="n">S</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                             <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        <span class="n">pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                                <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">pred_lb</span><span class="p">,</span> <span class="n">pred_ub</span><span class="p">,</span> <span class="n">pred_depth</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="SparseStar.concatenate">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.concatenate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">concatenate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">S</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Concatenate two sparse star sets """</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">),</span> <span class="s1">'error: input is not a SparseStar'</span>
+
+        <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(),</span> <span class="n">S</span><span class="o">.</span><span class="n">c</span><span class="p">()))</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">block_diag</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(),</span> <span class="n">S</span><span class="o">.</span><span class="n">X</span><span class="p">())</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">c</span><span class="p">,</span> <span class="n">X</span><span class="p">))</span>
+
+        <span class="n">OC1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">]</span>
+        <span class="n">OC2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">]</span>
+
+        <span class="n">SC1</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">]</span>
+        <span class="n">SC2</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">C</span><span class="p">[:,</span> <span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nVars</span><span class="p">]</span>
+
+        <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">block_diag</span><span class="p">((</span><span class="n">OC1</span><span class="p">,</span> <span class="n">SC1</span><span class="p">))</span>
+        <span class="n">C2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">block_diag</span><span class="p">((</span><span class="n">OC2</span><span class="p">,</span> <span class="n">SC2</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">C1</span><span class="o">.</span><span class="n">nnz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">C2</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">d</span><span class="p">))</span>
+
+        <span class="n">pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        <span class="n">pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        <span class="n">pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">],</span>
+                                <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">],</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">nZVars</span><span class="p">:</span><span class="n">S</span><span class="o">.</span><span class="n">nVars</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">pred_lb</span><span class="p">,</span> <span class="n">pred_ub</span><span class="p">,</span> <span class="n">pred_depth</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.sample">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Sample number of points in the feasible SparseStar set"""</span>
+
+        <span class="k">assert</span> <span class="n">N</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'error: invalid number of samples'</span>
+
+        <span class="p">[</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getRanges</span><span class="p">(</span><span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="n">V1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">):</span>
+            <span class="n">X</span> <span class="o">=</span> <span class="p">(</span><span class="n">ub</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">lb</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">lb</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V1</span><span class="p">,</span> <span class="n">X</span><span class="p">])</span> <span class="k">if</span> <span class="n">V1</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">X</span>
+
+        <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">N</span><span class="p">):</span>
+            <span class="n">v1</span> <span class="o">=</span> <span class="n">V1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">v1</span><span class="p">):</span>
+                <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">V</span><span class="p">,</span> <span class="n">v1</span><span class="p">])</span> <span class="k">if</span> <span class="n">V</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">V1</span>
+
+        <span class="n">V</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">T</span>
+        <span class="k">if</span> <span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">N</span><span class="p">:</span>
+            <span class="n">V</span> <span class="o">=</span> <span class="n">V</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">V</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.toStar">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.toStar">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">toStar</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Converts sparse star set into star set"""</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Star</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">V</span><span class="p">())),</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">toarray</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Star</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">V</span><span class="p">())),</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">]),</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.contains">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.contains">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Check if a Star set contains a point.</span>
+<span class="sd">            s : a star point (1D numpy array)</span>
+
+<span class="sd">            return :</span>
+<span class="sd">                1 -&gt; a star set contains a point, s </span>
+<span class="sd">                0 -&gt; a star set does not contain a point, s</span>
+<span class="sd">                else -&gt; error code from Gurobi LP solver</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span>
+            <span class="n">s</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'error: invalid point. It should be 1D numpy array'</span>
+        <span class="k">assert</span> <span class="n">s</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: Dimension mismatch'</span>
+
+        <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">()</span>
+        <span class="c1"># prevent optimization information</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">Params</span><span class="o">.</span><span class="n">LogToConsole</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">Params</span><span class="o">.</span><span class="n">OptimalityTol</span> <span class="o">=</span> <span class="mf">1e-9</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">addMVar</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">addMVar</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">setObjective</span><span class="p">(</span><span class="n">f</span> <span class="o">@</span> <span class="n">x</span><span class="p">,</span> <span class="n">GRB</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nVars</span><span class="p">)))</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">addConstr</span><span class="p">(</span><span class="n">C</span> <span class="o">@</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">d</span><span class="p">)</span>
+        <span class="n">Ae</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">V</span><span class="p">())</span>
+        <span class="n">be</span> <span class="o">=</span> <span class="n">s</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">()</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">addConstr</span><span class="p">(</span><span class="n">Ae</span> <span class="o">@</span> <span class="n">x</span> <span class="o">==</span> <span class="n">be</span><span class="p">)</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">m</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: exitflat = </span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">status</span><span class="p">))</span></div>
+
+        
+<div class="viewcode-block" id="SparseStar.get_max_point_cadidates">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.get_max_point_cadidates">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_max_point_cadidates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Quickly estimate max-point candidates """</span>
+
+        <span class="n">lb</span><span class="p">,</span> <span class="n">ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getRanges</span><span class="p">(</span><span class="s1">'estimate'</span><span class="p">)</span>
+        <span class="n">max_id</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">lb</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">ub</span> <span class="o">&gt;</span> <span class="n">lb</span><span class="p">[</span><span class="n">max_id</span><span class="p">])</span>
+        <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">max_id</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+
+        
+<div class="viewcode-block" id="SparseStar.is_p1_larger_than_p2">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.is_p1_larger_than_p2">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_p1_larger_than_p2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p1_indx</span><span class="p">,</span> <span class="n">p2_indx</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">            Check if an index is larger than the other</span>
+
+<span class="sd">            Arg:</span>
+<span class="sd">                @p1_indx: an index of point 1</span>
+<span class="sd">                @p2_indx: an index of point 2</span>
+
+<span class="sd">            return:</span>
+<span class="sd">                @bool = 1 if there exists the case that p1 &gt;= p2</span>
+<span class="sd">                        2 if there is no case that p1 &gt;= p2; p1 &lt; p2</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="n">p1_indx</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">p1_indx</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: invalid index for point 1'</span>
+        <span class="k">assert</span> <span class="n">p2_indx</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">p2_indx</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="s1">'error: invalid index for point 2'</span>
+
+        <span class="n">d1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">p1_indx</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="n">p2_indx</span><span class="p">)</span>
+        <span class="n">C1</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">p2_indx</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="n">p1_indx</span><span class="p">))[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="n">Z1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nZVars</span><span class="p">))</span>
+        <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z1</span><span class="p">,</span> <span class="n">C1</span><span class="p">))</span>
+
+        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">d1</span><span class="o">.</span><span class="n">flatten</span><span class="p">()))</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">C1</span><span class="p">))</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="n">SparseStar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pred_depth</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">S</span><span class="o">.</span><span class="n">isEmptySet</span><span class="p">():</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span></div>
+
+        <span class="c1"># return not S.isEmptySet()</span>
+
+<div class="viewcode-block" id="SparseStar.inf_attack">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.inf_attack">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inf_attack</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s1">'default'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float64'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Generate a SparseStar set by infinity norm attack on input dataset"""</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> \
+        <span class="s1">'error: the data should be a 1D numpy array'</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> \
+        <span class="s1">'error: the data should be a 1D numpy array'</span>
+
+        <span class="n">lb</span> <span class="o">=</span> <span class="n">data</span> <span class="o">-</span> <span class="n">epsilon</span>
+        <span class="n">ub</span> <span class="o">=</span> <span class="n">data</span> <span class="o">+</span> <span class="n">epsilon</span>
+
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">data_type</span> <span class="o">==</span> <span class="s1">'image'</span><span class="p">:</span>
+            <span class="n">lb</span><span class="p">[</span><span class="n">lb</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">ub</span><span class="p">[</span><span class="n">ub</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="SparseStar.inf_attack_sequence">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.inf_attack_sequence">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inf_attack_sequence</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">seq_index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">attack_type</span><span class="o">=</span><span class="s1">'SFSI'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float64'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Generate a Sparse set by infinity norm attack on sequential input dataset"""</span>
+        <span class="c1"># data: input data ins shape of [input_size, sequence_size]</span>
+        <span class="c1"># seq_index: an index of sequence to attack in the input data</span>
+        <span class="c1"># percent: percentage to apply noise attack</span>
+        <span class="c1"># attack_type: type of noise attack: 'SFSI', 'SFAI', 'MFSI', 'MFAI'</span>
+
+        <span class="n">lb</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">ub</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">attack_type</span> <span class="o">==</span> <span class="s1">'SFSI'</span><span class="p">:</span>
+            <span class="n">mu</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">seq_index</span><span class="p">,</span> <span class="p">:]))</span><span class="o">*</span><span class="n">percent</span>
+            <span class="n">lb</span><span class="p">[</span><span class="n">seq_index</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-=</span> <span class="n">mu</span>
+            <span class="n">ub</span><span class="p">[</span><span class="n">seq_index</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">mu</span>
+
+        <span class="k">elif</span> <span class="n">attack_type</span> <span class="o">==</span> <span class="s1">'SFAI'</span><span class="p">:</span>
+            <span class="n">mu</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">seq_index</span><span class="p">,</span> <span class="p">:]))</span><span class="o">*</span><span class="n">percent</span>
+            <span class="n">lb</span><span class="p">[</span><span class="n">seq_index</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-=</span> <span class="n">mu</span>
+            <span class="n">ub</span><span class="p">[</span><span class="n">seq_index</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+=</span> <span class="n">mu</span>
+
+        <span class="k">elif</span> <span class="n">attack_type</span> <span class="o">==</span> <span class="s1">'MFSI'</span><span class="p">:</span>
+            <span class="n">mu</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">*</span><span class="n">percent</span>
+            <span class="n">lb</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-=</span> <span class="n">mu</span>
+            <span class="n">ub</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">mu</span>
+
+        <span class="k">elif</span> <span class="n">attack_type</span> <span class="o">==</span> <span class="s1">'MFAI'</span><span class="p">:</span>
+            <span class="n">mu</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))[:,</span> <span class="kc">None</span><span class="p">]</span><span class="o">*</span><span class="n">percent</span>
+            <span class="n">lb</span> <span class="o">-=</span> <span class="n">mu</span>
+            <span class="n">ub</span> <span class="o">+=</span> <span class="n">mu</span>
+
+        <span class="c1">#just for testing</span>
+        <span class="k">elif</span> <span class="n">attack_type</span> <span class="o">==</span> <span class="s1">'MFSF'</span><span class="p">:</span>
+            <span class="n">mu</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">*</span><span class="n">percent</span>
+            <span class="n">lb</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-=</span> <span class="n">mu</span>
+            <span class="n">ub</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">mu</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'Unknown noise attack type for audio data input'</span><span class="p">)</span>
+
+        <span class="n">seq</span> <span class="o">=</span> <span class="n">lb</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">sets</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">seq</span><span class="p">):</span>
+            <span class="n">sets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SparseStar</span><span class="p">(</span><span class="n">lb</span><span class="p">[:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">ub</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">sets</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.rand">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.rand">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rand</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Generate a random SparseStar set"""</span>
+
+        <span class="k">assert</span> <span class="n">dim</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: invalid dimension'</span>
+        <span class="k">assert</span> <span class="n">N</span> <span class="o">&gt;</span> <span class="n">dim</span><span class="p">,</span> <span class="s1">'error: number constraints should be greater than dimension'</span>
+
+        <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+        <span class="c1"># compute the convex hull</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">qhull</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">P</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SparseStar.rand_bounds">
+<a class="viewcode-back" href="../../../api/StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.rand_bounds">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rand_bounds</span><span class="p">(</span><span class="n">dim</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Generate a random SparStar by random bounds"""</span>
+
+        <span class="k">assert</span> <span class="n">dim</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'error: invalid dimension'</span>
+        <span class="n">lb</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span>
+        <span class="n">ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

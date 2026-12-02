@@ -1,0 +1,483 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.fun.satlins &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.fun.satlins</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.fun.satlins</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">SatLins Class</span>
+<span class="sd">Yuntao Li, 1/18/2024</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.probstar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProbStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ipyparallel</span>
+
+<div class="viewcode-block" id="SatLins">
+<a class="viewcode-back" href="../../../api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SatLins</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    SatLins class for computing reachable set of SatLins Transfer Function</span>
+<span class="sd">    Yuntao Li, 1/18/2024</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="SatLins.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.evaluate">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        evaluate method and reachability analysis with stars</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            @x = np.arrays</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            -1, if n &lt;= -1</span>
+<span class="sd">            n, if -1 &lt;= n &lt;= 1</span>
+<span class="sd">            1, if 1 &lt;= n</span>
+
+<span class="sd">        Author: Yuntao Li, Date: 1/18/2024</span>
+<span class="sd">        """</span>
+
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="c1"># print("\n b ------------------------ \n", b)</span>
+        <span class="k">return</span> <span class="n">b</span></div>
+
+
+
+<div class="viewcode-block" id="SatLins.stepReach">
+<a class="viewcode-back" href="../../../api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.stepReach">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stepReach</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        stepReach method, compute reachable set for a single step</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            @I: single star set input</span>
+<span class="sd">            @index: index of current x[index] of current step (should be the number from matlab - 1)</span>
+
+<span class="sd">        Others:</span>
+<span class="sd">            @xmin: min of x[index]</span>
+<span class="sd">            @xmax: max of x[index]</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            @S: star output set</span>
+
+<span class="sd">        Author: Yuntao Li, Date: 1/18/2024</span>
+<span class="sd">        """</span>
+
+        <span class="n">len_args</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">len_args</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>  <span class="c1"># 2 arguments</span>
+            <span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        <span class="k">elif</span> <span class="n">len_args</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>  <span class="c1"># 3 arguments</span>
+            <span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">            Invalid number of input arguments, should be 2 or 3'</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">ProbStar</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: input is not a Star or ProbStar set, </span><span class="se">\</span>
+<span class="s1">            type of input = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">I</span><span class="p">)))</span>
+
+        <span class="c1"># xmin, xmax = I.estimateRange(index)</span>
+        <span class="n">xmin</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getMin</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+        <span class="n">xmax</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getMax</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+
+        <span class="c1"># ------------- case 1) only single set -------------</span>
+        <span class="k">if</span> <span class="o">-</span><span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">xmin</span> <span class="ow">and</span> <span class="n">xmax</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">I</span><span class="p">)</span> <span class="c1"># -1 &lt;= x &lt;= 1</span>
+            <span class="k">return</span> <span class="n">S</span>
+
+        <span class="c1"># ------------- case 2) -------------</span>
+        <span class="k">if</span> <span class="o">-</span><span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">xmin</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">xmax</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">dim</span><span class="p">,)</span>
+            <span class="n">C</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span> 
+            <span class="n">S2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+
+            <span class="c1"># -1 &lt;= x &lt;= 1</span>
+            <span class="n">S1</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="o">-</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="c1"># x &gt;= -1 ---&gt; -x &lt;= 1</span>
+            <span class="n">S1</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="c1"># x &lt;= 1</span>
+
+            <span class="n">S2</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="o">-</span><span class="n">C</span><span class="p">,</span> <span class="o">-</span><span class="n">d</span><span class="p">)</span> <span class="c1"># x &gt;= 1 ---&gt; -x &lt;= -1</span>
+            <span class="n">S2</span><span class="o">.</span><span class="n">resetRowWithUpdatedCenter</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S2</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">S</span>
+
+        <span class="c1"># ------------- case 3) -------------</span>
+        <span class="k">if</span> <span class="n">xmin</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="n">xmax</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">dim</span><span class="p">,)</span>
+            <span class="n">C</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+            <span class="n">S2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+
+            <span class="n">S1</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="o">-</span><span class="n">d</span><span class="p">)</span>  <span class="c1"># x &lt;= -1</span>
+            <span class="n">S1</span><span class="o">.</span><span class="n">resetRowWithUpdatedCenter</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+
+            <span class="n">S2</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="o">-</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="c1"># x &gt;= -1 -&gt; -x &lt;= 1</span>
+
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S2</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">S</span>
+
+        <span class="c1"># ------------- case 4) -------------</span>
+        <span class="k">if</span> <span class="n">xmin</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">and</span> <span class="n">xmax</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">dim</span><span class="p">,)</span>
+            <span class="n">C</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+            <span class="n">S2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+            <span class="n">S3</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+
+            <span class="n">S1</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="o">-</span><span class="n">d</span><span class="p">)</span>  <span class="c1"># x &lt;= -1</span>
+            <span class="n">S1</span><span class="o">.</span><span class="n">resetRowWithUpdatedCenter</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+
+            <span class="c1"># -1 &lt;= x &lt;= 1</span>
+            <span class="n">S2</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="o">-</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="c1"># x &gt;= -1 -&gt; -x &lt;= 1</span>
+            <span class="n">S2</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="c1"># x &lt;= 1</span>
+
+            <span class="n">S3</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="o">-</span><span class="n">C</span><span class="p">,</span> <span class="o">-</span><span class="n">d</span><span class="p">)</span> <span class="c1"># x &gt;= 1 -&gt; -x &lt;= -1</span>
+            <span class="n">S3</span><span class="o">.</span><span class="n">resetRowWithUpdatedCenter</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S2</span><span class="p">)</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S3</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">S</span>
+
+        <span class="c1"># ------------- case 5) -------------</span>
+        <span class="k">if</span> <span class="n">xmin</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+            <span class="n">S1</span><span class="o">.</span><span class="n">resetRowWithUpdatedCenter</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="c1"># x &gt;= 1 -&gt; -x &lt;= -1</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">S</span>
+
+        <span class="c1"># ------------- case 6) -------------</span>
+        <span class="k">if</span> <span class="n">xmax</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">resetRowWithUpdatedCenter</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">))</span> <span class="c1"># x &lt;= -1</span>
+            <span class="k">return</span> <span class="n">S</span></div>
+
+
+
+<div class="viewcode-block" id="SatLins.stepReachMultiInputs">
+<a class="viewcode-back" href="../../../api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.stepReachMultiInputs">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stepReachMultiInputs</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        stepReach with multiple inputs</span>
+<span class="sd">        Args:</span>
+<span class="sd">            @I: a list of input set</span>
+<span class="sd">            @lp_solver: lp_solver</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            @S: a list of output set</span>
+
+<span class="sd">        Author: Yuntao Li, Date: 1/18/2024</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">            Invalid number of input arguments, should be 2 or 3 '</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: input is not a list, </span><span class="se">\</span>
+<span class="s1">        type of input is </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">I</span><span class="p">))</span>
+
+        <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)):</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">SatLins</span><span class="o">.</span><span class="n">stepReach</span><span class="p">(</span><span class="n">I</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+
+<div class="viewcode-block" id="SatLins.reachExactSingleInput">
+<a class="viewcode-back" href="../../../api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.reachExactSingleInput">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachExactSingleInput</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Exact reachability using stepReach</span>
+<span class="sd">        Args:</span>
+<span class="sd">            @I: a single input set</span>
+<span class="sd">            @lp_solver: lp_solver</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            @S: output set</span>
+
+<span class="sd">        Author: Yuntao Li, Date: 1/18/2024</span>
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">):</span>  <span class="c1"># when this method is called in parallel</span>
+            <span class="n">args1</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">In</span> <span class="o">=</span> <span class="n">args1</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">]</span> <span class="o">=</span> <span class="n">args1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: Invalid </span><span class="se">\</span>
+<span class="s1">            number of input arguments, should be 1 or 2'</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">ProbStar</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: input is not a Star or ProbStar, </span><span class="se">\</span>
+<span class="s1">            type of input is </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">In</span><span class="p">)))</span>
+
+        <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">S1</span> <span class="o">=</span> <span class="p">[</span><span class="n">In</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">dim</span><span class="p">):</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">SatLins</span><span class="o">.</span><span class="n">stepReachMultiInputs</span><span class="p">(</span><span class="n">S1</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+
+        <span class="n">S</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+
+<div class="viewcode-block" id="SatLins.reachExactMultiInputs">
+<a class="viewcode-back" href="../../../api/StarV.fun.satlins.html#StarV.fun.satlins.SatLins.reachExactMultiInputs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachExactMultiInputs</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Exact reachability with multiple inputs</span>
+<span class="sd">        Work with bread-first-search verification</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            @I: a single input set</span>
+<span class="sd">            @lp_solver: lp_solver ('gurobi' or 'glpk' or 'linprog')</span>
+<span class="sd">            @pool: pool for parallel computation</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            @S: output set</span>
+
+<span class="sd">        Author: Yuntao Li, Date: 1/18/2024</span>
+<span class="sd">        """</span>
+        <span class="n">lp_solver_default</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">In</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="n">lp_solver_default</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+       
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: Invalid </span><span class="se">\</span>
+<span class="s1">            number of input arguments, should be 1, 2 or 3'</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: inputsets should be in a list'</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">In</span><span class="p">)):</span>
+                <span class="n">S</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">SatLins</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">(</span><span class="n">In</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">lp_solver</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">pool</span><span class="o">.</span><span class="n">Pool</span><span class="p">):</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">S1</span> <span class="o">+</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">SatLins</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">,</span> <span class="nb">zip</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="p">[</span><span class="n">lp_solver</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">In</span><span class="p">)))</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">S1</span><span class="p">)):</span>
+                <span class="n">S</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">S1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">ipyparallel</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">DirectView</span><span class="p">):</span>
+            <span class="c1"># S1 = pool.map(SatLins.reachExactSingleInput, zip(In, [lp_solver]*len(In)))</span>
+            <span class="c1"># print('S1 = {}'.format(S1))</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: ipyparallel option is under testing...'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown/unsupport pool type'</span><span class="p">)</span>    
+        <span class="k">return</span> <span class="n">S</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

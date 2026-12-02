@@ -1,0 +1,477 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.util.vnnlib &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.util.vnnlib</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.util.vnnlib</h1><div class="highlight"><pre>
+<span></span><span class="sd">'''</span>
+<span class="sd">Code from https://github.com/stanleybak/nnenum</span>
+
+<span class="sd">vnnlib simple utilities</span>
+
+<span class="sd">Stanley Bak</span>
+<span class="sd">June 2021</span>
+<span class="sd">'''</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">onnxruntime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ort</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">onnx</span>
+
+<div class="viewcode-block" id="read_statements">
+<a class="viewcode-back" href="../../../api/StarV.util.vnnlib.html#StarV.util.vnnlib.read_statements">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_statements</span><span class="p">(</span><span class="n">vnnlib_filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''process vnnlib and return a list of strings (statements)</span>
+
+<span class="sd">    useful to get rid of comments and blank lines and combine multi-line statements</span>
+<span class="sd">    '''</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">vnnlib_filename</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+    <span class="c1"># combine lines if case a single command spans multiple lines</span>
+    <span class="n">open_parentheses</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">statements</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">current_statement</span> <span class="o">=</span> <span class="s1">''</span>
+    
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="n">comment_index</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">';'</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">comment_index</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="p">[:</span><span class="n">comment_index</span><span class="p">]</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">continue</span>
+
+        <span class="n">new_open</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'('</span><span class="p">)</span>
+        <span class="n">new_close</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">')'</span><span class="p">)</span>
+
+        <span class="n">open_parentheses</span> <span class="o">+=</span> <span class="n">new_open</span> <span class="o">-</span> <span class="n">new_close</span>
+
+        <span class="k">assert</span> <span class="n">open_parentheses</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"mismatched parenthesis in vnnlib file"</span>
+
+        <span class="c1"># add space</span>
+        <span class="n">current_statement</span> <span class="o">+=</span> <span class="s1">' '</span> <span class="k">if</span> <span class="n">current_statement</span> <span class="k">else</span> <span class="s1">''</span>
+        <span class="n">current_statement</span> <span class="o">+=</span> <span class="n">line</span>
+
+        <span class="k">if</span> <span class="n">open_parentheses</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">statements</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_statement</span><span class="p">)</span>
+            <span class="n">current_statement</span> <span class="o">=</span> <span class="s1">''</span>
+
+    <span class="k">if</span> <span class="n">current_statement</span><span class="p">:</span>
+        <span class="n">statements</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_statement</span><span class="p">)</span>
+
+    <span class="c1"># remove repeated whitespace characters</span>
+    <span class="n">statements</span> <span class="o">=</span> <span class="p">[</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">statements</span><span class="p">]</span>
+
+    <span class="c1"># remove space after '('</span>
+    <span class="n">statements</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'( '</span><span class="p">,</span> <span class="s1">'('</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">statements</span><span class="p">]</span>
+
+    <span class="c1"># remove space after ')'</span>
+    <span class="n">statements</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">') '</span><span class="p">,</span> <span class="s1">')'</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">statements</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">statements</span></div>
+
+
+<div class="viewcode-block" id="update_rv_tuple">
+<a class="viewcode-back" href="../../../api/StarV.util.vnnlib.html#StarV.util.vnnlib.update_rv_tuple">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_rv_tuple</span><span class="p">(</span><span class="n">rv_tuple</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">num_inputs</span><span class="p">,</span> <span class="n">num_outputs</span><span class="p">):</span>
+    <span class="s1">'update tuple from rv in read_vnnlib_simple, with the passed in constraint "(op first second)"'</span>
+    
+    <span class="k">if</span> <span class="n">first</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"X_"</span><span class="p">):</span>
+        <span class="c1"># Input constraints</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+
+        <span class="k">assert</span> <span class="ow">not</span> <span class="n">second</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"X"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">second</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">),</span> \
+                                     <span class="sa">f</span><span class="s2">"input constraints must be box (</span><span class="si">{</span><span class="n">op</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">second</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="n">num_inputs</span>
+
+        <span class="n">limits</span> <span class="o">=</span> <span class="n">rv_tuple</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">index</span><span class="p">]</span>
+        
+        <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"&lt;="</span><span class="p">:</span>
+            <span class="n">limits</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">second</span><span class="p">),</span> <span class="n">limits</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">limits</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">second</span><span class="p">),</span> <span class="n">limits</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="k">assert</span> <span class="n">limits</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">limits</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2"> range is empty: </span><span class="si">{</span><span class="n">limits</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># output constraint</span>
+        <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"&gt;="</span><span class="p">:</span>
+            <span class="c1"># swap order if op is &gt;=</span>
+            <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">second</span><span class="p">,</span> <span class="n">first</span>
+
+        <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">num_outputs</span>
+        <span class="n">rhs</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># assume op is &lt;=</span>
+        <span class="k">if</span> <span class="n">first</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Y_"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">second</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Y_"</span><span class="p">):</span>
+            <span class="n">index1</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+            <span class="n">index2</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">second</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+
+            <span class="n">row</span><span class="p">[</span><span class="n">index1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">row</span><span class="p">[</span><span class="n">index2</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">first</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Y_"</span><span class="p">):</span>
+            <span class="n">index1</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+            <span class="n">row</span><span class="p">[</span><span class="n">index1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">rhs</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">second</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="n">second</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Y_"</span><span class="p">)</span>
+            <span class="n">index2</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">second</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+            <span class="n">row</span><span class="p">[</span><span class="n">index2</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+            <span class="n">rhs</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
+
+        <span class="n">mat</span><span class="p">,</span> <span class="n">rhs_list</span> <span class="o">=</span> <span class="n">rv_tuple</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">rv_tuple</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="n">rhs_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rhs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="make_input_box_dict">
+<a class="viewcode-back" href="../../../api/StarV.util.vnnlib.html#StarV.util.vnnlib.make_input_box_dict">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_input_box_dict</span><span class="p">(</span><span class="n">num_inputs</span><span class="p">):</span>
+    <span class="s1">'make a dict for the input box'</span>
+
+    <span class="n">rv</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_inputs</span><span class="p">)}</span>
+
+    <span class="k">return</span> <span class="n">rv</span></div>
+
+
+<div class="viewcode-block" id="get_io_nodes">
+<a class="viewcode-back" href="../../../api/StarV.util.vnnlib.html#StarV.util.vnnlib.get_io_nodes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_io_nodes</span><span class="p">(</span><span class="n">onnx_model</span><span class="p">):</span>
+    <span class="s1">'returns 3 -tuple: input node, output nodes, input dtype'</span>
+
+    <span class="n">sess</span> <span class="o">=</span> <span class="n">ort</span><span class="o">.</span><span class="n">InferenceSession</span><span class="p">(</span><span class="n">onnx_model</span><span class="o">.</span><span class="n">SerializeToString</span><span class="p">())</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">sess</span><span class="o">.</span><span class="n">get_inputs</span><span class="p">()]</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"expected single onnx network input, got: </span><span class="si">{</span><span class="n">inputs</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">input_name</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">outputs</span> <span class="o">=</span> <span class="p">[</span><span class="n">o</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">sess</span><span class="o">.</span><span class="n">get_outputs</span><span class="p">()]</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"expected single onnx network output, got: </span><span class="si">{</span><span class="n">outputs</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">output_name</span> <span class="o">=</span> <span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">g</span> <span class="o">=</span> <span class="n">onnx_model</span><span class="o">.</span><span class="n">graph</span>
+    <span class="n">inp</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">input</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">input_name</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">output</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">output_name</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">input_type</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">input</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">tensor_type</span><span class="o">.</span><span class="n">elem_type</span>
+
+    <span class="k">assert</span> <span class="n">input_type</span> <span class="ow">in</span> <span class="p">[</span><span class="n">onnx</span><span class="o">.</span><span class="n">TensorProto</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">,</span> <span class="n">onnx</span><span class="o">.</span><span class="n">TensorProto</span><span class="o">.</span><span class="n">DOUBLE</span><span class="p">]</span>
+
+    <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="k">if</span> <span class="n">input_type</span> <span class="o">==</span> <span class="n">onnx</span><span class="o">.</span><span class="n">TensorProto</span><span class="o">.</span><span class="n">FLOAT</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span>
+
+    <span class="k">return</span> <span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="n">dtype</span></div>
+
+
+<div class="viewcode-block" id="get_num_inputs_outputs">
+<a class="viewcode-back" href="../../../api/StarV.util.vnnlib.html#StarV.util.vnnlib.get_num_inputs_outputs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_num_inputs_outputs</span><span class="p">(</span><span class="n">onnx_filename</span><span class="p">):</span>
+    <span class="s1">'get num inputs, num outputs, and input dtype of an onnx file'</span>
+
+    <span class="n">onnx_model</span> <span class="o">=</span> <span class="n">onnx</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">onnx_filename</span><span class="p">)</span>
+    <span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="n">inp_dtype</span> <span class="o">=</span> <span class="n">get_io_nodes</span><span class="p">(</span><span class="n">onnx_model</span><span class="p">)</span>
+    
+    <span class="n">inp_shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">dim_value</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">dim_value</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">inp</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">tensor_type</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+    <span class="n">out_shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">dim_value</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">dim_value</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">tensor_type</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+
+    <span class="n">num_inputs</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">num_outputs</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">inp_shape</span><span class="p">:</span>
+        <span class="n">num_inputs</span> <span class="o">*=</span> <span class="n">n</span>
+
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">out_shape</span><span class="p">:</span>
+        <span class="n">num_outputs</span> <span class="o">*=</span> <span class="n">n</span>
+
+    <span class="k">return</span> <span class="n">num_inputs</span><span class="p">,</span> <span class="n">num_outputs</span><span class="p">,</span> <span class="n">inp_dtype</span></div>
+
+
+<div class="viewcode-block" id="read_vnnlib_simple">
+<a class="viewcode-back" href="../../../api/StarV.util.vnnlib.html#StarV.util.vnnlib.read_vnnlib_simple">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_vnnlib_simple</span><span class="p">(</span><span class="n">vnnlib_filename</span><span class="p">,</span> <span class="n">num_inputs</span><span class="p">,</span> <span class="n">num_outputs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''process in a vnnlib file. You can get num_inputs and num_outputs using get_num_inputs_outputs().</span>
+
+<span class="sd">    this is not a general parser, and assumes files are provided in a 'nice' format. Only a single disjunction</span>
+<span class="sd">    is allowed</span>
+
+<span class="sd">    output a list containing 2-tuples:</span>
+<span class="sd">        1. input ranges (box), list of pairs for each input variable</span>
+<span class="sd">        2. specification, provided as a list of pairs (mat, rhs), as in: mat * y &lt;= rhs, where y is the output. </span>
+<span class="sd">                          Each element in the list is a term in a disjunction for the specification.</span>
+<span class="sd">    '''</span>
+
+    <span class="c1"># example: "(declare-const X_0 Real)"</span>
+    <span class="n">regex_declare</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\(declare-const (X|Y)_(\S+) Real\)$"</span><span class="p">)</span>
+
+    <span class="c1"># comparison sub-expression</span>
+    <span class="c1"># example: "(&lt;= Y_0 Y_1)" or "(&lt;= Y_0 10.5)"</span>
+    <span class="n">comparison_str</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"\((&lt;=|&gt;=) (\S+) (\S+)\)"</span>
+
+    <span class="c1"># example: "(and (&lt;= Y_0 Y_2)(&lt;= Y_1 Y_2))"</span>
+    <span class="n">dnf_clause_str</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"\(and ("</span> <span class="o">+</span> <span class="n">comparison_str</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">")+\)"</span>
+    
+    <span class="c1"># example: "(assert (&lt;= Y_0 Y_1))"</span>
+    <span class="n">regex_simple_assert</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\(assert "</span> <span class="o">+</span> <span class="n">comparison_str</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">"\)$"</span><span class="p">)</span>
+
+    <span class="c1"># disjunctive-normal-form</span>
+    <span class="c1"># (assert (or (and (&lt;= Y_3 Y_0)(&lt;= Y_3 Y_1)(&lt;= Y_3 Y_2))(and (&lt;= Y_4 Y_0)(&lt;= Y_4 Y_1)(&lt;= Y_4 Y_2))))</span>
+    <span class="n">regex_dnf</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\(assert \(or ("</span> <span class="o">+</span> <span class="n">dnf_clause_str</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">")+\)\)$"</span><span class="p">)</span>
+
+    <span class="n">rv</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># list of 3-tuples, (box-dict, mat, rhs)</span>
+    <span class="n">rv</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">make_input_box_dict</span><span class="p">(</span><span class="n">num_inputs</span><span class="p">),</span> <span class="p">[],</span> <span class="p">[]))</span>
+    
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">read_statements</span><span class="p">(</span><span class="n">vnnlib_filename</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="c1">#print(f"Line: {line}")</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">regex_declare</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+
+        <span class="n">groups</span> <span class="o">=</span> <span class="n">regex_simple_assert</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">groups</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="mi">3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"groups was </span><span class="si">{</span><span class="n">groups</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">op</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">groups</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+            <span class="k">for</span> <span class="n">rv_tuple</span> <span class="ow">in</span> <span class="n">rv</span><span class="p">:</span>
+                <span class="n">update_rv_tuple</span><span class="p">(</span><span class="n">rv_tuple</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">num_inputs</span><span class="p">,</span> <span class="n">num_outputs</span><span class="p">)</span>
+                
+            <span class="k">continue</span>
+
+        <span class="c1">################</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="n">regex_dnf</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">groups</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"failed parsing line: </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span>
+        
+        <span class="n">tokens</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"("</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">")"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="n">tokens</span> <span class="o">=</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="c1"># skip 'assert' and 'or'</span>
+
+        <span class="n">conjuncts</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"and"</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
+
+        <span class="n">old_rv</span> <span class="o">=</span> <span class="n">rv</span>
+        <span class="n">rv</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">rv_tuple</span> <span class="ow">in</span> <span class="n">old_rv</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">conjuncts</span><span class="p">:</span>
+                <span class="n">rv_tuple_copy</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">rv_tuple</span><span class="p">)</span>
+                <span class="n">rv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rv_tuple_copy</span><span class="p">)</span>
+                
+                <span class="n">c_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+
+                <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">c_tokens</span><span class="p">)</span> <span class="o">//</span> <span class="mi">3</span>
+
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+                    <span class="n">op</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">c_tokens</span><span class="p">[</span><span class="mi">3</span><span class="o">*</span><span class="n">i</span><span class="p">:</span><span class="mi">3</span><span class="o">*</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)]</span>
+
+                    <span class="n">update_rv_tuple</span><span class="p">(</span><span class="n">rv_tuple_copy</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">num_inputs</span><span class="p">,</span> <span class="n">num_outputs</span><span class="p">)</span>
+
+    <span class="c1"># merge elements of rv with the same input spec</span>
+    <span class="n">merged_rv</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">rv_tuple</span> <span class="ow">in</span> <span class="n">rv</span><span class="p">:</span>
+        <span class="n">boxdict</span> <span class="o">=</span> <span class="n">rv_tuple</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">matrhs</span> <span class="o">=</span> <span class="p">(</span><span class="n">rv_tuple</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">rv_tuple</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+
+        <span class="n">key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">boxdict</span><span class="p">)</span> <span class="c1"># merge based on string representation of input box... accurate enough for now</span>
+
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">merged_rv</span><span class="p">:</span>
+            <span class="n">merged_rv</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">matrhs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">merged_rv</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">boxdict</span><span class="p">,</span> <span class="p">[</span><span class="n">matrhs</span><span class="p">])</span>
+
+    <span class="c1"># finalize objects (convert dicts to lists and lists to np.array)</span>
+    <span class="n">final_rv</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">rv_tuple</span> <span class="ow">in</span> <span class="n">merged_rv</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">box_dict</span> <span class="o">=</span> <span class="n">rv_tuple</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        
+        <span class="n">box</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_inputs</span><span class="p">):</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">box_dict</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
+
+            <span class="k">assert</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"input X_</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2"> was unbounded: </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">box</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+            
+        <span class="n">spec_list</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">matrhs</span> <span class="ow">in</span> <span class="n">rv_tuple</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">matrhs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">matrhs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">spec_list</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">mat</span><span class="p">,</span> <span class="n">rhs</span><span class="p">))</span>
+
+        <span class="n">final_rv</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">box</span><span class="p">,</span> <span class="n">spec_list</span><span class="p">))</span>
+
+    <span class="c1">#for i, (box, spec_list) in enumerate(final_rv):</span>
+    <span class="c1">#    print(f"-----\n{i+1}. {box}\nspec:{spec_list}")</span>
+        
+    <span class="k">return</span> <span class="n">final_rv</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

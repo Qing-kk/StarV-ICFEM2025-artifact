@@ -1,0 +1,378 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.util.load_piecewise module &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="StarV.util.minimax_tilting_sampler module" href="StarV.util.minimax_tilting_sampler.html" />
+    <link rel="prev" title="StarV.util.load_fairness module" href="StarV.util.load_fairness.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="StarV.html">StarV package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="StarV.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API reference</a></li>
+          <li class="breadcrumb-item"><a href="StarV.html">StarV package</a></li>
+          <li class="breadcrumb-item"><a href="StarV.util.html">StarV.util package</a></li>
+      <li class="breadcrumb-item active">StarV.util.load_piecewise module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/StarV.util.load_piecewise.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-StarV.util.load_piecewise">
+<span id="starv-util-load-piecewise-module"></span><h1>StarV.util.load_piecewise module<a class="headerlink" href="#module-StarV.util.load_piecewise" title="Link to this heading"></a></h1>
+<p>load module (ReLU, LeakyReLU, SatLin, SatLins networks) for testing/evaluation,
+including tiny network, 2017 IEEE TNNLS paper, ACASXU networks, HCAS networks, etc.
+Yuntao Li, 2/6/2024</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_tiny_network_ReLU">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_tiny_network_ReLU</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_tiny_network_ReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_tiny_network_ReLU" title="Link to this definition"></a></dt>
+<dd><p>Load a tiny 2-inputs 2-output network as a running example</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_2017_IEEE_TNNLS_ReLU">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_2017_IEEE_TNNLS_ReLU</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_2017_IEEE_TNNLS_ReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_ReLU" title="Link to this definition"></a></dt>
+<dd><p>Load network from the IEEE TNNLS 2017 paper
+refs: <a class="reference external" href="https://arxiv.org/abs/1712.08163">https://arxiv.org/abs/1712.08163</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_ACASXU_ReLU">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_ACASXU_ReLU</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'relu'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_ACASXU_ReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_ACASXU_ReLU" title="Link to this definition"></a></dt>
+<dd><p>Load ACASXU networks
+:param &#64; network id:
+:type &#64; network id: x,y
+:param &#64; specification_id: 1, 2, 3, or 4</p>
+<dl class="simple">
+<dt>Return</dt><dd><p>&#64;net: network
+&#64;lb: normalized lower bound of inputs
+&#64;ub: normalized upper bound of inputs
+&#64;unsafe_mat: unsafe matrix, i.e., unsafe region of the outputs
+&#64;unsafe_vec: unsafe vector:
+<a href="#id1"><span class="problematic" id="id2">**</span></a><a href="#id3"><span class="problematic" id="id4">*</span></a>unsafe region: (unsafe_mat * y &lt;= unsafe_vec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_HCAS_ReLU">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_HCAS_ReLU</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prev_acv</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_HCAS_ReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_HCAS_ReLU" title="Link to this definition"></a></dt>
+<dd><p>Load HCAS networks
+:param &#64; network id:
+:type &#64; network id: prev_acv, tau
+:param &#64; specification_id: 2, 3, or 4</p>
+<dl class="simple">
+<dt>Return</dt><dd><p>&#64;net: network
+&#64;lb: normalized lower bound of inputs
+&#64;ub: normalized upper bound of inputs
+&#64;unsafe_mat: unsafe matrix, i.e., unsafe region of the outputs
+&#64;unsafe_vec: unsafe vector:
+<a href="#id5"><span class="problematic" id="id6">**</span></a><a href="#id7"><span class="problematic" id="id8">*</span></a>unsafe region: (unsafe_mat * y &lt;= unsafe_vec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_tiny_network_LeakyReLU">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_tiny_network_LeakyReLU</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_tiny_network_LeakyReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_tiny_network_LeakyReLU" title="Link to this definition"></a></dt>
+<dd><p>Load a tiny 2-inputs 2-output network as a running example</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_2017_IEEE_TNNLS_LeakyReLU">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_2017_IEEE_TNNLS_LeakyReLU</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_2017_IEEE_TNNLS_LeakyReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_LeakyReLU" title="Link to this definition"></a></dt>
+<dd><p>Load network from the IEEE TNNLS 2017 paper
+refs: <a class="reference external" href="https://arxiv.org/abs/1712.08163">https://arxiv.org/abs/1712.08163</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_ACASXU_LeakyReLU">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_ACASXU_LeakyReLU</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'relu'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_ACASXU_LeakyReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_ACASXU_LeakyReLU" title="Link to this definition"></a></dt>
+<dd><p>Load ACASXU networks
+:param &#64; network id:
+:type &#64; network id: x,y
+:param &#64; specification_id: 1, 2, 3, or 4</p>
+<dl class="simple">
+<dt>Return</dt><dd><p>&#64;net: network
+&#64;lb: normalized lower bound of inputs
+&#64;ub: normalized upper bound of inputs
+&#64;unsafe_mat: unsafe matrix, i.e., unsafe region of the outputs
+&#64;unsafe_vec: unsafe vector:
+<a href="#id9"><span class="problematic" id="id10">**</span></a><a href="#id11"><span class="problematic" id="id12">*</span></a>unsafe region: (unsafe_mat * y &lt;= unsafe_vec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_HCAS_LeakyReLU">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_HCAS_LeakyReLU</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prev_acv</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_HCAS_LeakyReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_HCAS_LeakyReLU" title="Link to this definition"></a></dt>
+<dd><p>Load HCAS networks
+:param &#64; network id:
+:type &#64; network id: prev_acv, tau
+:param &#64; specification_id: 2, 3, or 4</p>
+<dl class="simple">
+<dt>Return</dt><dd><p>&#64;net: network
+&#64;lb: normalized lower bound of inputs
+&#64;ub: normalized upper bound of inputs
+&#64;unsafe_mat: unsafe matrix, i.e., unsafe region of the outputs
+&#64;unsafe_vec: unsafe vector:
+<a href="#id13"><span class="problematic" id="id14">**</span></a><a href="#id15"><span class="problematic" id="id16">*</span></a>unsafe region: (unsafe_mat * y &lt;= unsafe_vec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_tiny_network_SatLin">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_tiny_network_SatLin</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_tiny_network_SatLin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_tiny_network_SatLin" title="Link to this definition"></a></dt>
+<dd><p>Load a tiny 2-inputs 2-output network as a running example</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_2017_IEEE_TNNLS_SatLin">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_2017_IEEE_TNNLS_SatLin</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_2017_IEEE_TNNLS_SatLin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_SatLin" title="Link to this definition"></a></dt>
+<dd><p>Load network from the IEEE TNNLS 2017 paper
+refs: <a class="reference external" href="https://arxiv.org/abs/1712.08163">https://arxiv.org/abs/1712.08163</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_ACASXU_SatLin">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_ACASXU_SatLin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_ACASXU_SatLin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_ACASXU_SatLin" title="Link to this definition"></a></dt>
+<dd><p>Load ACASXU networks
+:param &#64; network id:
+:type &#64; network id: x,y
+:param &#64; specification_id: 1, 2, 3, or 4</p>
+<dl class="simple">
+<dt>Return</dt><dd><p>&#64;net: network
+&#64;lb: normalized lower bound of inputs
+&#64;ub: normalized upper bound of inputs
+&#64;unsafe_mat: unsafe matrix, i.e., unsafe region of the outputs
+&#64;unsafe_vec: unsafe vector:
+<a href="#id17"><span class="problematic" id="id18">**</span></a><a href="#id19"><span class="problematic" id="id20">*</span></a>unsafe region: (unsafe_mat * y &lt;= unsafe_vec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_HCAS_SatLin">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_HCAS_SatLin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prev_acv</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_HCAS_SatLin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_HCAS_SatLin" title="Link to this definition"></a></dt>
+<dd><p>Load HCAS networks
+:param &#64; network id:
+:type &#64; network id: prev_acv, tau
+:param &#64; specification_id: 2, 3, or 4</p>
+<dl class="simple">
+<dt>Return</dt><dd><p>&#64;net: network
+&#64;lb: normalized lower bound of inputs
+&#64;ub: normalized upper bound of inputs
+&#64;unsafe_mat: unsafe matrix, i.e., unsafe region of the outputs
+&#64;unsafe_vec: unsafe vector:
+<a href="#id21"><span class="problematic" id="id22">**</span></a><a href="#id23"><span class="problematic" id="id24">*</span></a>unsafe region: (unsafe_mat * y &lt;= unsafe_vec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_tiny_network_SatLins">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_tiny_network_SatLins</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_tiny_network_SatLins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_tiny_network_SatLins" title="Link to this definition"></a></dt>
+<dd><p>Load a tiny 2-inputs 2-output network as a running example</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_2017_IEEE_TNNLS_SatLins">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_2017_IEEE_TNNLS_SatLins</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_2017_IEEE_TNNLS_SatLins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_SatLins" title="Link to this definition"></a></dt>
+<dd><p>Load network from the IEEE TNNLS 2017 paper
+refs: <a class="reference external" href="https://arxiv.org/abs/1712.08163">https://arxiv.org/abs/1712.08163</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_ACASXU_SatLins">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_ACASXU_SatLins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_ACASXU_SatLins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_ACASXU_SatLins" title="Link to this definition"></a></dt>
+<dd><p>Load ACASXU networks
+:param &#64; network id:
+:type &#64; network id: x,y
+:param &#64; specification_id: 1, 2, 3, or 4</p>
+<dl class="simple">
+<dt>Return</dt><dd><p>&#64;net: network
+&#64;lb: normalized lower bound of inputs
+&#64;ub: normalized upper bound of inputs
+&#64;unsafe_mat: unsafe matrix, i.e., unsafe region of the outputs
+&#64;unsafe_vec: unsafe vector:
+<a href="#id25"><span class="problematic" id="id26">**</span></a><a href="#id27"><span class="problematic" id="id28">*</span></a>unsafe region: (unsafe_mat * y &lt;= unsafe_vec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="StarV.util.load_piecewise.load_HCAS_SatLins">
+<span class="sig-prename descclassname"><span class="pre">StarV.util.load_piecewise.</span></span><span class="sig-name descname"><span class="pre">load_HCAS_SatLins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prev_acv</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/util/load_piecewise.html#load_HCAS_SatLins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.util.load_piecewise.load_HCAS_SatLins" title="Link to this definition"></a></dt>
+<dd><p>Load HCAS networks
+:param &#64; network id:
+:type &#64; network id: prev_acv, tau
+:param &#64; specification_id: 2, 3, or 4</p>
+<dl class="simple">
+<dt>Return</dt><dd><p>&#64;net: network
+&#64;lb: normalized lower bound of inputs
+&#64;ub: normalized upper bound of inputs
+&#64;unsafe_mat: unsafe matrix, i.e., unsafe region of the outputs
+&#64;unsafe_vec: unsafe vector:
+<a href="#id29"><span class="problematic" id="id30">**</span></a><a href="#id31"><span class="problematic" id="id32">*</span></a>unsafe region: (unsafe_mat * y &lt;= unsafe_vec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="StarV.util.load_fairness.html" class="btn btn-neutral float-left" title="StarV.util.load_fairness module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="StarV.util.minimax_tilting_sampler.html" class="btn btn-neutral float-right" title="StarV.util.minimax_tilting_sampler module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

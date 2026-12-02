@@ -1,0 +1,424 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.layer.RecurrentLayer &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.layer.RecurrentLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.layer.RecurrentLayer</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">RecurrentLayer layer class</span>
+<span class="sd">Bryan Duong, 12/09/2024</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.probstar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProbStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.ReLULayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReLULayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.LeakyReLULayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">LeakyReLULayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.SatLinLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">SatLinLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.SatLinsLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">SatLinsLayer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.layer.FullyConnectedLayer</span><span class="w"> </span><span class="kn">import</span> <span class="n">fullyConnectedLayer</span>
+
+
+<div class="viewcode-block" id="RecurrentLayer">
+<a class="viewcode-back" href="../../../api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RecurrentLayer</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">Whh</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">bh</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">Whx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">Woh</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">bo</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">fh</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ReLU"</span><span class="p">,</span>
+        <span class="n">fo</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"purelin"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialize the RecurrentLayer object.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            Whh: Weight matrix for hidden state to hidden state connections.</span>
+<span class="sd">            bh: Bias vector for hidden state.</span>
+<span class="sd">            Whx: Weight matrix for input to hidden state connections.</span>
+<span class="sd">            Woh: Weight matrix for hidden state to output connections.</span>
+<span class="sd">            bo: Bias vector for output.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            None</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Whh</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s2">"Weight matrix should be a numpy array"</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bh</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s2">"Bias vector should be a numpy array"</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Whx</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s2">"Weight matrix should be a numpy array"</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Woh</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s2">"Weight matrix should be a numpy array"</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bo</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="s2">"Bias vector should be a numpy array"</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">Whh</span> <span class="o">=</span> <span class="n">Whh</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bh</span> <span class="o">=</span> <span class="n">bh</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Whx</span> <span class="o">=</span> <span class="n">Whx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Woh</span> <span class="o">=</span> <span class="n">Woh</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bo</span> <span class="o">=</span> <span class="n">bo</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">in_dim</span> <span class="o">=</span> <span class="n">Whx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_dim</span> <span class="o">=</span> <span class="n">Whh</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">out_dim</span> <span class="o">=</span> <span class="n">Woh</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">fh</span> <span class="o">==</span> <span class="s2">"ReLU"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fh</span> <span class="o">=</span> <span class="n">ReLULayer</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fh</span> <span class="o">==</span> <span class="s2">"LeakyReLU"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fh</span> <span class="o">=</span> <span class="n">LeakyReLULayer</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fh</span> <span class="o">==</span> <span class="s2">"SatLin"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fh</span> <span class="o">=</span> <span class="n">SatLinLayer</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fh</span> <span class="o">==</span> <span class="s2">"Satlins"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fh</span> <span class="o">=</span> <span class="n">SatLinsLayer</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fh</span> <span class="o">==</span> <span class="s2">"fullyConnected"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fh</span> <span class="o">=</span> <span class="n">fullyConnectedLayer</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fh</span> <span class="o">=</span> <span class="s2">"purelin"</span>
+
+        <span class="k">if</span> <span class="n">fo</span> <span class="o">==</span> <span class="s2">"ReLU"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">=</span> <span class="n">ReLULayer</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fo</span> <span class="o">==</span> <span class="s2">"LeakyReLU"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">=</span> <span class="n">LeakyReLULayer</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fo</span> <span class="o">==</span> <span class="s2">"SatLin"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">=</span> <span class="n">SatLinLayer</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fo</span> <span class="o">==</span> <span class="s2">"Satlins"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">=</span> <span class="n">SatLinsLayer</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fo</span> <span class="o">==</span> <span class="s2">"fullyConnected"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">=</span> <span class="n">fullyConnectedLayer</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">=</span> <span class="s2">"purelin"</span>
+
+<div class="viewcode-block" id="RecurrentLayer.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.evaluate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Evaluates the RecurrentLayer model for a given input and number of steps.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            x: The input Probstar.</span>
+<span class="sd">            step (int): The number of steps to evaluate.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list: The list of outputs for each step.</span>
+<span class="sd">        """</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_dim</span><span class="p">)</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
+<span class="w">            </span><span class="sd">"""</span>
+<span class="sd">            h = Whh @ h + Whx @ x + bh</span>
+<span class="sd">            x = Woh @ h + bo</span>
+<span class="sd">            """</span>
+
+            <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Whh</span> <span class="o">@</span> <span class="n">h</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">Whx</span> <span class="o">@</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bh</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fh</span> <span class="o">!=</span> <span class="s2">"purelin"</span><span class="p">:</span>
+                <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fh</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+            <span class="n">o</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Woh</span> <span class="o">@</span> <span class="n">h</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bo</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">!=</span> <span class="s2">"purelin"</span><span class="p">:</span>
+                <span class="n">o</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fo</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+            <span class="n">output</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output</span></div>
+
+
+<div class="viewcode-block" id="RecurrentLayer.rand">
+<a class="viewcode-back" href="../../../api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.rand">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rand</span><span class="p">(</span><span class="n">in_dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">out_dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"RecurrentLayer"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Generate a random RecurrentLayer model.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            in_dim (int): The input dimension.</span>
+<span class="sd">            out_dim (int): The output dimension.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            RecurrentLayer: The random RecurrentLayer model.</span>
+<span class="sd">        """</span>
+        <span class="n">Whh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">out_dim</span><span class="p">)</span>
+        <span class="n">bh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">)</span>
+        <span class="n">Whx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">in_dim</span><span class="p">)</span>
+        <span class="n">Woh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">,</span> <span class="n">out_dim</span><span class="p">)</span>
+        <span class="n">bo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">out_dim</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">RecurrentLayer</span><span class="p">(</span><span class="n">Whh</span><span class="p">,</span> <span class="n">bh</span><span class="p">,</span> <span class="n">Whx</span><span class="p">,</span> <span class="n">Woh</span><span class="p">,</span> <span class="n">bo</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RecurrentLayer.exactReach">
+<a class="viewcode-back" href="../../../api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.exactReach">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">exactReach</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_set</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="s2">"ReLU"</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s2">"gurobi"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Reachability analysis of RecurrentLayer model using exact method</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            input_set (list): The list of input sets.</span>
+<span class="sd">            lp_solver (str): The linear programming solver to use.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list: The list of reachable set.</span>
+<span class="sd">        """</span>
+        <span class="n">hidden_set</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">output_set</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="nb">input</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">input_set</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">hidden</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Whx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bh</span><span class="p">)</span>
+                <span class="n">hidden_set_current</span> <span class="o">=</span> <span class="n">ReLULayer</span><span class="o">.</span><span class="n">reach</span><span class="p">([</span><span class="n">hidden</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"exact"</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">hidden_set_current</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">hidden_input</span> <span class="ow">in</span> <span class="n">hidden_set_previous</span><span class="p">:</span>
+                    <span class="n">hj_affn</span> <span class="o">=</span> <span class="n">hidden_input</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Whh</span><span class="p">)</span>
+                    <span class="n">xi_affn</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Whx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bh</span><span class="p">)</span>
+                    <span class="n">hj_xi</span> <span class="o">=</span> <span class="n">hj_affn</span><span class="o">.</span><span class="n">minKowskiSum</span><span class="p">(</span><span class="n">xi_affn</span><span class="p">)</span>
+
+                    <span class="c1"># if self.fh == "ReLU":</span>
+                    <span class="c1">#     hj_reach = ReLULayer.reach([hj_xi], method="exact", lp_solver=lp_solver)</span>
+                    <span class="c1"># elif self.fh == "LeakyReLU":</span>
+                    <span class="c1">#     hj_reach = LeakyReLULayer.reach([hj_xi], method="exact", lp_solver=lp_solver)</span>
+                    <span class="c1"># elif self.fh == "SatLin":</span>
+                    <span class="c1">#     hj_reach = SatLinLayer.reach([hj_xi], method="exact", lp_solver=lp_solver)</span>
+                    <span class="c1"># elif self.fh == "Satlins":</span>
+                    <span class="c1">#     hj_reach = SatLinsLayer.reach([hj_xi], method="exact", lp_solver=lp_solver)</span>
+                    <span class="c1"># elif self.fh == "fullyConnected":</span>
+                    <span class="c1">#     hj_reach = fullyConnectedLayer.reach([hj_xi], method="exact", lp_solver=lp_solver)</span>
+
+                    <span class="n">hj_reach</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fh</span><span class="o">.</span><span class="n">reach</span><span class="p">([</span><span class="n">hj_xi</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"exact"</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+
+                    <span class="n">hidden_set_current</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">hj_reach</span><span class="p">)</span>
+
+            <span class="n">hidden_set</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hidden_set_current</span><span class="p">)</span>
+            <span class="n">hidden_set_previous</span> <span class="o">=</span> <span class="n">hidden_set_current</span>
+
+        <span class="n">output_set</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">hidden_set</span><span class="p">))]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">hidden_set</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">hidden</span> <span class="ow">in</span> <span class="n">step</span><span class="p">:</span>
+                <span class="n">o</span> <span class="o">=</span> <span class="n">hidden</span><span class="o">.</span><span class="n">affineMap</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Woh</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bo</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">==</span> <span class="s2">"ReLU"</span><span class="p">:</span>
+                    <span class="n">output_set</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">ReLULayer</span><span class="o">.</span><span class="n">reach</span><span class="p">([</span><span class="n">o</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"exact"</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">))</span>
+                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">fo</span> <span class="o">==</span> <span class="s2">"purelin"</span><span class="p">:</span>
+                    <span class="n">output_set</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">output_set</span><span class="p">,</span> <span class="n">hidden_set</span></div>
+
+
+<div class="viewcode-block" id="RecurrentLayer.combineInput">
+<a class="viewcode-back" href="../../../api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.combineInput">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">combineInput</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_set</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProbStar</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span></div>
+
+
+<div class="viewcode-block" id="RecurrentLayer.reach">
+<a class="viewcode-back" href="../../../api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.reach">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reach</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">input_set</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"exact"</span><span class="p">,</span>
+        <span class="n">func</span><span class="o">=</span><span class="s2">"ReLU"</span><span class="p">,</span>
+        <span class="n">lp_solver</span><span class="o">=</span><span class="s2">"gurobi"</span><span class="p">,</span>
+        <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Reachability analysis of RecurrentLayer</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            input_set (list): The list of input sets.</span>
+<span class="sd">            method (str): The reachability analysis method to use. Default is "exact".</span>
+<span class="sd">            lp_solver (str): The linear programming solver to use. Default is "gurobi".</span>
+<span class="sd">            pool (multiprocessing.Pool): The multiprocessing pool to use. Default is None.</span>
+<span class="sd">            RF (float): The relaxation factor. Default is 0.0.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list: The list of reachable sets.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"exact"</span><span class="p">:</span>
+            <span class="n">output_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">exactReach</span><span class="p">(</span><span class="n">input_set</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"relax"</span><span class="p">:</span>
+            <span class="n">output_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reachRelax</span><span class="p">(</span><span class="n">input_set</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid reachability analysis method: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">method</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">output_set</span></div>
+
+
+<div class="viewcode-block" id="RecurrentLayer.reachRelax">
+<a class="viewcode-back" href="../../../api/StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer.reachRelax">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachRelax</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_set</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s2">"gurobi"</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

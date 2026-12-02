@@ -1,0 +1,1263 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.fun.poslin &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../../../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">StarV.fun.poslin</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for StarV.fun.poslin</h1><div class="highlight"><pre>
+<span></span><span class="c1">#########################################################################</span>
+<span class="c1">##   This file is part of the StarV Tool                               ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##   Copyright (c) 2025, V2A2                                          ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     See CONTRIBUTORS for all author contacts and affiliations.      ##</span>
+<span class="c1">##     Main Developers:                                                ##</span>
+<span class="c1">##          Hoang Dung Tran (dtran30@unl.edu), UNL                     ##</span>
+<span class="c1">##          Sung Woo Choi (schoi9@unl.edu), UNL                        ##</span>
+<span class="c1">##          Yuntao Li (yli120@unl.edu), UNL                            ##</span>
+<span class="c1">##          Qing Liu (qliu15@unl.edu), UNL                             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">##     This program is licensed under the BSD 3-Clause License,        ##</span>
+<span class="c1">##        contained in the LICENCE file in this directory.             ##</span>
+<span class="c1">##                                                                     ##</span>
+<span class="c1">#########################################################################</span>
+<span class="sd">"""</span>
+<span class="sd">PosLin Class</span>
+<span class="sd">Dung Tran, 8/29/2022</span>
+<span class="sd">Update: 12/20/2024 (Sung Woo Choi, merging)</span>
+
+<span class="sd">"""</span>
+
+<span class="c1"># !/usr/bin/python3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.probstar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProbStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.star</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.imagestar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparsestar</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseStar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparseimagestar</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparseimagestar2dcoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseImageStar2DCOO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">StarV.set.sparseimagestar2dcsr</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseImageStar2DCSR</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ipyparallel</span>
+
+
+<div class="viewcode-block" id="PosLin">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PosLin</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    PosLin Class for qualitative and quantitative reachability</span>
+<span class="sd">    Author: Dung Tran</span>
+<span class="sd">    Date: 8/29/2022</span>
+
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="PosLin.evaluate">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.evaluate">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Evaluate method</span>
+<span class="sd">        Args: @x = np.array()</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            0, if x &lt; 0</span>
+<span class="sd">            x, if x &gt;= 0</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="PosLin.multiStepReach">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.multiStepReach">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">multiStepReach</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        multiStepReach method, compute reachable set for a multiple steps</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            @I: a single input set (i.e. ProbStar, Star, ImageStar, SparseStar, SparseImageStar)</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">ProbStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">Star</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">or</span> \
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">ImageStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">SparseImageStar</span><span class="p">),</span> \
+        <span class="s1">'error: input set is not supported, type of input is </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">I</span><span class="p">))</span>
+
+        <span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">estimateRanges</span><span class="p">()</span></div>
+
+        
+
+<div class="viewcode-block" id="PosLin.stepReach">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.stepReach">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stepReach</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        stepReach method, compute reachable set for a single step</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            @I: single star set input</span>
+<span class="sd">            @index: index of current x[index] of current step</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            @S: star output set</span>
+<span class="sd">        """</span>
+
+        <span class="n">len_args</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">len_args</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>  <span class="c1"># 2 arguments</span>
+            <span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        <span class="k">elif</span> <span class="n">len_args</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>  <span class="c1"># 3 arguments</span>
+            <span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">            Invalid number of input arguments, should be 2 or 3'</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">ProbStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">Star</span><span class="p">),</span> \
+        <span class="s1">'error: input is not a Star or ProbStar, type of input is </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">I</span><span class="p">))</span>
+
+        <span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">estimateRange</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">xmin</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">xmax</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">resetRow</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">xmax</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getMax</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">xmax</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">resetRow</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">xmin</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getMin</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">xmin</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+                    <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">dim</span><span class="p">,)</span>
+                    <span class="n">C</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+                    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+                    <span class="n">S1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+                    <span class="n">S2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+                    <span class="n">S1</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>  <span class="c1"># x &lt;= 0</span>
+                    <span class="n">S1</span><span class="o">.</span><span class="n">resetRow</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+                    <span class="n">S2</span><span class="o">.</span><span class="n">addConstraint</span><span class="p">(</span><span class="o">-</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>  <span class="c1"># x &gt;= 0</span>
+                    <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+                    <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+                    <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+<div class="viewcode-block" id="PosLin.stepReachMultiInputs">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.stepReachMultiInputs">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stepReachMultiInputs</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        stepReach with multiple inputs</span>
+<span class="sd">        Args:</span>
+<span class="sd">            @I: a list of input set</span>
+<span class="sd">            @lp_solver: lp_solver</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            @S: a list of output set</span>
+
+<span class="sd">        Author: Dung Tran, Date: 8/30/2022</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: </span><span class="se">\</span>
+<span class="s1">            Invalid number of input arguments, should be 2 or 3 '</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: input is not a list, </span><span class="se">\</span>
+<span class="s1">        type of input is </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">I</span><span class="p">))</span>
+
+        <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="p">)):</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">stepReach</span><span class="p">(</span><span class="n">I</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+<div class="viewcode-block" id="PosLin.reachExactSingleInput">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.reachExactSingleInput">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachExactSingleInput</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Exact reachability using stepReach</span>
+<span class="sd">        Args:</span>
+<span class="sd">            @I: a single input set</span>
+<span class="sd">            @lp_solver: lp_solver</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            @S: output set</span>
+
+<span class="sd">        Author: Dung Tran, Date: 8/30/2022</span>
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">):</span>  <span class="c1"># when this method is called in parallel</span>
+            <span class="n">args1</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">args1</span> <span class="o">=</span> <span class="n">args</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">In</span> <span class="o">=</span> <span class="n">args1</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">]</span> <span class="o">=</span> <span class="n">args1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: Invalid </span><span class="se">\</span>
+<span class="s1">            number of input arguments, should be 1 or 2'</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">ProbStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">Star</span><span class="p">),</span> \
+        <span class="s1">'error: input is not a Star or ProbStar, type of input is </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">In</span><span class="p">))</span>
+
+        <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">S1</span> <span class="o">=</span> <span class="p">[</span><span class="n">In</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">dim</span><span class="p">):</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">stepReachMultiInputs</span><span class="p">(</span><span class="n">S1</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+
+        <span class="n">S</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+<div class="viewcode-block" id="PosLin.reachExactMultiInputs">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.reachExactMultiInputs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachExactMultiInputs</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Exact reachability with multiple inputs</span>
+<span class="sd">        Work with bread-first-search verification</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            @I: a single input set</span>
+<span class="sd">            @lp_solver: lp_solver ('gurobi' or 'glpk' or 'linprog')</span>
+<span class="sd">            @pool: pool for parallel computation</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            @S: output set</span>
+
+<span class="sd">        Author: Dung Tran, Date: 8/30/2022</span>
+<span class="sd">        """</span>
+        <span class="n">lp_solver_default</span> <span class="o">=</span> <span class="s1">'gurobi'</span>
+        
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">In</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">lp_solver</span> <span class="o">=</span> <span class="n">lp_solver_default</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="p">[</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">,</span> <span class="n">pool</span><span class="p">]</span> <span class="o">=</span> <span class="n">args</span>
+       
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: Invalid </span><span class="se">\</span>
+<span class="s1">            number of input arguments, should be 1, 2 or 3'</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="s1">'error: input sets should be in a list'</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">In</span><span class="p">)):</span>
+                <span class="n">S</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">PosLin</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">(</span><span class="n">In</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">lp_solver</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">pool</span><span class="o">.</span><span class="n">Pool</span><span class="p">):</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">S1</span> <span class="o">=</span> <span class="n">S1</span> <span class="o">+</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">PosLin</span><span class="o">.</span><span class="n">reachExactSingleInput</span><span class="p">,</span> <span class="nb">zip</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="p">[</span><span class="n">lp_solver</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">In</span><span class="p">)))</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">S1</span><span class="p">)):</span>
+                <span class="n">S</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">S1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">ipyparallel</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">DirectView</span><span class="p">):</span>
+            <span class="c1"># S1 = pool.map(PosLin.reachExactSingleInput, zip(In, [lp_solver]*len(In)))</span>
+            <span class="c1"># print('S1 = {}'.format(S1))</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: ipyparallel option is under testing...'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'error: unknown/unsupport pool type'</span><span class="p">)</span>    
+        <span class="k">return</span> <span class="n">S</span></div>
+
+
+    
+<div class="viewcode-block" id="PosLin.relax_by_area">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.relax_by_area">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">relax_by_area</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+
+        <span class="c1"># if RF == 0.0:</span>
+        <span class="c1">#     if show:</span>
+        <span class="c1">#         print('No relaxation by triangular area applied due to RF = {}'.format(RF))</span>
+        <span class="c1">#     return l, u</span>
+        
+        <span class="c1"># else if RF == 0.0:</span>
+        <span class="c1">#     if show:</span>
+        <span class="c1">#         print('Applying full relaxation (RF = {})'.format(RF))</span>
+
+        <span class="n">mapL</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">mapM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">n1</span> <span class="o">=</span> <span class="nb">round</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">RF</span><span class="p">)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">mapM</span><span class="p">))</span> <span class="c1">#number of LP need to solve</span>
+        
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Applying relaxation by triangular area with RF = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">RF</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> neurons with (ub &lt;= 0) case are found by bound estimation'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mapL</span><span class="p">)))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'(1 - </span><span class="si">{}</span><span class="s1">) x </span><span class="si">{}</span><span class="s1"> = </span><span class="si">{}</span><span class="s1"> neurons with (l &lt; 0) &amp; (u &gt; 0) case are found by LP solver'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">RF</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">mapM</span><span class="p">),</span> <span class="n">n1</span><span class="p">))</span>
+        
+        <span class="n">areas</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">mapM</span><span class="p">]</span> <span class="o">*</span> <span class="n">l</span><span class="p">[</span><span class="n">mapM</span><span class="p">])</span>
+        <span class="n">midx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">areas</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="c1">#sort in descending order</span>
+
+        <span class="n">mapO</span> <span class="o">=</span> <span class="n">mapM</span><span class="p">[</span><span class="n">midx</span><span class="p">[:</span><span class="n">n1</span><span class="p">]]</span> <span class="c1"># neurons with LP optimized ranges</span>
+        <span class="n">mapN</span> <span class="o">=</span> <span class="n">mapM</span><span class="p">[</span><span class="n">midx</span><span class="p">[</span><span class="n">n1</span><span class="p">:]]</span> <span class="c1"># neurons estimation ranges</span>
+
+        <span class="n">lN</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">mapN</span><span class="p">]</span>
+        <span class="n">uN</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">mapN</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Optimize upper bounds of </span><span class="si">{}</span><span class="s1"> neurons'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mapO</span><span class="p">)))</span>
+        <span class="n">xmax</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getMaxs</span><span class="p">(</span><span class="n">mapO</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+        
+        <span class="n">map_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">xmax</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">mapOL</span> <span class="o">=</span> <span class="n">mapO</span><span class="p">[</span><span class="n">map_</span><span class="p">]</span>
+
+        <span class="c1"># case ub &lt;= 0</span>
+        <span class="n">mapL</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">mapL</span><span class="p">,</span> <span class="n">mapOL</span><span class="p">])</span>
+        <span class="n">In</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">resetRows</span><span class="p">(</span><span class="n">mapL</span><span class="p">)</span> <span class="c1"># reset to zero at the neuron having ub &lt;= 0</span>
+        
+        <span class="c1"># case lb &lt; 0 &amp; ub &gt; 0</span>
+        <span class="n">map1_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">xmax</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">mapO</span><span class="p">[</span><span class="n">map1_</span><span class="p">]</span> <span class="c1"># all indexes having ub &gt; 0</span>
+
+        <span class="n">xmax1</span> <span class="o">=</span> <span class="n">xmax</span><span class="p">[</span><span class="n">map1_</span><span class="p">]</span> <span class="c1"># upper bound of all neurons having ub &gt; 0</span>
+
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Optimize lower bounds of </span><span class="si">{}</span><span class="s1"> neurons'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mapO</span><span class="p">)))</span>
+        <span class="n">xmin</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getMins</span><span class="p">(</span><span class="n">map1</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+
+        <span class="n">map2_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">xmin</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">map2</span> <span class="o">=</span> <span class="n">map1</span><span class="p">[</span><span class="n">map2_</span><span class="p">]</span>
+                    
+        <span class="n">lO</span> <span class="o">=</span> <span class="n">xmin</span><span class="p">[</span><span class="n">map2_</span><span class="p">]</span>
+        <span class="n">uO</span> <span class="o">=</span> <span class="n">xmax1</span><span class="p">[</span><span class="n">map2_</span><span class="p">]</span>
+
+        <span class="n">MAP</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">mapN</span><span class="p">,</span> <span class="n">map2</span><span class="p">])</span>
+        <span class="n">lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">lN</span><span class="p">,</span> <span class="n">lO</span><span class="p">])</span>
+        <span class="n">ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">uN</span><span class="p">,</span> <span class="n">uO</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">In</span><span class="p">,</span> <span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">,</span> <span class="n">MAP</span></div>
+
+
+    <span class="c1"># def estimate_approx(I, l, u, lp_solver='gurobi', show=False):</span>
+
+<div class="viewcode-block" id="PosLin.approx">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.approx">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">approx</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Internediate reachable set has </span><span class="si">{}</span><span class="s1"> neurons'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)))</span>
+
+        <span class="n">map1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Ranges of </span><span class="si">{}</span><span class="s1"> neurons with (ub &lt;= 0) are found by estimation initially'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">)))</span>
+
+        <span class="n">map2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Ranges of </span><span class="si">{}</span><span class="s1"> neurons with (lb &lt; 0) and (ub &gt; 0) are found by LP solver'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">map2</span><span class="p">)))</span>
+
+        <span class="n">xmax</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getMaxs</span><span class="p">(</span><span class="n">map2</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+        <span class="n">map3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">xmax</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="c1"># if show:</span>
+        <span class="c1">#     print('Ranges of {} neurons with (ub &lt;= 0) are found by LP solver'.format(len(map3)))</span>
+
+        <span class="n">map4</span> <span class="o">=</span> <span class="n">map2</span><span class="p">[</span><span class="n">map3</span><span class="p">]</span>
+        <span class="n">map11</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">map1</span><span class="p">,</span> <span class="n">map4</span><span class="p">])</span>
+
+        <span class="n">In</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">resetRows</span><span class="p">(</span><span class="n">map11</span><span class="p">)</span>
+ 
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'(</span><span class="si">{}</span><span class="s1"> + </span><span class="si">{}</span><span class="s1"> = </span><span class="si">{}</span><span class="s1">) / </span><span class="si">{}</span><span class="s1"> neurons have ub &lt; = 0'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">map1</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">map3</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">map11</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)))</span>
+
+        <span class="c1"># find all indexes that have (l &lt; 0) and (u &gt; 0), then,</span>
+        <span class="c1"># apply the over-approximation rule for ReLU</span>
+
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Finding all neurons with (lb &lt; 0) and (ub &gt; 0)'</span><span class="p">)</span>
+ 
+        <span class="n">map5</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">xmax</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">map6</span> <span class="o">=</span> <span class="n">map2</span><span class="p">[</span><span class="n">map5</span><span class="p">]</span> <span class="c1"># all indexes having ub &gt; 0</span>
+        <span class="n">xmax1</span> <span class="o">=</span> <span class="n">xmax</span><span class="p">[</span><span class="n">map5</span><span class="p">]</span> <span class="c1"># upper bound of all neurons having ub &gt; 0</span>
+
+        <span class="n">xmin</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getMins</span><span class="p">(</span><span class="n">map6</span><span class="p">,</span> <span class="n">lp_solver</span><span class="p">)</span>
+        <span class="n">map7</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">xmin</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">map8</span> <span class="o">=</span> <span class="n">map6</span><span class="p">[</span><span class="n">map7</span><span class="p">]</span>
+
+        <span class="n">lb</span> <span class="o">=</span> <span class="n">xmin</span><span class="p">[</span><span class="n">map7</span><span class="p">]</span>
+        <span class="n">ub</span> <span class="o">=</span> <span class="n">xmax1</span><span class="p">[</span><span class="n">map7</span><span class="p">]</span>
+
+        <span class="c1"># return PosLin.addConstraints(I=I, map=map8, l=lb, u=ub)</span>
+        <span class="k">return</span> <span class="n">In</span><span class="p">,</span> <span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">,</span> <span class="n">map8</span></div>
+
+
+        
+<div class="viewcode-block" id="PosLin.addConstraints">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">addConstraints</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+
+        <span class="n">N</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">dim</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span> <span class="c1"># number of neurons invovled</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">dtype</span>
+
+        <span class="n">V1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">)</span>
+        <span class="n">V1</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">V2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+            <span class="n">V2</span><span class="p">[</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">new_V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">nVars</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">C0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="n">m</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">m</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">d</span>
+
+        <span class="c1"># case 1: y[index] &gt;= 0</span>
+        <span class="n">C1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+        <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+        <span class="c1"># case 2: y[index] &gt;= x[index]</span>
+        <span class="n">C2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="o">-</span><span class="n">V2</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">m</span><span class="p">]])</span>
+        <span class="n">d2</span> <span class="o">=</span> <span class="o">-</span><span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> 
+
+        <span class="c1"># case 3: y[index] &lt;= (u / (u - l)) * (x - l)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">u</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">l</span>
+
+        <span class="n">C3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([(</span><span class="o">-</span><span class="n">a</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">V2</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">m</span><span class="p">]])</span>
+        <span class="n">d3</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span>
+
+        <span class="n">new_C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">C0</span><span class="p">,</span> <span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">,</span> <span class="n">C3</span><span class="p">])</span>
+        <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+
+        <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+        <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">Star</span><span class="p">(</span><span class="n">new_V</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="PosLin.addConstraints_sparse">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints_sparse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">addConstraints_sparse</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">dim</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span> <span class="c1"># number of neurons invovled</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">dtype</span>
+
+        <span class="n">A1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">A1</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">A2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+            <span class="n">A2</span><span class="p">[</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">A1</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">A1</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">A2</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">A1</span><span class="p">,</span> <span class="n">A2</span><span class="p">))</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">nVars</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_array</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">nZVars</span><span class="p">))</span>
+
+        <span class="n">C0</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_array</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">m</span><span class="p">))))</span> 
+        <span class="n">d0</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">d</span>
+
+        <span class="c1"># case 1: y[index] &gt;= 0</span>
+        <span class="c1"># C1 = sp.hstack((Z, sp.csc_matrix((m, n)), -np.identity(m, dtype=dtype)))</span>
+        <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">sp</span><span class="o">.</span><span class="n">csc_array</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="n">I</span><span class="o">.</span><span class="n">nZVars</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)))</span>
+        <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+        <span class="c1"># case 2: y[index] &gt;= x[index]</span>
+        <span class="n">C2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="nb">map</span><span class="p">),</span> <span class="o">-</span><span class="n">A2</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]))</span>
+        <span class="n">d2</span> <span class="o">=</span> <span class="o">-</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="c1"># case 3: y[index] &lt;= (u / (u - l)) * (x - l)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">u</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">l</span>
+
+        <span class="n">C3</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="o">-</span><span class="n">a</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">I</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="nb">map</span><span class="p">),</span> <span class="n">A2</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]))</span>
+        <span class="n">d3</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">b</span>
+
+        <span class="n">new_A</span> <span class="o">=</span> <span class="n">A</span>
+        <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">C0</span><span class="p">,</span> <span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">,</span> <span class="n">C3</span><span class="p">])</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+
+        <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+        <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+        <span class="n">new_pred_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">pred_depth</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)))</span>
+
+        <span class="k">return</span> <span class="n">SparseStar</span><span class="p">(</span><span class="n">new_A</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">,</span> <span class="n">new_pred_depth</span><span class="p">)</span></div>
+
+    
+
+<div class="viewcode-block" id="PosLin.addConstraints_sparseimagestar">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints_sparseimagestar">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">addConstraints_sparseimagestar</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+
+        <span class="n">N</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">num_pixel</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">num_channel</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">num_pred</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">dtype</span>
+
+        <span class="n">h_map</span><span class="p">,</span> <span class="n">w_map</span><span class="p">,</span> <span class="n">c_map</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">index_to3D</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+        
+        <span class="n">new_c</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">)</span>
+        <span class="n">Ic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+            <span class="n">Ic</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">[</span><span class="n">h_map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">w_map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">c_map</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
+            <span class="n">new_c</span><span class="p">[</span><span class="n">h_map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">w_map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">c_map</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">new_V</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">resetRows_hwc</span><span class="p">(</span><span class="n">h_map</span><span class="p">,</span> <span class="n">w_map</span><span class="p">,</span> <span class="n">c_map</span><span class="p">)</span>
+        <span class="n">new_V</span><span class="o">.</span><span class="n">num_pred</span> <span class="o">+=</span> <span class="n">m</span>
+        <span class="n">n_</span> <span class="o">=</span> <span class="n">n</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+            <span class="n">im3d</span> <span class="o">=</span> <span class="n">SparseImage3D</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n_</span><span class="p">)</span>
+
+            <span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">h_map</span><span class="p">[</span><span class="n">i</span><span class="p">]])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ushort</span><span class="p">)</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">w_map</span><span class="p">[</span><span class="n">i</span><span class="p">]])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ushort</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+            <span class="n">im2d</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">im3d</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">im2d</span><span class="p">,</span> <span class="n">c_map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">n_</span><span class="p">)</span>
+            <span class="n">new_V</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">im3d</span><span class="p">)</span>
+            <span class="n">n_</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="c1"># E = sp.eye(m, dtype=dtype)</span>
+        <span class="n">V1</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">getRows_2D</span><span class="p">(</span><span class="nb">map</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+
+        <span class="c1"># case 1: y[index] &gt;= 0</span>
+        <span class="n">C1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span><span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">),</span> <span class="o">-</span><span class="n">E</span><span class="p">])</span>
+        <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+        <span class="c1"># case 2: y[index] &gt;= x[index]</span>
+        <span class="n">C2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">E</span><span class="p">])</span>
+        <span class="n">d2</span> <span class="o">=</span> <span class="o">-</span><span class="n">Ic</span>
+
+        <span class="c1"># case 3: y[index] &lt;= (u / (u - l)) * (x - l)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">u</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">l</span>
+
+        <span class="c1"># C3 = sp.hstack([(-a[:, None] * V1), E])</span>
+        <span class="n">C3</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V1</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]),</span> <span class="n">E</span><span class="p">])</span>
+        <span class="n">d3</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">Ic</span> <span class="o">-</span> <span class="n">b</span>
+
+        <span class="k">if</span> <span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">C0</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">m</span><span class="p">))))</span> 
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">d</span>
+
+            <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">C0</span><span class="p">,</span> <span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">,</span> <span class="n">C3</span><span class="p">])</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+            <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">,</span> <span class="n">C3</span><span class="p">])</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+            <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+
+        <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+        <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+
+        <span class="k">return</span> <span class="n">SparseImageStar</span><span class="p">(</span><span class="n">new_c</span><span class="p">,</span> <span class="n">new_V</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">)</span></div>
+
+    
+    <span class="c1"># def addConstraints_sparseimagestar_by_dense(I, map, l, u):</span>
+
+    <span class="c1">#     N = I.num_pixel</span>
+    <span class="c1">#     m = len(map) </span>
+    <span class="c1">#     n = I.num_pred</span>
+    <span class="c1">#     dtype = I.V.dtype</span>
+        
+    <span class="c1">#     Ic = I.c.reshape(-1)</span>
+    <span class="c1">#     new_c = Ic.copy() #copy.deepcopy(Ic)</span>
+    <span class="c1">#     new_c[map] = 0</span>
+    <span class="c1">#     new_c.reshape(I.height, I.weight, I.num_channel)</span>
+
+    <span class="c1">#     VD = I.V.to_dense()</span>
+    <span class="c1">#     V1 = VD.reshape(N, n ).copy #copy.deepcopy(VD).reshape(N, n)</span>
+
+    <span class="c1">#     V2 = np.zeros([N, m], dtype=dtype)</span>
+    <span class="c1">#     for i in range(m):</span>
+    <span class="c1">#         V2[map[i], i] = 1</span>
+    <span class="c1">#     new_V = np.hstack([V1, V2])</span>
+
+    <span class="c1">#     C0 = sp.hstack((I.C, sp.csc_matrix((I.C.shape[0], m)))) </span>
+    <span class="c1">#     d0 = I.d</span>
+
+    <span class="c1">#     # case 1: y[index] &gt;= 0</span>
+    <span class="c1">#     C1 = sp.hstack([sp.csc_matrix((m, n)), -np.identity(m, dtype=dtype)])</span>
+    <span class="c1">#     d1 = np.zeros(m, dtype=dtype)</span>
+
+    <span class="c1">#     # case 2: y[index] &gt;= x[index]</span>
+    <span class="c1">#     C2 = sp.hstack([VD[map, :], -V2[map, :]])</span>
+    <span class="c1">#     d2 = -Ic[map].reshape(-1)</span>
+
+    <span class="c1">#     # case 3: y[index] &lt;= (u / (u - l)) * (x - l)</span>
+    <span class="c1">#     a = u / (u - l)</span>
+    <span class="c1">#     b = a * l</span>
+
+    <span class="c1">#     # C3 = sp.hstack([(-a[:, None] * VD[map, :]), V2[map, :]])</span>
+    <span class="c1">#     C3 = sp.hstack([(-a[:, None] * VD[map, :]), V2[map, :]])</span>
+    <span class="c1">#     d3 = a * Ic[map] - b</span>
+
+    <span class="c1">#     new_C = sp.vstack([C0, C1, C2, C3]).tocsc()</span>
+    <span class="c1">#     new_d = np.hstack([d0, d1, d2, d3])</span>
+
+    <span class="c1">#     new_pred_lb = np.hstack([I.pred_lb, np.zeros(m, dtype=dtype)])</span>
+    <span class="c1">#     new_pred_ub = np.hstack([I.pred_ub, u])</span>
+
+    <span class="c1">#     return SparseImageStar(new_c, new_V, new_C, new_d, new_pred_lb, new_pred_ub)</span>
+    
+<div class="viewcode-block" id="PosLin.addConstraints_sparseimagestar2d_coo">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints_sparseimagestar2d_coo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">addConstraints_sparseimagestar2d_coo</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+        <span class="nb">map</span> <span class="o">=</span> <span class="nb">map</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+        <span class="n">N</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">num_pred</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">dtype</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">)</span>
+            <span class="n">V1</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">V2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="c1"># V2[map, np.arange(m, dtype=np.int32)] = 1</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+                <span class="n">V2</span><span class="p">[</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">new_V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+
+            <span class="c1"># case 1: y[map] &gt;= 0</span>
+            <span class="c1"># case 2: y[map] &gt;= x[map]</span>
+            <span class="c1"># case 3: y[map] &lt;= (u / (u - l)) * (x - l)</span>
+            <span class="n">Ic</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="o">-</span><span class="n">Ic</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">u</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">l</span>
+
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span>
+            <span class="n">V3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">a</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">Ic</span> <span class="o">-</span> <span class="n">b</span>
+
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">(</span><span class="n">V1</span><span class="p">)</span>
+            <span class="n">V3</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">(</span><span class="n">V3</span><span class="p">)</span>
+
+            <span class="n">eye_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">eye_col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span>
+            <span class="n">eye_row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">eye_data</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="o">-</span><span class="n">eye_data</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">eye_data</span><span class="p">])</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">eye_row</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="n">m</span><span class="p">,</span> <span class="n">eye_row</span> <span class="o">+</span> <span class="n">m</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">eye_row</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">m</span><span class="p">])</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">eye_col</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">eye_col</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">eye_col</span><span class="p">])</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="n">m</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
+                <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">indices</span><span class="p">])</span>
+                <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">+</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span><span class="p">])</span>
+                <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_C</span> <span class="o">=</span> <span class="n">C</span>
+                <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+
+            <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+            <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+            <span class="n">out_shape</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">SparseImageStar2DCOO</span><span class="p">(</span><span class="n">new_V</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">,</span> <span class="n">out_shape</span><span class="p">,</span> <span class="n">copy_</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+        
+            <span class="n">Ic</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span>
+            <span class="n">new_c</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">)</span>
+            <span class="n">new_c</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">V</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">resetRows_V</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+
+            <span class="n">V</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+            <span class="n">V</span><span class="o">.</span><span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="nb">map</span><span class="p">])</span>
+            <span class="n">V</span><span class="o">.</span><span class="n">col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">+</span><span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+            <span class="n">V</span><span class="o">.</span><span class="n">_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="n">m</span><span class="p">)</span>
+            <span class="n">new_V</span> <span class="o">=</span> <span class="n">V</span>
+
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">getRows</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+            <span class="n">eye_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">eye_col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span>
+            <span class="n">eye_row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+            <span class="c1"># case 1: y[map] &gt;= 0</span>
+            <span class="c1"># case 2: y[map] &gt;= x[map]</span>
+            <span class="c1"># case 3: y[map] &lt;= (u / (u - l)) * (x - l)</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="o">-</span><span class="n">Ic</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">u</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">l</span>
+            <span class="n">V3</span> <span class="o">=</span> <span class="n">V1</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span> <span class="c1"># returns csr format</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">Ic</span> <span class="o">-</span> <span class="n">b</span>
+
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">eye_data</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="o">-</span><span class="n">eye_data</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">eye_data</span><span class="p">])</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">eye_row</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="n">m</span><span class="p">,</span> <span class="n">eye_row</span> <span class="o">+</span> <span class="n">m</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">eye_row</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">m</span><span class="p">])</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">eye_col</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">eye_col</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">eye_col</span><span class="p">])</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="n">m</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
+                <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">indices</span><span class="p">])</span>
+                <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">+</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span><span class="p">])</span>
+                <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_C</span> <span class="o">=</span> <span class="n">C</span>
+                <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+
+            <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+            <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+            <span class="n">out_shape</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">SparseImageStar2DCOO</span><span class="p">(</span><span class="n">new_c</span><span class="p">,</span> <span class="n">new_V</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">,</span> <span class="n">out_shape</span><span class="p">,</span> <span class="n">copy_</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+    
+    <span class="c1"># def addConstraints_sparseimagestar2d_coo(I, map, l, u):</span>
+
+    <span class="c1">#     N = I.V.shape[0]</span>
+    <span class="c1">#     m = len(map)</span>
+    <span class="c1">#     n = I.num_pred</span>
+    <span class="c1">#     dtype = l.dtype</span>
+        
+    <span class="c1">#     Ic = I.c[map]</span>
+    <span class="c1">#     new_c = copy.deepcopy(I.c)</span>
+    <span class="c1">#     new_c[map] = 0</span>
+    <span class="c1">#     V1 = I.resetRows_V(map)</span>
+    <span class="c1">#     V2 = np.zeros([N, m])</span>
+    <span class="c1">#     for i in range(m):</span>
+    <span class="c1">#         V2[map[i], i] = 1</span>
+    <span class="c1">#     new_V = sp.hstack([V1, V2])</span>
+
+    <span class="c1">#     E = sp.eye(m, dtype=dtype)</span>
+    <span class="c1">#     V3 = I.getRows(map)</span>
+
+    <span class="c1">#     # case 1: y[index] &gt;= 0</span>
+    <span class="c1">#     C1 = sp.hstack([sp.csr_matrix((m, n),dtype=dtype), -E])</span>
+    <span class="c1">#     d1 = np.zeros(m)</span>
+
+    <span class="c1">#     # case 2: y[index] &gt;= x[index]</span>
+    <span class="c1">#     C2 = sp.hstack([V3, -E])</span>
+    <span class="c1">#     d2 = -Ic</span>
+
+    <span class="c1">#     # case 3: y[index] &lt;= (u / (u - l)) * (x - l)</span>
+    <span class="c1">#     a = u / (u - l)</span>
+    <span class="c1">#     b = a * l</span>
+
+    <span class="c1">#     # C3 = sp.hstack([(-a[:, None] * V1), E])</span>
+    <span class="c1">#     C3 = sp.hstack([V3.multiply(-a[:, None]), E])</span>
+    <span class="c1">#     d3 = a * Ic - b</span>
+
+    <span class="c1">#     if I.C.nnz &gt; 0:</span>
+    <span class="c1">#         C0 = sp.hstack((I.C, sp.csr_matrix((I.C.shape[0], m)))) </span>
+    <span class="c1">#         d0 = I.d</span>
+
+    <span class="c1">#         new_C = sp.vstack([C0, C1, C2, C3]).tocsr()</span>
+    <span class="c1">#         new_d = np.hstack([d0, d1, d2, d3])</span>
+    <span class="c1">#     else:</span>
+    <span class="c1">#         new_C = sp.vstack([C1, C2, C3]).tocsr()</span>
+    <span class="c1">#         new_d = np.hstack([d1, d2, d3])</span>
+
+    <span class="c1">#     new_pred_lb = np.hstack([I.pred_lb, np.zeros(m)])</span>
+    <span class="c1">#     new_pred_ub = np.hstack([I.pred_ub, u])</span>
+
+    <span class="c1">#     return SparseImageStar2DCOO(new_c, new_V, new_C, new_d, new_pred_lb, new_pred_ub, I.shape)</span>
+    
+
+<div class="viewcode-block" id="PosLin.addConstraints_sparseimagestar2d_csr">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.addConstraints_sparseimagestar2d_csr">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">addConstraints_sparseimagestar2d_csr</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+        <span class="nb">map</span> <span class="o">=</span> <span class="nb">map</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+        <span class="n">N</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">num_pred</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">dtype</span>
+        
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">)</span>
+            <span class="n">V1</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">V2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="c1"># V2[map, np.arange(m, dtype=np.int32)] = 1</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+                <span class="n">V2</span><span class="p">[</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">new_V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">])</span>
+
+            <span class="c1"># case 1: y[map] &gt;= 0</span>
+            <span class="c1"># case 2: y[map] &gt;= x[map]</span>
+            <span class="c1"># case 3: y[map] &lt;= (u / (u - l)) * (x - l)</span>
+            <span class="n">Ic</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="o">-</span><span class="n">Ic</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">u</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">l</span>
+
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span>
+            <span class="n">V3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">V1</span><span class="p">,</span> <span class="o">-</span><span class="n">a</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">Ic</span> <span class="o">-</span> <span class="n">b</span>
+
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">(</span><span class="n">V1</span><span class="p">)</span>
+            <span class="n">V3</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">(</span><span class="n">V3</span><span class="p">)</span>
+
+            <span class="n">eye_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">eye_col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span>
+            <span class="n">eye_row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">eye_data</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="o">-</span><span class="n">eye_data</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">eye_data</span><span class="p">])</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">eye_row</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="n">m</span><span class="p">,</span> <span class="n">eye_row</span> <span class="o">+</span> <span class="n">m</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">eye_row</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">m</span><span class="p">])</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">eye_col</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">eye_col</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">eye_col</span><span class="p">])</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="n">m</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
+                <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">indices</span><span class="p">])</span>
+                <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">+</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span><span class="p">])</span>
+                <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_C</span> <span class="o">=</span> <span class="n">C</span>
+                <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+
+            <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+            <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+            <span class="n">out_shape</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">SparseImageStar2DCSR</span><span class="p">(</span><span class="n">new_V</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">,</span> <span class="n">out_shape</span><span class="p">,</span> <span class="n">copy_</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">Ic</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span>
+            <span class="n">new_c</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">c</span><span class="p">)</span>
+            <span class="n">new_c</span><span class="p">[</span><span class="nb">map</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">V</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">resetRows_V</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span><span class="o">.</span><span class="n">tocoo</span><span class="p">(</span><span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+            <span class="n">V</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+            <span class="n">V</span><span class="o">.</span><span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="nb">map</span><span class="p">])</span>
+            <span class="n">V</span><span class="o">.</span><span class="n">col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">V</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">+</span><span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+            <span class="n">V</span><span class="o">.</span><span class="n">_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="n">m</span><span class="p">)</span>
+            <span class="n">new_V</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">tocsr</span><span class="p">(</span><span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+            <span class="n">V1</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+            <span class="n">eye_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">eye_col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span>
+            <span class="n">eye_row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+            <span class="c1"># case 1: y[map] &gt;= 0</span>
+            <span class="c1"># case 2: y[map] &gt;= x[map]</span>
+            <span class="c1"># case 3: y[map] &lt;= (u / (u - l)) * (x - l)</span>
+            <span class="n">d1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="o">-</span><span class="n">Ic</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">u</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">l</span>
+            <span class="n">V3</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+            <span class="n">d3</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">Ic</span> <span class="o">-</span> <span class="n">b</span>
+
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="o">-</span><span class="n">eye_data</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="o">-</span><span class="n">eye_data</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">eye_data</span><span class="p">])</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">eye_row</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="n">m</span><span class="p">,</span> <span class="n">eye_row</span> <span class="o">+</span> <span class="n">m</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">row</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">eye_row</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">m</span><span class="p">])</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">eye_col</span><span class="p">,</span> <span class="n">V1</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">eye_col</span><span class="p">,</span> <span class="n">V3</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">eye_col</span><span class="p">])</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="n">m</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
+                <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">indices</span><span class="p">])</span>
+                <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">+</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">nnz</span><span class="p">])</span>
+                <span class="n">new_C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_C</span> <span class="o">=</span> <span class="n">C</span>
+                <span class="n">new_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+
+            <span class="n">new_pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+            <span class="n">new_pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">I</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+            <span class="n">out_shape</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">SparseImageStar2DCSR</span><span class="p">(</span><span class="n">new_c</span><span class="p">,</span> <span class="n">new_V</span><span class="p">,</span> <span class="n">new_C</span><span class="p">,</span> <span class="n">new_d</span><span class="p">,</span> <span class="n">new_pred_lb</span><span class="p">,</span> <span class="n">new_pred_ub</span><span class="p">,</span> <span class="n">out_shape</span><span class="p">,</span> <span class="n">copy_</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="PosLin.stepReachApprox">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.stepReachApprox">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stepReachApprox</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Approx reachability using stepReach</span>
+<span class="sd">        Args:</span>
+<span class="sd">            @In: a single input set</span>
+<span class="sd">            @lp_solver: lp_solver</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            output set</span>
+
+<span class="sd">        Author: Sung Woo Choi, Date: 09/12/2023</span>
+<span class="sd">        """</span>
+        <span class="n">toStar</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="n">I</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">In</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Applying approximate reachability on </span><span class="se">\'</span><span class="s1">poslin</span><span class="se">\'</span><span class="s1"> or </span><span class="se">\'</span><span class="s1">relu</span><span class="se">\'</span><span class="s1"> activation function'</span><span class="p">)</span>
+
+        <span class="n">l</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">estimateRanges</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">l</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">I</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">u</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">I</span><span class="o">.</span><span class="n">resetRows</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">dim</span><span class="p">))</span>
+        
+        <span class="k">if</span> <span class="n">lp_solver</span> <span class="o">==</span> <span class="s1">'estimate'</span><span class="p">:</span>
+            <span class="c1"># approximation with estimate methods</span>
+            <span class="n">I</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="nb">map</span> <span class="o">=</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">relax_by_area</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+
+        <span class="c1"># no relaxation; get bounds using LP solver</span>
+        <span class="k">elif</span> <span class="n">RF</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span> <span class="c1"># and lp_solver != 'estimate':</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Finding lower and upper bounds of neurons with LP solver'</span><span class="p">)</span>
+            <span class="n">I</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="nb">map</span> <span class="o">=</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+
+        <span class="c1"># applying relaxation</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Estimating lower and upper bounds of neurons'</span><span class="p">)</span>
+ 
+            <span class="k">assert</span> <span class="n">RF</span> <span class="o">&gt;=</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">RF</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">,</span> \
+            <span class="s1">'error: relaxation factor should be between 0.0 and 1.0, i.e. RF in [0.0, 1.0]'</span> 
+
+            <span class="c1"># applying partial relaxation and partial LP solver</span>
+            <span class="n">I</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="nb">map</span> <span class="o">=</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">relax_by_area</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">Star</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">addConstraints</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="o">=</span><span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">)</span>
+
+        
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">ImageStar</span><span class="p">):</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">toStar</span><span class="p">(</span><span class="n">copy_</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">addConstraints</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="nb">map</span><span class="o">=</span><span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">I</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+                <span class="n">new_V</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">I</span><span class="o">.</span><span class="n">num_channel</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">nVars</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_V</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">V</span>
+            <span class="k">return</span> <span class="n">ImageStar</span><span class="p">(</span><span class="n">new_V</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">):</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">addConstraints_sparse</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="o">=</span><span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">DR</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">pred_depth</span> <span class="o">&gt;=</span> <span class="n">DR</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s1">'Applying depth reduction </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">DR</span><span class="p">))</span>
+                <span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">depthReduction</span><span class="p">(</span><span class="n">DR</span><span class="o">=</span><span class="n">DR</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">S</span>
+        
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">SparseImageStar</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">addConstraints_sparseimagestar</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="o">=</span><span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">)</span>
+        
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">SparseImageStar2DCOO</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">addConstraints_sparseimagestar2d_coo</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="o">=</span><span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">)</span>
+        
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">SparseImageStar2DCSR</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">addConstraints_sparseimagestar2d_csr</span><span class="p">(</span><span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="nb">map</span><span class="o">=</span><span class="nb">map</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">)</span>
+        
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
+                    <span class="s1">'error: approximate reachaiblity of </span><span class="se">\'</span><span class="s1">relu</span><span class="se">\'</span><span class="s1"> or </span><span class="se">\'</span><span class="s1">poslin</span><span class="se">\'</span><span class="s1"> supports Star, SparseStar'</span>
+                <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PosLin.reachApproxSingleInput">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.reachApproxSingleInput">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachApproxSingleInput</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Approx reachability using stepReach</span>
+<span class="sd">        Args:</span>
+<span class="sd">            @In: a single input set</span>
+<span class="sd">            @lp_solver: lp_solver</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            output set</span>
+
+<span class="sd">        Author: Sung Woo Choi, Date: 09/12/2023</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">Star</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">ImageStar</span><span class="p">)</span> <span class="ow">or</span> \
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseStar</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar</span><span class="p">)</span> <span class="ow">or</span> \
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar2DCOO</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">SparseImageStar2DCSR</span><span class="p">),</span> \
+            <span class="sa">f</span><span class="s2">"error: approximate reachaiblity of </span><span class="se">\'</span><span class="s2">relu</span><span class="se">\'</span><span class="s2"> or </span><span class="se">\'</span><span class="s2">poslin</span><span class="se">\'</span><span class="s2"> supports Star, ImageStar, SparseStar, SparseImageStar but received In=</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">In</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+
+        <span class="k">return</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">stepReachApprox</span><span class="p">(</span><span class="n">In</span><span class="o">=</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">RF</span><span class="o">=</span><span class="n">RF</span><span class="p">,</span> <span class="n">DR</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span></div>
+
+
+                
+<div class="viewcode-block" id="PosLin.stepReachStarApprox">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.stepReachStarApprox">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stepReachStarApprox</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Approx reachability using stepReach</span>
+<span class="sd">        Args:</span>
+<span class="sd">            @In: a single input set</span>
+<span class="sd">            @index: index of a neuron</span>
+<span class="sd">            @lp_solver: lp_solver</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            output set</span>
+
+<span class="sd">        Author: Sung Woo Choi, Date: 09/12/2023</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">Star</span><span class="p">),</span> <span class="s1">'Input is not a Star set'</span>
+
+        <span class="n">l</span> <span class="o">=</span> <span class="n">In</span><span class="o">.</span><span class="n">getMin</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">l</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">In</span>
+        
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="n">In</span><span class="o">.</span><span class="n">getMax</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">u</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">V</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">)</span>
+                <span class="n">V</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="k">return</span> <span class="n">Star</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+            
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'Add a new predicate variables at index = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
+
+                <span class="n">n</span> <span class="o">=</span> <span class="n">In</span><span class="o">.</span><span class="n">nVars</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">dtype</span> <span class="o">=</span> <span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">dtype</span>
+
+                <span class="c1"># y[index] &gt;= 0</span>
+                <span class="n">C1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+                <span class="n">C1</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+                <span class="n">d1</span> <span class="o">=</span> <span class="mi">0</span>
+
+                <span class="c1"># y[index] &gt;= x[index]</span>
+                <span class="n">C2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                <span class="n">d2</span> <span class="o">=</span> <span class="o">-</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+                <span class="c1"># y[index] &lt;= ub * (x[index] - lb) / (ub - lb)</span>
+                <span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="n">u</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span>
+                <span class="n">C3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">a</span><span class="o">*</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">],</span> <span class="mi">1</span><span class="p">])</span>
+                <span class="n">d3</span> <span class="o">=</span> <span class="n">a</span><span class="o">*</span><span class="p">(</span><span class="n">l</span> <span class="o">-</span> <span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="c1"># for Star set as initial C and d might be []</span>
+                    <span class="n">C0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+                    <span class="n">d0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">m</span> <span class="o">=</span> <span class="n">In</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="n">C0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">In</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">m</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+                    <span class="n">d0</span> <span class="o">=</span> <span class="n">In</span><span class="o">.</span><span class="n">d</span>
+
+                <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">C0</span><span class="p">,</span> <span class="n">C1</span><span class="p">,</span> <span class="n">C2</span><span class="p">,</span> <span class="n">C3</span><span class="p">])</span>
+                <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="p">])</span>
+                <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">In</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)])</span>
+                <span class="n">V</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="n">V</span><span class="p">[</span><span class="n">index</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+                <span class="n">pred_lb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">In</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+                <span class="n">pred_ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">In</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+                <span class="k">return</span> <span class="n">Star</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">pred_lb</span><span class="p">,</span> <span class="n">pred_ub</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="PosLin.reachApprox">
+<a class="viewcode-back" href="../../../api/StarV.fun.poslin.html#StarV.fun.poslin.PosLin.reachApprox">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachApprox</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">lp_solver</span><span class="o">=</span><span class="s1">'gurobi'</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Approximate reachability for Star set</span>
+<span class="sd">        Args:</span>
+<span class="sd">            @In: a single input set</span>
+<span class="sd">            @lp_solver: lp_solver</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            output set</span>
+
+<span class="sd">        Author: Sung Woo Choi, Date: 09/12/2023</span>
+<span class="sd">        """</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">In</span><span class="p">,</span> <span class="n">Star</span><span class="p">),</span> <span class="s1">'Input is not a Star set'</span>
+
+        <span class="n">l</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">In</span><span class="o">.</span><span class="n">estimateRanges</span><span class="p">()</span>
+
+        <span class="nb">map</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">In</span><span class="o">.</span><span class="n">V</span><span class="p">)</span>
+        <span class="n">V</span><span class="p">[</span><span class="nb">map</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="n">Star</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_lb</span><span class="p">,</span> <span class="n">In</span><span class="o">.</span><span class="n">pred_ub</span><span class="p">)</span>
+
+        <span class="nb">map</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">((</span><span class="n">l</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="nb">map</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'Performing approximate PosLin operation on </span><span class="si">{}</span><span class="s1"> neuron'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">PosLin</span><span class="o">.</span><span class="n">stepReachStarApprox</span><span class="p">(</span><span class="n">In</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">lp_solver</span><span class="o">=</span><span class="n">lp_solver</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">I</span></div>
+</div>
+
+
+
+        
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

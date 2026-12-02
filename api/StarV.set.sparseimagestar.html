@@ -1,0 +1,488 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.set.sparseimagestar module &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="StarV.set.sparseimagestar2dcoo module" href="StarV.set.sparseimagestar2dcoo.html" />
+    <link rel="prev" title="StarV.set.probstar module" href="StarV.set.probstar.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="StarV.html">StarV package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="StarV.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API reference</a></li>
+          <li class="breadcrumb-item"><a href="StarV.html">StarV package</a></li>
+          <li class="breadcrumb-item"><a href="StarV.set.html">StarV.set package</a></li>
+      <li class="breadcrumb-item active">StarV.set.sparseimagestar module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/StarV.set.sparseimagestar.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-StarV.set.sparseimagestar">
+<span id="starv-set-sparseimagestar-module"></span><h1>StarV.set.sparseimagestar module<a class="headerlink" href="#module-StarV.set.sparseimagestar" title="Link to this heading"></a></h1>
+<p>Sparse Image Star Class
+Sung Woo Choi, 11/28/2023</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage3D">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.set.sparseimagestar.</span></span><span class="sig-name descname"><span class="pre">SparseImage3D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage3D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage3D" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage3D.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image2d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage3D.append"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage3D.append" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage3D.size">
+<span class="sig-name descname"><span class="pre">size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage3D.size"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage3D.size" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.set.sparseimagestar.</span></span><span class="sig-name descname"><span class="pre">SparseImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">images</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.append"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.append" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.extend">
+<span class="sig-name descname"><span class="pre">extend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">images</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.extend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.extend" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.to_dense">
+<span class="sig-name descname"><span class="pre">to_dense</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.to_dense"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.to_dense" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.nbytes">
+<span class="sig-name descname"><span class="pre">nbytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.nbytes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.nbytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.size">
+<span class="sig-name descname"><span class="pre">size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.size"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.size" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.nnz">
+<span class="sig-name descname"><span class="pre">nnz</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.nnz"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.nnz" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.density">
+<span class="sig-name descname"><span class="pre">density</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.density"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.density" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.from_numpy">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_numpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.from_numpy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.from_numpy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.from_numpy_array">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_numpy_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.from_numpy_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.from_numpy_array" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.rand">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.rand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.rand" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.to_2D">
+<span class="sig-name descname"><span class="pre">to_2D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.to_2D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.to_2D" title="Link to this definition"></a></dt>
+<dd><p>Converts V[h, w, c, n] (SparseImage) into V[h*w*c, n] (scipy.sparse.coo_matrix)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.flatten">
+<span class="sig-name descname"><span class="pre">flatten</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.flatten"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.flatten" title="Link to this definition"></a></dt>
+<dd><p>Converts V[h, w, c, n] (SparseImage) into V[h*w*c*n] numpy</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.index_to3D">
+<span class="sig-name descname"><span class="pre">index_to3D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.index_to3D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.index_to3D" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.hwc_to1D">
+<span class="sig-name descname"><span class="pre">hwc_to1D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.hwc_to1D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.hwc_to1D" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.getRow">
+<span class="sig-name descname"><span class="pre">getRow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.getRow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.getRow" title="Link to this definition"></a></dt>
+<dd><p>Gets a row elements along the predicate dimension in current SparseImage shape</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.getRows">
+<span class="sig-name descname"><span class="pre">getRows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.getRows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.getRows" title="Link to this definition"></a></dt>
+<dd><p>Gets multiple rows elements along the predicate dimension in current SparseImage shape</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.getRow_2D">
+<span class="sig-name descname"><span class="pre">getRow_2D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.getRow_2D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.getRow_2D" title="Link to this definition"></a></dt>
+<dd><p>Equivalent to getRows().to_2D() but returns matrix in shape (len(map), num_pred)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.getRows_2D">
+<span class="sig-name descname"><span class="pre">getRows_2D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.getRows_2D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.getRows_2D" title="Link to this definition"></a></dt>
+<dd><p>Equivalent to getRows().to_2D() but returns matrix in shape (len(map), num_pred)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.getRow_hwc">
+<span class="sig-name descname"><span class="pre">getRow_hwc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.getRow_hwc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.getRow_hwc" title="Link to this definition"></a></dt>
+<dd><p>Get a row elements along the predicate dimension in shape (len(map), num_pred)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.getRows_hwc">
+<span class="sig-name descname"><span class="pre">getRows_hwc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.getRows_hwc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.getRows_hwc" title="Link to this definition"></a></dt>
+<dd><p>Get multiple rows elements along the predicate dimension  in shape (len(map), num_pred)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.getRow_hwc_2D">
+<span class="sig-name descname"><span class="pre">getRow_hwc_2D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.getRow_hwc_2D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.getRow_hwc_2D" title="Link to this definition"></a></dt>
+<dd><p>Get a row elements along the predicate dimension</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.getRows_hwc_2D">
+<span class="sig-name descname"><span class="pre">getRows_hwc_2D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.getRows_hwc_2D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.getRows_hwc_2D" title="Link to this definition"></a></dt>
+<dd><p>Get elements along the predicate dimension</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.resetRow">
+<span class="sig-name descname"><span class="pre">resetRow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.resetRow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.resetRow" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.resetRows">
+<span class="sig-name descname"><span class="pre">resetRows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.resetRows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.resetRows" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.resetRow_hwc">
+<span class="sig-name descname"><span class="pre">resetRow_hwc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.resetRow_hwc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.resetRow_hwc" title="Link to this definition"></a></dt>
+<dd><p>Reset elements along the predicate dimension</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImage.resetRows_hwc">
+<span class="sig-name descname"><span class="pre">resetRows_hwc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_map</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImage.resetRows_hwc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImage.resetRows_hwc" title="Link to this definition"></a></dt>
+<dd><p>Reset elements along the predicate dimension</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.set.sparseimagestar.</span></span><span class="sig-name descname"><span class="pre">SparseImageStar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Sparse Image Star for reachability
+author: Sung Woo Choi
+date: 08/09/2022
+Representation of a SparseImageStar
+======================= np.zeros(self.height, self.height, self.num_channel)
+H W C N
+N:batch_size, H:input_img_height, W:input_img_width, C:no.of.channels
+https://pytorch.org/blog/accelerating-pytorch-vision-models-with-channels-last-on-cpu/
+==========================================================================</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.nbytes">
+<span class="sig-name descname"><span class="pre">nbytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.nbytes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.nbytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.flatten">
+<span class="sig-name descname"><span class="pre">flatten</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.flatten"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.flatten" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.flatten_affineMap">
+<span class="sig-name descname"><span class="pre">flatten_affineMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">W</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.flatten_affineMap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.flatten_affineMap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getMin">
+<span class="sig-name descname"><span class="pre">getMin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getMin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getMin" title="Link to this definition"></a></dt>
+<dd><p>Get the minimum value of state x[index] or x[h_indx, w_indx, c_indx] by solving LP
+lp_solver = ‘gurobi’, ‘linprog’, or ‘glpk’
+h_indx: veritcial index
+w_indx: horizontal index
+c_indx: channel index
+index: flattened index</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getMax">
+<span class="sig-name descname"><span class="pre">getMax</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getMax"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getMax" title="Link to this definition"></a></dt>
+<dd><p>Get the maximum value of state x[index] or x[h_indx, w_indx, c_indx] by solving LP
+lp_solver = ‘gurobi’, ‘linprog’, or ‘glpk’
+h_indx: veritcial index
+w_indx: horizontal index
+c_indx: channel index
+index: flattened index</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getMin_hwc">
+<span class="sig-name descname"><span class="pre">getMin_hwc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getMin_hwc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getMin_hwc" title="Link to this definition"></a></dt>
+<dd><p>Get the minimum value of state x[index] or x[h_indx, w_indx, c_indx] by solving LP
+lp_solver = ‘gurobi’, ‘linprog’, or ‘glpk’
+h_indx: veritcial index
+w_indx: horizontal index
+c_indx: channel index</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getMax_hwc">
+<span class="sig-name descname"><span class="pre">getMax_hwc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getMax_hwc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getMax_hwc" title="Link to this definition"></a></dt>
+<dd><p>Get the maximum value of state x[h_indx, w_indx, c_indx] by solving LP
+lp_solver = ‘gurobi’, ‘linprog’, or ‘glpk’
+h_indx: veritcial index
+w_indx: horizontal index
+c_indx: channel index</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getMins_all">
+<span class="sig-name descname"><span class="pre">getMins_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getMins_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getMins_all" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getMaxs_all">
+<span class="sig-name descname"><span class="pre">getMaxs_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getMaxs_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getMaxs_all" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getMins">
+<span class="sig-name descname"><span class="pre">getMins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getMins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getMins" title="Link to this definition"></a></dt>
+<dd><p>Get the maximum values of state x corresponding map indexes</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getMaxs">
+<span class="sig-name descname"><span class="pre">getMaxs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getMaxs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getMaxs" title="Link to this definition"></a></dt>
+<dd><p>Get the maximum values of state x corresponding map indexes</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.estimateRange">
+<span class="sig-name descname"><span class="pre">estimateRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.estimateRange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.estimateRange" title="Link to this definition"></a></dt>
+<dd><p>Estimate the minimum and maximum values of a state x[index]</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.estimateRanges">
+<span class="sig-name descname"><span class="pre">estimateRanges</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.estimateRanges"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.estimateRanges" title="Link to this definition"></a></dt>
+<dd><p>Estimate the minimum and maximum values of a state x[index]</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getRange">
+<span class="sig-name descname"><span class="pre">getRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c_indx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getRange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getRange" title="Link to this definition"></a></dt>
+<dd><p>Get the lower and upper bounds of x[index]</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.getRanges">
+<span class="sig-name descname"><span class="pre">getRanges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">RF</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.98</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.getRanges"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.getRanges" title="Link to this definition"></a></dt>
+<dd><p>Get the lower and upper bound vectors of the state
+:param lp_solver: linear programming solver. e.g.: ‘gurobi’, ‘estimate’, ‘linprog’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.resetRow">
+<span class="sig-name descname"><span class="pre">resetRow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.resetRow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.resetRow" title="Link to this definition"></a></dt>
+<dd><p>Reset a row with index</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.resetRows">
+<span class="sig-name descname"><span class="pre">resetRows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.resetRows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.resetRows" title="Link to this definition"></a></dt>
+<dd><p>Reset a row with a map of indexes</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.inf_attack">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">inf_attack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'float64'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.inf_attack"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.inf_attack" title="Link to this definition"></a></dt>
+<dd><p>Generate a SparseImageStar set by infinity norm attack on input dataset</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="StarV.set.sparseimagestar.SparseImageStar.rand_bounds">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rand_bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/set/sparseimagestar.html#SparseImageStar.rand_bounds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.set.sparseimagestar.SparseImageStar.rand_bounds" title="Link to this definition"></a></dt>
+<dd><p>Generate a random SpareImageStar by random bounds</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="StarV.set.probstar.html" class="btn btn-neutral float-left" title="StarV.set.probstar module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="StarV.set.sparseimagestar2dcoo.html" class="btn btn-neutral float-right" title="StarV.set.sparseimagestar2dcoo module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

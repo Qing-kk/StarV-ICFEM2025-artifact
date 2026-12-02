@@ -1,0 +1,603 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV package &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="StarV.fun package" href="StarV.fun.html" />
+    <link rel="prev" title="API reference" href="modules.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API reference</a></li>
+      <li class="breadcrumb-item active">StarV package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/StarV.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-StarV">
+<span id="starv-package"></span><h1>StarV package<a class="headerlink" href="#module-StarV" title="Link to this heading"></a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.fun.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.identityXidentity.html">StarV.fun.identityXidentity module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.identityXidentity.html#StarV.fun.identityXidentity.IdentityXIdentity"><code class="docutils literal notranslate"><span class="pre">IdentityXIdentity</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.leakyrelu.html">StarV.fun.leakyrelu module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.leakyrelu.html#StarV.fun.leakyrelu.LeakyReLU"><code class="docutils literal notranslate"><span class="pre">LeakyReLU</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.log.html">StarV.fun.log module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.log.html#StarV.fun.log.Log"><code class="docutils literal notranslate"><span class="pre">Log</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.logsig.html">StarV.fun.logsig module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.logsig.html#StarV.fun.logsig.LogSig"><code class="docutils literal notranslate"><span class="pre">LogSig</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.logsigXidentity.html">StarV.fun.logsigXidentity module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.logsigXidentity.html#StarV.fun.logsigXidentity.LogsigXIdentity"><code class="docutils literal notranslate"><span class="pre">LogsigXIdentity</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.logsigXtansig.html">StarV.fun.logsigXtansig module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.logsigXtansig.html#StarV.fun.logsigXtansig.LogsigXTansig"><code class="docutils literal notranslate"><span class="pre">LogsigXTansig</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.omlogsigXtansig.html">StarV.fun.omlogsigXtansig module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.omlogsigXtansig.html#StarV.fun.omlogsigXtansig.OmLogsigXTansig"><code class="docutils literal notranslate"><span class="pre">OmLogsigXTansig</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.poslin.html">StarV.fun.poslin module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.poslin.html#StarV.fun.poslin.PosLin"><code class="docutils literal notranslate"><span class="pre">PosLin</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.satlin.html">StarV.fun.satlin module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.satlin.html#StarV.fun.satlin.SatLin"><code class="docutils literal notranslate"><span class="pre">SatLin</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.satlins.html">StarV.fun.satlins module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.satlins.html#StarV.fun.satlins.SatLins"><code class="docutils literal notranslate"><span class="pre">SatLins</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.square.html">StarV.fun.square module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.square.html#StarV.fun.square.Square"><code class="docutils literal notranslate"><span class="pre">Square</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.fun.tansig.html">StarV.fun.tansig module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.tansig.html#StarV.fun.tansig.TanSig"><code class="docutils literal notranslate"><span class="pre">TanSig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.layer.html">StarV.layer package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.layer.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html">StarV.layer.AvgPool2DLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.AvgPool2DLayer.html#StarV.layer.AvgPool2DLayer.AvgPool2DLayer"><code class="docutils literal notranslate"><span class="pre">AvgPool2DLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html">StarV.layer.BatchNorm2DLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.BatchNorm2DLayer.html#StarV.layer.BatchNorm2DLayer.BatchNorm2DLayer"><code class="docutils literal notranslate"><span class="pre">BatchNorm2DLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConcatenateLayer.html">StarV.layer.ConcatenateLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.ConcatenateLayer.html#StarV.layer.ConcatenateLayer.ConcatenateLayer"><code class="docutils literal notranslate"><span class="pre">ConcatenateLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.Conv2DLayer.html">StarV.layer.Conv2DLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.Conv2DLayer.html#StarV.layer.Conv2DLayer.Conv2DLayer"><code class="docutils literal notranslate"><span class="pre">Conv2DLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html">StarV.layer.ConvTranspose2DLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.ConvTranspose2DLayer.html#StarV.layer.ConvTranspose2DLayer.ConvTranspose2DLayer"><code class="docutils literal notranslate"><span class="pre">ConvTranspose2DLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FlattenLayer.html">StarV.layer.FlattenLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.FlattenLayer.html#StarV.layer.FlattenLayer.FlattenLayer"><code class="docutils literal notranslate"><span class="pre">FlattenLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html">StarV.layer.FullyConnectedLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.FullyConnectedLayer"><code class="docutils literal notranslate"><span class="pre">FullyConnectedLayer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.FullyConnectedLayer.html#StarV.layer.FullyConnectedLayer.fullyConnectedLayer"><code class="docutils literal notranslate"><span class="pre">fullyConnectedLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer.html">StarV.layer.GRULayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.GRULayer.html#StarV.layer.GRULayer.GRULayer"><code class="docutils literal notranslate"><span class="pre">GRULayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.GRULayer_single.html">StarV.layer.GRULayer_single module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.GRULayer_single.html#StarV.layer.GRULayer_single.GRULayer"><code class="docutils literal notranslate"><span class="pre">GRULayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer.html">StarV.layer.LSTMLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.LSTMLayer.html#StarV.layer.LSTMLayer.LSTMLayer"><code class="docutils literal notranslate"><span class="pre">LSTMLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LSTMLayer_single.html">StarV.layer.LSTMLayer_single module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.LSTMLayer_single.html#StarV.layer.LSTMLayer_single.LSTMLayer_single"><code class="docutils literal notranslate"><span class="pre">LSTMLayer_single</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LeakyReLULayer.html">StarV.layer.LeakyReLULayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.LeakyReLULayer.html#StarV.layer.LeakyReLULayer.LeakyReLULayer"><code class="docutils literal notranslate"><span class="pre">LeakyReLULayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.LogSigLayer.html">StarV.layer.LogSigLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.LogSigLayer.html#StarV.layer.LogSigLayer.LogSigLayer"><code class="docutils literal notranslate"><span class="pre">LogSigLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html">StarV.layer.MaxPool2DLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.MaxPool2DLayer.html#StarV.layer.MaxPool2DLayer.MaxPool2DLayer"><code class="docutils literal notranslate"><span class="pre">MaxPool2DLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.MixedActivationLayer.html">StarV.layer.MixedActivationLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.MixedActivationLayer.html#StarV.layer.MixedActivationLayer.MixedActivationLayer"><code class="docutils literal notranslate"><span class="pre">MixedActivationLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.PixelClassificationLayer.html">StarV.layer.PixelClassificationLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.PixelClassificationLayer.html#StarV.layer.PixelClassificationLayer.PixelClassificationLayer"><code class="docutils literal notranslate"><span class="pre">PixelClassificationLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.ReLULayer.html">StarV.layer.ReLULayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.ReLULayer.html#StarV.layer.ReLULayer.ReLULayer"><code class="docutils literal notranslate"><span class="pre">ReLULayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.RecurrentLayer.html">StarV.layer.RecurrentLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.RecurrentLayer.html#StarV.layer.RecurrentLayer.RecurrentLayer"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.SatLinLayer.html">StarV.layer.SatLinLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.SatLinLayer.html#StarV.layer.SatLinLayer.SatLinLayer"><code class="docutils literal notranslate"><span class="pre">SatLinLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.SatLinsLayer.html">StarV.layer.SatLinsLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.SatLinsLayer.html#StarV.layer.SatLinsLayer.SatLinsLayer"><code class="docutils literal notranslate"><span class="pre">SatLinsLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.layer.TanSigLayer.html">StarV.layer.TanSigLayer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.TanSigLayer.html#StarV.layer.TanSigLayer.TanSigLayer"><code class="docutils literal notranslate"><span class="pre">TanSigLayer</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.net.html">StarV.net package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.net.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.net.network.html">StarV.net.network module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.network.html#StarV.net.network.NeuralNetwork"><code class="docutils literal notranslate"><span class="pre">NeuralNetwork</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.network.html#StarV.net.network.rand_ffnn"><code class="docutils literal notranslate"><span class="pre">rand_ffnn()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.network.html#StarV.net.network.filterProbStar"><code class="docutils literal notranslate"><span class="pre">filterProbStar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.network.html#StarV.net.network.reachExactBFS"><code class="docutils literal notranslate"><span class="pre">reachExactBFS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.network.html#StarV.net.network.reachApproxBFS"><code class="docutils literal notranslate"><span class="pre">reachApproxBFS()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.nncs.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.nncs.nncs.html">StarV.nncs.nncs module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.ReachPRM_NNCS"><code class="docutils literal notranslate"><span class="pre">ReachPRM_NNCS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.VerifyPRM_NNCS"><code class="docutils literal notranslate"><span class="pre">VerifyPRM_NNCS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.VerifyRes_NNCS"><code class="docutils literal notranslate"><span class="pre">VerifyRes_NNCS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.NNCS"><code class="docutils literal notranslate"><span class="pre">NNCS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.AEBS_NNCS"><code class="docutils literal notranslate"><span class="pre">AEBS_NNCS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.verify_DLNNCS_MonteCarlo"><code class="docutils literal notranslate"><span class="pre">verify_DLNNCS_MonteCarlo()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.check_SAT_sim_trace"><code class="docutils literal notranslate"><span class="pre">check_SAT_sim_trace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.simulate_DLNNCS"><code class="docutils literal notranslate"><span class="pre">simulate_DLNNCS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.stepSim_DLNNCS"><code class="docutils literal notranslate"><span class="pre">stepSim_DLNNCS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.verifyBFS_DLNNCS"><code class="docutils literal notranslate"><span class="pre">verifyBFS_DLNNCS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.reachBFS_DLNNCS"><code class="docutils literal notranslate"><span class="pre">reachBFS_DLNNCS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_DLNNCS"><code class="docutils literal notranslate"><span class="pre">stepReach_DLNNCS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_DLNNCS_extended"><code class="docutils literal notranslate"><span class="pre">stepReach_DLNNCS_extended()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.reachBFS_AEBS"><code class="docutils literal notranslate"><span class="pre">reachBFS_AEBS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_AEBS_multipleInitSets"><code class="docutils literal notranslate"><span class="pre">stepReach_AEBS_multipleInitSets()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.stepReach_AEBS"><code class="docutils literal notranslate"><span class="pre">stepReach_AEBS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.reachDFS_DLNNCS"><code class="docutils literal notranslate"><span class="pre">reachDFS_DLNNCS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace2"><code class="docutils literal notranslate"><span class="pre">check_sat_on_trace2()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace"><code class="docutils literal notranslate"><span class="pre">check_sat_on_trace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.check_sat_on_trace_for_full_analysis"><code class="docutils literal notranslate"><span class="pre">check_sat_on_trace_for_full_analysis()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_with_timeOut"><code class="docutils literal notranslate"><span class="pre">verify_temporal_specs_DLNNCS_with_timeOut()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS"><code class="docutils literal notranslate"><span class="pre">verify_temporal_specs_DLNNCS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis"><code class="docutils literal notranslate"><span class="pre">verify_temporal_specs_DLNNCS_for_full_analysis()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.nncs.html#StarV.nncs.nncs.verify_temporal_specs_DLNNCS_for_full_analysis2"><code class="docutils literal notranslate"><span class="pre">verify_temporal_specs_DLNNCS_for_full_analysis2()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.html">StarV.set package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html">StarV.set.imagestar module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar"><code class="docutils literal notranslate"><span class="pre">ImageStar</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html">StarV.set.probstar module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar"><code class="docutils literal notranslate"><span class="pre">ProbStar</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html">StarV.set.sparseimagestar module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage3D"><code class="docutils literal notranslate"><span class="pre">SparseImage3D</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage"><code class="docutils literal notranslate"><span class="pre">SparseImage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar"><code class="docutils literal notranslate"><span class="pre">SparseImageStar</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html">StarV.set.sparseimagestar2dcoo module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html">StarV.set.sparseimagestar2dcsr module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.shift"><code class="docutils literal notranslate"><span class="pre">shift()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html">StarV.set.sparsestar module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar"><code class="docutils literal notranslate"><span class="pre">SparseStar</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html">StarV.set.star module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star"><code class="docutils literal notranslate"><span class="pre">Star</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.startree.html">StarV.set.startree module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.set.startree.html#StarV.set.startree.StarNode"><code class="docutils literal notranslate"><span class="pre">StarNode</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.spec.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.spec.dProbStarTL.html">StarV.spec.dProbStarTL module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.dProbStarTL.html#dprobstartl-syntax">dProbStarTL SYNTAX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.dProbStarTL.html#dprobstartl-boolean-semantics">dProbStarTL BOOLEAN SEMANTICS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.AtomicPredicate"><code class="docutils literal notranslate"><span class="pre">AtomicPredicate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.CDNF"><code class="docutils literal notranslate"><span class="pre">CDNF</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.Formula"><code class="docutils literal notranslate"><span class="pre">Formula</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.combineProbStars"><code class="docutils literal notranslate"><span class="pre">combineProbStars()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.combineProbStars_with_indexes"><code class="docutils literal notranslate"><span class="pre">combineProbStars_with_indexes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.dProbStarTL.html#StarV.spec.dProbStarTL.DynamicFormula"><code class="docutils literal notranslate"><span class="pre">DynamicFormula</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.util.html">StarV.util package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.util.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.util.attack.html">StarV.util.attack module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.attack.html#StarV.util.attack.brightening_attack"><code class="docutils literal notranslate"><span class="pre">brightening_attack()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.util.load.html">StarV.util.load module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.convert_to_numpy"><code class="docutils literal notranslate"><span class="pre">convert_to_numpy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_2017_IEEE_TNNLS"><code class="docutils literal notranslate"><span class="pre">load_2017_IEEE_TNNLS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_ACASXU"><code class="docutils literal notranslate"><span class="pre">load_ACASXU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_DRL"><code class="docutils literal notranslate"><span class="pre">load_DRL()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_tiny_network"><code class="docutils literal notranslate"><span class="pre">load_tiny_network()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_harmonic_oscillator_model"><code class="docutils literal notranslate"><span class="pre">load_harmonic_oscillator_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_acc_model"><code class="docutils literal notranslate"><span class="pre">load_acc_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_acc_trapezius"><code class="docutils literal notranslate"><span class="pre">load_acc_trapezius()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_acc_trapezius_model"><code class="docutils literal notranslate"><span class="pre">load_acc_trapezius_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_AEBS_model"><code class="docutils literal notranslate"><span class="pre">load_AEBS_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_AEBS_temporal_specs"><code class="docutils literal notranslate"><span class="pre">load_AEBS_temporal_specs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_scherlock_acc"><code class="docutils literal notranslate"><span class="pre">load_scherlock_acc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_sherlock_acc_trapezius"><code class="docutils literal notranslate"><span class="pre">load_sherlock_acc_trapezius()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_building_model"><code class="docutils literal notranslate"><span class="pre">load_building_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_iss_model"><code class="docutils literal notranslate"><span class="pre">load_iss_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_helicopter_model"><code class="docutils literal notranslate"><span class="pre">load_helicopter_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_MNA5_model"><code class="docutils literal notranslate"><span class="pre">load_MNA5_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_MNA1_model"><code class="docutils literal notranslate"><span class="pre">load_MNA1_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_mcs_model"><code class="docutils literal notranslate"><span class="pre">load_mcs_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_heat_model"><code class="docutils literal notranslate"><span class="pre">load_heat_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_beam_model"><code class="docutils literal notranslate"><span class="pre">load_beam_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_pde_model"><code class="docutils literal notranslate"><span class="pre">load_pde_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_fom_model"><code class="docutils literal notranslate"><span class="pre">load_fom_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_GRU_network"><code class="docutils literal notranslate"><span class="pre">load_GRU_network()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_LSTM_network"><code class="docutils literal notranslate"><span class="pre">load_LSTM_network()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_sigmoidal_networks"><code class="docutils literal notranslate"><span class="pre">load_sigmoidal_networks()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_convnet"><code class="docutils literal notranslate"><span class="pre">load_convnet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_CAV2020_MNIST_Small_ConvNet"><code class="docutils literal notranslate"><span class="pre">load_CAV2020_MNIST_Small_ConvNet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_CAV2020_MNIST_Medium_ConvNet"><code class="docutils literal notranslate"><span class="pre">load_CAV2020_MNIST_Medium_ConvNet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_CAV2020_MNIST_Large_ConvNet"><code class="docutils literal notranslate"><span class="pre">load_CAV2020_MNIST_Large_ConvNet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_neural_network_file"><code class="docutils literal notranslate"><span class="pre">load_neural_network_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_neural_network"><code class="docutils literal notranslate"><span class="pre">load_neural_network()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.find_node_with_input"><code class="docutils literal notranslate"><span class="pre">find_node_with_input()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load.html#StarV.util.load.load_onnx_network"><code class="docutils literal notranslate"><span class="pre">load_onnx_network()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.util.load_fairness.html">StarV.util.load_fairness module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_fairness.html#StarV.util.load_fairness.load_fairness"><code class="docutils literal notranslate"><span class="pre">load_fairness()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_fairness.html#StarV.util.load_fairness.load_fairness_adult"><code class="docutils literal notranslate"><span class="pre">load_fairness_adult()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_fairness.html#StarV.util.load_fairness.load_fairness_bank"><code class="docutils literal notranslate"><span class="pre">load_fairness_bank()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_fairness.html#StarV.util.load_fairness.load_fairness_german"><code class="docutils literal notranslate"><span class="pre">load_fairness_german()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.util.load_piecewise.html">StarV.util.load_piecewise module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_tiny_network_ReLU"><code class="docutils literal notranslate"><span class="pre">load_tiny_network_ReLU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_ReLU"><code class="docutils literal notranslate"><span class="pre">load_2017_IEEE_TNNLS_ReLU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_ACASXU_ReLU"><code class="docutils literal notranslate"><span class="pre">load_ACASXU_ReLU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_HCAS_ReLU"><code class="docutils literal notranslate"><span class="pre">load_HCAS_ReLU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_tiny_network_LeakyReLU"><code class="docutils literal notranslate"><span class="pre">load_tiny_network_LeakyReLU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_LeakyReLU"><code class="docutils literal notranslate"><span class="pre">load_2017_IEEE_TNNLS_LeakyReLU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_ACASXU_LeakyReLU"><code class="docutils literal notranslate"><span class="pre">load_ACASXU_LeakyReLU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_HCAS_LeakyReLU"><code class="docutils literal notranslate"><span class="pre">load_HCAS_LeakyReLU()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_tiny_network_SatLin"><code class="docutils literal notranslate"><span class="pre">load_tiny_network_SatLin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_SatLin"><code class="docutils literal notranslate"><span class="pre">load_2017_IEEE_TNNLS_SatLin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_ACASXU_SatLin"><code class="docutils literal notranslate"><span class="pre">load_ACASXU_SatLin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_HCAS_SatLin"><code class="docutils literal notranslate"><span class="pre">load_HCAS_SatLin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_tiny_network_SatLins"><code class="docutils literal notranslate"><span class="pre">load_tiny_network_SatLins()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_2017_IEEE_TNNLS_SatLins"><code class="docutils literal notranslate"><span class="pre">load_2017_IEEE_TNNLS_SatLins()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_ACASXU_SatLins"><code class="docutils literal notranslate"><span class="pre">load_ACASXU_SatLins()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.load_piecewise.html#StarV.util.load_piecewise.load_HCAS_SatLins"><code class="docutils literal notranslate"><span class="pre">load_HCAS_SatLins()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.util.minimax_tilting_sampler.html">StarV.util.minimax_tilting_sampler module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.TruncatedMVN"><code class="docutils literal notranslate"><span class="pre">TruncatedMVN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.lnNormalProb"><code class="docutils literal notranslate"><span class="pre">lnNormalProb()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.minimax_tilting_sampler.html#StarV.util.minimax_tilting_sampler.lnPhi"><code class="docutils literal notranslate"><span class="pre">lnPhi()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.util.plot.html">StarV.util.plot module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.getVertices"><code class="docutils literal notranslate"><span class="pre">getVertices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.get_bounding_box"><code class="docutils literal notranslate"><span class="pre">get_bounding_box()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_1D_Star"><code class="docutils literal notranslate"><span class="pre">plot_1D_Star()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_1D_Star_time"><code class="docutils literal notranslate"><span class="pre">plot_1D_Star_time()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_2D_Star_with_sampling"><code class="docutils literal notranslate"><span class="pre">plot_2D_Star_with_sampling()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_2D_UnsafeSpec"><code class="docutils literal notranslate"><span class="pre">plot_2D_UnsafeSpec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_2D_Star"><code class="docutils literal notranslate"><span class="pre">plot_2D_Star()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar"><code class="docutils literal notranslate"><span class="pre">plot_probstar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_signals"><code class="docutils literal notranslate"><span class="pre">plot_probstar_signals()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_signal"><code class="docutils literal notranslate"><span class="pre">plot_probstar_signal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_SAT_trace"><code class="docutils literal notranslate"><span class="pre">plot_SAT_trace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_reachset"><code class="docutils literal notranslate"><span class="pre">plot_probstar_reachset()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_reachset_with_unsafeSpec"><code class="docutils literal notranslate"><span class="pre">plot_probstar_reachset_with_unsafeSpec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_star"><code class="docutils literal notranslate"><span class="pre">plot_star()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_multivariate_normal_distribution"><code class="docutils literal notranslate"><span class="pre">plot_multivariate_normal_distribution()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_distribution_error"><code class="docutils literal notranslate"><span class="pre">plot_probstar_distribution_error()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_distribution"><code class="docutils literal notranslate"><span class="pre">plot_probstar_distribution()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_contour"><code class="docutils literal notranslate"><span class="pre">plot_probstar_contour()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_3D_Star_ax"><code class="docutils literal notranslate"><span class="pre">plot_3D_Star_ax()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_3D_Star_single"><code class="docutils literal notranslate"><span class="pre">plot_3D_Star_single()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_3D_Star"><code class="docutils literal notranslate"><span class="pre">plot_3D_Star()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_Mesh3D_Star"><code class="docutils literal notranslate"><span class="pre">plot_Mesh3D_Star()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_Mesh3D_Box"><code class="docutils literal notranslate"><span class="pre">plot_Mesh3D_Box()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_distribution_test"><code class="docutils literal notranslate"><span class="pre">plot_probstar_distribution_test()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_contour_test"><code class="docutils literal notranslate"><span class="pre">plot_probstar_contour_test()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_contour_general"><code class="docutils literal notranslate"><span class="pre">plot_probstar_contour_general()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.plot.html#StarV.util.plot.plot_probstar_signal_contour"><code class="docutils literal notranslate"><span class="pre">plot_probstar_signal_contour()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.util.print_util.html">StarV.util.print_util module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.print_util.html#StarV.util.print_util.print_util"><code class="docutils literal notranslate"><span class="pre">print_util()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.util.vnnlib.html">StarV.util.vnnlib module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.vnnlib.html#StarV.util.vnnlib.read_statements"><code class="docutils literal notranslate"><span class="pre">read_statements()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.vnnlib.html#StarV.util.vnnlib.update_rv_tuple"><code class="docutils literal notranslate"><span class="pre">update_rv_tuple()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.vnnlib.html#StarV.util.vnnlib.make_input_box_dict"><code class="docutils literal notranslate"><span class="pre">make_input_box_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.vnnlib.html#StarV.util.vnnlib.get_io_nodes"><code class="docutils literal notranslate"><span class="pre">get_io_nodes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.vnnlib.html#StarV.util.vnnlib.get_num_inputs_outputs"><code class="docutils literal notranslate"><span class="pre">get_num_inputs_outputs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.vnnlib.html#StarV.util.vnnlib.read_vnnlib_simple"><code class="docutils literal notranslate"><span class="pre">read_vnnlib_simple()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.verifier.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.verifier.krylov_func.html">StarV.verifier.krylov_func package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.krylov_func.html#submodules">Submodules</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="StarV.verifier.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.verifier.certifier.html">StarV.verifier.certifier module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.certifier.html#StarV.verifier.certifier.Certifier"><code class="docutils literal notranslate"><span class="pre">Certifier</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.certifier.html#StarV.verifier.certifier.reachBFS"><code class="docutils literal notranslate"><span class="pre">reachBFS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_sigmoid"><code class="docutils literal notranslate"><span class="pre">certifyRobustness_sigmoid()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_sequence"><code class="docutils literal notranslate"><span class="pre">certifyRobustness_sequence()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_pixel"><code class="docutils literal notranslate"><span class="pre">certifyRobustness_pixel()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness"><code class="docutils literal notranslate"><span class="pre">certifyRobustness()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.certifier.html#StarV.verifier.certifier.certifyPixelRobustness_single_input"><code class="docutils literal notranslate"><span class="pre">certifyPixelRobustness_single_input()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.certifier.html#StarV.verifier.certifier.certifyRobustness_single_input"><code class="docutils literal notranslate"><span class="pre">certifyRobustness_single_input()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.verifier.verifier.html">StarV.verifier.verifier module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.Verifier"><code class="docutils literal notranslate"><span class="pre">Verifier</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.checkSafetyStar"><code class="docutils literal notranslate"><span class="pre">checkSafetyStar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.checkSafetyProbStar"><code class="docutils literal notranslate"><span class="pre">checkSafetyProbStar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.filterProbStar"><code class="docutils literal notranslate"><span class="pre">filterProbStar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.quantiVerifyExactBFS"><code class="docutils literal notranslate"><span class="pre">quantiVerifyExactBFS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.quantiVerifyBFS"><code class="docutils literal notranslate"><span class="pre">quantiVerifyBFS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.evaluate"><code class="docutils literal notranslate"><span class="pre">evaluate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.checkSafetyPoints"><code class="docutils literal notranslate"><span class="pre">checkSafetyPoints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.quantiVerifyMC"><code class="docutils literal notranslate"><span class="pre">quantiVerifyMC()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.qualiVerifyExactBFS"><code class="docutils literal notranslate"><span class="pre">qualiVerifyExactBFS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier.html#StarV.verifier.verifier.qualiVerifyApproxBFS"><code class="docutils literal notranslate"><span class="pre">qualiVerifyApproxBFS()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.verifier.verifier_star.html">StarV.verifier.verifier_star module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.Verifier"><code class="docutils literal notranslate"><span class="pre">Verifier</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.checkSafetyStar"><code class="docutils literal notranslate"><span class="pre">checkSafetyStar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.quantiVerifyExactBFS"><code class="docutils literal notranslate"><span class="pre">quantiVerifyExactBFS()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.evaluate"><code class="docutils literal notranslate"><span class="pre">evaluate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.checkSafetyPoints"><code class="docutils literal notranslate"><span class="pre">checkSafetyPoints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.verifier_star.html#StarV.verifier.verifier_star.quantiVerifyMC"><code class="docutils literal notranslate"><span class="pre">quantiVerifyMC()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="modules.html" class="btn btn-neutral float-left" title="API reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="StarV.fun.html" class="btn btn-neutral float-right" title="StarV.fun package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

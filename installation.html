@@ -1,0 +1,309 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Quick start: the timed harmonic oscillator" href="quickstart.html" />
+    <link rel="prev" title="Overview" href="overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/StarV.html">StarV package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/StarV.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.set.html">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/installation.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>Network access is required during installation (Python packages, Gurobi licence).
+Gurobi offers free academic licences at
+<a class="reference external" href="https://www.gurobi.com/academia/academic-program-and-licenses/">https://www.gurobi.com/academia/academic-program-and-licenses/</a>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Gurobi licence</p></th>
+<th class="head"><p>When to use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A. Pre-built Docker image</p></td>
+<td><p>Web License Service (WLS)</p></td>
+<td><p>fastest; recommended for reviewers</p></td>
+</tr>
+<tr class="row-odd"><td><p>B. Build the Docker image</p></td>
+<td><p>WLS</p></td>
+<td><p>if the pre-built image cannot be loaded</p></td>
+</tr>
+<tr class="row-even"><td><p>C. Local Conda environment (Linux, macOS)</p></td>
+<td><p>Named-User</p></td>
+<td><p>development, or no Docker available</p></td>
+</tr>
+</tbody>
+</table>
+<section id="option-a-pre-built-docker-image">
+<h2>Option A: pre-built Docker image<a class="headerlink" href="#option-a-pre-built-docker-image" title="Link to this heading"></a></h2>
+<p>Download <code class="docutils literal notranslate"><span class="pre">icfem_artifact_image.tar</span></code> from the Zenodo record and place it in the StarV root
+directory. On a first terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>load<span class="w"> </span>-i<span class="w"> </span>icfem_artifact_image.tar
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span><span class="s2">".:/work"</span><span class="w"> </span>-it<span class="w"> </span>starv-artifact:latest<span class="w"> </span>bash
+</pre></div>
+</div>
+<p>The image contains every Python dependency but no Gurobi licence. Request a WLS licence at
+<a class="reference external" href="https://portal.gurobi.com/iam/licenses/">https://portal.gurobi.com/iam/licenses/</a> and copy it into the running container from a second
+terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>ps<span class="w">                                   </span><span class="c1"># CONTAINER ID of starv-artifact:latest</span>
+docker<span class="w"> </span>cp<span class="w"> </span>/path/to/gurobi.lic<span class="w"> </span>CONTAINER_ID:/opt/gurobi/gurobi.lic
+</pre></div>
+</div>
+<p>The container mounts the root directory at <code class="docutils literal notranslate"><span class="pre">/work</span></code> and runs <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> on start-up, so the
+code on the host is the code that runs inside the container.</p>
+</section>
+<section id="option-b-build-the-docker-image">
+<h2>Option B: build the Docker image<a class="headerlink" href="#option-b-build-the-docker-image" title="Link to this heading"></a></h2>
+<p>Put your WLS <code class="docutils literal notranslate"><span class="pre">gurobi.lic</span></code> in the StarV root directory and run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sh<span class="w"> </span>.devcontainer/build_docker.sh
+sh<span class="w"> </span>.devcontainer/launch_docker.sh
+</pre></div>
+</div>
+</section>
+<section id="option-c-local-conda-environment">
+<h2>Option C: local Conda environment<a class="headerlink" href="#option-c-local-conda-environment" title="Link to this heading"></a></h2>
+<section id="linux">
+<h3>Linux<a class="headerlink" href="#linux" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p><strong>Gurobi.</strong> Download Gurobi 11 (<a class="reference external" href="https://www.gurobi.com/downloads/">https://www.gurobi.com/downloads/</a>), extract it under
+<code class="docutils literal notranslate"><span class="pre">~/opt/</span></code> and export, in <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GUROBI_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/opt/gurobi1102/linux64"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GRB_LICENSE_FILE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/gurobi.lic"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">PATH</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">GUROBI_HOME</span><span class="si">}</span><span class="s2">/bin"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">GUROBI_HOME</span><span class="si">}</span><span class="s2">/lib"</span>
+</pre></div>
+</div>
+<p>then obtain a Named-User licence and run the <code class="docutils literal notranslate"><span class="pre">grbgetkey</span></code> command shown on the licence page.</p>
+</li>
+<li><p><strong>System packages and environment.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>python3-dev<span class="w"> </span>python3-pip<span class="w"> </span>libgmp-dev<span class="w"> </span>libglpk-dev<span class="w"> </span>libgmp3-dev
+conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>starv<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+conda<span class="w"> </span>activate<span class="w"> </span>starv
+</pre></div>
+</div>
+</li>
+<li><p><strong>Install StarV</strong> from the root directory (installs <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="macos-intel-and-apple-silicon">
+<h3>macOS (Intel and Apple Silicon)<a class="headerlink" href="#macos-intel-and-apple-silicon" title="Link to this heading"></a></h3>
+<p>Adapted from the macOS instructions of the <a class="reference external" href="https://github.com/V2A2/StarV">StarV repository</a>.
+Unlike the current StarV <code class="docutils literal notranslate"><span class="pre">main</span></code> branch, which falls back to SciPy’s HiGHS solver when Gurobi is
+missing, this snapshot calls Gurobi by default, so a Gurobi licence is still needed. The artifact has
+been tested on Linux only.</p>
+<ol class="arabic">
+<li><p><strong>Gurobi.</strong> Install <code class="docutils literal notranslate"><span class="pre">gurobi11.0.2_macos_universal2.pkg</span></code> from <a class="reference external" href="https://www.gurobi.com/downloads/">https://www.gurobi.com/downloads/</a>,
+request a Named-User academic licence and run the <code class="docutils literal notranslate"><span class="pre">grbgetkey</span></code> command shown on the licence page;
+keep the default location <code class="docutils literal notranslate"><span class="pre">~/gurobi.lic</span></code>.</p></li>
+<li><p><strong>System packages and environment</strong> (with <a class="reference external" href="https://brew.sh">Homebrew</a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>gmp<span class="w"> </span>glpk
+<span class="c1"># Apple Silicon: let the compiler find the Homebrew headers</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CFLAGS</span><span class="o">=</span><span class="s2">"-I</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="k">)</span><span class="s2">/include"</span><span class="w"> </span><span class="nv">LDFLAGS</span><span class="o">=</span><span class="s2">"-L</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="k">)</span><span class="s2">/lib"</span>
+conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>starv<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+conda<span class="w"> </span>activate<span class="w"> </span>starv
+</pre></div>
+</div>
+</li>
+<li><p><strong>Install StarV</strong> from the root directory: <code class="docutils literal notranslate"><span class="pre">pip3</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>, then run
+<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">tests/test_icfem2025_artifact.py</span></code>.</p></li>
+</ol>
+<p>Docker Desktop also runs Options A and B on macOS; on Apple Silicon add <code class="docutils literal notranslate"><span class="pre">--platform</span> <span class="pre">linux/amd64</span></code> to
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span></code> (the <code class="docutils literal notranslate"><span class="pre">linux/amd64</span></code> image then runs under emulation, more slowly).</p>
+</section>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
+<p>Use Docker Desktop (Options A or B), or install Ubuntu under WSL 2 (<code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--install</span></code>) and follow the
+Linux steps of Option C inside it.</p>
+</section>
+</section>
+<section id="checking-the-installation">
+<h2>Checking the installation<a class="headerlink" href="#checking-the-installation" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tests/test_icfem2025_artifact.py
+</pre></div>
+</div>
+<p>prints <code class="docutils literal notranslate"><span class="pre">All</span> <span class="pre">ICFEM</span> <span class="pre">2025</span> <span class="pre">artifact</span> <span class="pre">smoke</span> <span class="pre">tests</span> <span class="pre">passed.</span></code> in about ten seconds. The test imports every
+module used by the reproduction scripts, checks that the package contains no two files whose names
+differ only by capitalisation (the cause of the installation failure of the first submitted version of the artifact on
+case-insensitive file systems), and re-verifies specification <span class="math notranslate nohighlight">\(\varphi_1\)</span> of the harmonic
+oscillator example.</p>
+</section>
+<section id="building-this-documentation">
+<h2>Building this documentation<a class="headerlink" href="#building-this-documentation" title="Link to this heading"></a></h2>
+<p>From the StarV root directory, with Python 3.11 (for example the <code class="docutils literal notranslate"><span class="pre">starv</span></code> Conda environment above):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/requirements.txt
+sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
+</pre></div>
+</div>
+<p>Newer Python versions (3.12, 3.13) fail to install the pinned NumPy/SciPy versions.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="overview.html" class="btn btn-neutral float-left" title="Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="Quick start: the timed harmonic oscillator" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

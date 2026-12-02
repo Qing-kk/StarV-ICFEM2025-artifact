@@ -1,0 +1,472 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarV.set package &mdash; StarV — Quantitative Verification of Massive Linear Systems  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="StarV.set.imagestar module" href="StarV.set.imagestar.html" />
+    <link rel="prev" title="StarV.nncs.nncs module" href="StarV.nncs.nncs.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            StarV — Quantitative Verification of Massive Linear Systems
+              <img src="../_static/v2a2_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#what-the-software-does">What the software does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#why-it-matters">Why it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#relation-to-earlier-starv-releases">Relation to earlier StarV releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#scope-and-limitations">Scope and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-a-pre-built-docker-image">Option A: pre-built Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-b-build-the-docker-image">Option B: build the Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-c-local-conda-environment">Option C: local Conda environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#macos-intel-and-apple-silicon">macOS (Intel and Apple Silicon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start: the timed harmonic oscillator</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-system">1. The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#the-uncertain-initial-set-as-a-probstar">2. The uncertain initial set as a ProbStar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#probabilistic-reachability-the-probstar-signal">3. Probabilistic reachability: the ProbStar signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#temporal-specifications-in-probstartl">4. Temporal specifications in ProbStarTL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#quantitative-verification">5. Quantitative verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#larger-systems">6. Larger systems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../verify_own_system.html">Verifying your own system</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#the-system">The system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#specifications">Specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verify_own_system.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-simreachkrylov">Data flow in <code class="docutils literal notranslate"><span class="pre">simReachKrylov</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#data-flow-in-the-probstartl-verifier">Data flow in the ProbStarTL verifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reproduce_icfem2025.html">Reproducing the ICFEM 2025 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reproduce_icfem2025.html#expected-deviations">Expected deviations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="StarV.html">StarV package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="StarV.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="StarV.fun.html">StarV.fun package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.layer.html">StarV.layer package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.net.html">StarV.net package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.nncs.html">StarV.nncs package</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">StarV.set package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.spec.html">StarV.spec package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.util.html">StarV.util package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="StarV.verifier.html">StarV.verifier package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">StarV — Quantitative Verification of Massive Linear Systems</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API reference</a></li>
+          <li class="breadcrumb-item"><a href="StarV.html">StarV package</a></li>
+      <li class="breadcrumb-item active">StarV.set package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/StarV.set.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-StarV.set">
+<span id="starv-set-package"></span><h1>StarV.set package<a class="headerlink" href="#module-StarV.set" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.imagestar.html">StarV.set.imagestar module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar"><code class="docutils literal notranslate"><span class="pre">ImageStar</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.nbytes_generator"><code class="docutils literal notranslate"><span class="pre">ImageStar.nbytes_generator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.nbytes_constraints"><code class="docutils literal notranslate"><span class="pre">ImageStar.nbytes_constraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.nbytes"><code class="docutils literal notranslate"><span class="pre">ImageStar.nbytes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.c"><code class="docutils literal notranslate"><span class="pre">ImageStar.c()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.X"><code class="docutils literal notranslate"><span class="pre">ImageStar.X()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.shape"><code class="docutils literal notranslate"><span class="pre">ImageStar.shape()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.clone"><code class="docutils literal notranslate"><span class="pre">ImageStar.clone()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.index_to3D"><code class="docutils literal notranslate"><span class="pre">ImageStar.index_to3D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.resetRow"><code class="docutils literal notranslate"><span class="pre">ImageStar.resetRow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.resetRows"><code class="docutils literal notranslate"><span class="pre">ImageStar.resetRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.resetRow_hwc"><code class="docutils literal notranslate"><span class="pre">ImageStar.resetRow_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.resetRows_hwc"><code class="docutils literal notranslate"><span class="pre">ImageStar.resetRows_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.affineMap"><code class="docutils literal notranslate"><span class="pre">ImageStar.affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.flatten_affineMap"><code class="docutils literal notranslate"><span class="pre">ImageStar.flatten_affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMin"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMin()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMax"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMin_index"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMin_index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMax_index"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMax_index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMin_hwc"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMin_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMax_hwc"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMax_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMins_all"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMins_all()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMaxs_all"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMaxs_all()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMins"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMins()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getMaxs"><code class="docutils literal notranslate"><span class="pre">ImageStar.getMaxs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.estimateRange"><code class="docutils literal notranslate"><span class="pre">ImageStar.estimateRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.estimateRanges"><code class="docutils literal notranslate"><span class="pre">ImageStar.estimateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getRange"><code class="docutils literal notranslate"><span class="pre">ImageStar.getRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.getRanges"><code class="docutils literal notranslate"><span class="pre">ImageStar.getRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.isEmptySet"><code class="docutils literal notranslate"><span class="pre">ImageStar.isEmptySet()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.geNumAttackedPixels"><code class="docutils literal notranslate"><span class="pre">ImageStar.geNumAttackedPixels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.get_max_point_cadidates"><code class="docutils literal notranslate"><span class="pre">ImageStar.get_max_point_cadidates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.is_p1_larger_than_p2"><code class="docutils literal notranslate"><span class="pre">ImageStar.is_p1_larger_than_p2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.toStar"><code class="docutils literal notranslate"><span class="pre">ImageStar.toStar()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.to_SIM"><code class="docutils literal notranslate"><span class="pre">ImageStar.to_SIM()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.isMax"><code class="docutils literal notranslate"><span class="pre">ImageStar.isMax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.inf_attack"><code class="docutils literal notranslate"><span class="pre">ImageStar.inf_attack()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.imagestar.html#StarV.set.imagestar.ImageStar.rand_bounds"><code class="docutils literal notranslate"><span class="pre">ImageStar.rand_bounds()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.probstar.html">StarV.set.probstar module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar"><code class="docutils literal notranslate"><span class="pre">ProbStar</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.printConstraints"><code class="docutils literal notranslate"><span class="pre">ProbStar.printConstraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.estimateProbability"><code class="docutils literal notranslate"><span class="pre">ProbStar.estimateProbability()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.clone"><code class="docutils literal notranslate"><span class="pre">ProbStar.clone()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.getMinimizedConstraints"><code class="docutils literal notranslate"><span class="pre">ProbStar.getMinimizedConstraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.minimizeConstraints"><code class="docutils literal notranslate"><span class="pre">ProbStar.minimizeConstraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.estimateRange"><code class="docutils literal notranslate"><span class="pre">ProbStar.estimateRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.estimateRanges"><code class="docutils literal notranslate"><span class="pre">ProbStar.estimateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.getMin"><code class="docutils literal notranslate"><span class="pre">ProbStar.getMin()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.getMax"><code class="docutils literal notranslate"><span class="pre">ProbStar.getMax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.getRanges"><code class="docutils literal notranslate"><span class="pre">ProbStar.getRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.affineMap"><code class="docutils literal notranslate"><span class="pre">ProbStar.affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.minKowskiSum"><code class="docutils literal notranslate"><span class="pre">ProbStar.minKowskiSum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.isEmptySet"><code class="docutils literal notranslate"><span class="pre">ProbStar.isEmptySet()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.updatePredicateRanges"><code class="docutils literal notranslate"><span class="pre">ProbStar.updatePredicateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.addConstraint"><code class="docutils literal notranslate"><span class="pre">ProbStar.addConstraint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.addConstraintWithoutUpdateBounds"><code class="docutils literal notranslate"><span class="pre">ProbStar.addConstraintWithoutUpdateBounds()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.addMultipleConstraints"><code class="docutils literal notranslate"><span class="pre">ProbStar.addMultipleConstraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.addMultipleConstraintsWithoutUpdateBounds"><code class="docutils literal notranslate"><span class="pre">ProbStar.addMultipleConstraintsWithoutUpdateBounds()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.resetRow"><code class="docutils literal notranslate"><span class="pre">ProbStar.resetRow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.resetRowWithFactor"><code class="docutils literal notranslate"><span class="pre">ProbStar.resetRowWithFactor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.resetRowWithUpdatedCenter"><code class="docutils literal notranslate"><span class="pre">ProbStar.resetRowWithUpdatedCenter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.concatenate_with_vector"><code class="docutils literal notranslate"><span class="pre">ProbStar.concatenate_with_vector()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.rand"><code class="docutils literal notranslate"><span class="pre">ProbStar.rand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.probstar.html#StarV.set.probstar.ProbStar.sampling"><code class="docutils literal notranslate"><span class="pre">ProbStar.sampling()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.sparseimagestar.html">StarV.set.sparseimagestar module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage3D"><code class="docutils literal notranslate"><span class="pre">SparseImage3D</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage3D.append"><code class="docutils literal notranslate"><span class="pre">SparseImage3D.append()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage3D.size"><code class="docutils literal notranslate"><span class="pre">SparseImage3D.size()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage"><code class="docutils literal notranslate"><span class="pre">SparseImage</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.append"><code class="docutils literal notranslate"><span class="pre">SparseImage.append()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.extend"><code class="docutils literal notranslate"><span class="pre">SparseImage.extend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.to_dense"><code class="docutils literal notranslate"><span class="pre">SparseImage.to_dense()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.nbytes"><code class="docutils literal notranslate"><span class="pre">SparseImage.nbytes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.size"><code class="docutils literal notranslate"><span class="pre">SparseImage.size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.nnz"><code class="docutils literal notranslate"><span class="pre">SparseImage.nnz()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.density"><code class="docutils literal notranslate"><span class="pre">SparseImage.density()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.from_numpy"><code class="docutils literal notranslate"><span class="pre">SparseImage.from_numpy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.from_numpy_array"><code class="docutils literal notranslate"><span class="pre">SparseImage.from_numpy_array()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.rand"><code class="docutils literal notranslate"><span class="pre">SparseImage.rand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.to_2D"><code class="docutils literal notranslate"><span class="pre">SparseImage.to_2D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.flatten"><code class="docutils literal notranslate"><span class="pre">SparseImage.flatten()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.index_to3D"><code class="docutils literal notranslate"><span class="pre">SparseImage.index_to3D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.hwc_to1D"><code class="docutils literal notranslate"><span class="pre">SparseImage.hwc_to1D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRow"><code class="docutils literal notranslate"><span class="pre">SparseImage.getRow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRows"><code class="docutils literal notranslate"><span class="pre">SparseImage.getRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRow_2D"><code class="docutils literal notranslate"><span class="pre">SparseImage.getRow_2D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRows_2D"><code class="docutils literal notranslate"><span class="pre">SparseImage.getRows_2D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRow_hwc"><code class="docutils literal notranslate"><span class="pre">SparseImage.getRow_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRows_hwc"><code class="docutils literal notranslate"><span class="pre">SparseImage.getRows_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRow_hwc_2D"><code class="docutils literal notranslate"><span class="pre">SparseImage.getRow_hwc_2D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.getRows_hwc_2D"><code class="docutils literal notranslate"><span class="pre">SparseImage.getRows_hwc_2D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.resetRow"><code class="docutils literal notranslate"><span class="pre">SparseImage.resetRow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.resetRows"><code class="docutils literal notranslate"><span class="pre">SparseImage.resetRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.resetRow_hwc"><code class="docutils literal notranslate"><span class="pre">SparseImage.resetRow_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImage.resetRows_hwc"><code class="docutils literal notranslate"><span class="pre">SparseImage.resetRows_hwc()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar"><code class="docutils literal notranslate"><span class="pre">SparseImageStar</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.nbytes"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.nbytes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.flatten"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.flatten()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.flatten_affineMap"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.flatten_affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMin"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getMin()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMax"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getMax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMin_hwc"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getMin_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMax_hwc"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getMax_hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMins_all"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getMins_all()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMaxs_all"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getMaxs_all()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMins"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getMins()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getMaxs"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getMaxs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.estimateRange"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.estimateRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.estimateRanges"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.estimateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getRange"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.getRanges"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.getRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.resetRow"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.resetRow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.resetRows"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.resetRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.inf_attack"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.inf_attack()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar.html#StarV.set.sparseimagestar.SparseImageStar.rand_bounds"><code class="docutils literal notranslate"><span class="pre">SparseImageStar.rand_bounds()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html">StarV.set.sparseimagestar2dcoo module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.clone"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.clone()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.nbytes_generator"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.nbytes_generator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.nbytes_constraints"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.nbytes_constraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.nbytes"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.nbytes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.density"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.density()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.index_2hwc"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.index_2hwc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.hwc_2index"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.hwc_2index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRow_orig"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.resetRow_orig()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRow"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.resetRow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRow_V"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.resetRow_V()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows_orig"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.resetRows_orig()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.resetRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows_V_orig"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.resetRows_V_orig()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows_V"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.resetRows_V()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.resetRows_V2"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.resetRows_V2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getRows"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.affineMap"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.flatten_affineMap"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.flatten_affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.flatten_affineMap_sparse"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.flatten_affineMap_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.estimateRange"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.estimateRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.estimateRanges"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.estimateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMin"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getMin()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMax"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getMax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMins"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getMins()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMaxs"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getMaxs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMins_all"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getMins_all()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getMaxs_all"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getMaxs_all()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getRange"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.getRanges"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.getRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.isEmptySet"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.isEmptySet()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.geNumAttackedPixels"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.geNumAttackedPixels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.get_max_point_cadidates"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.get_max_point_cadidates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.is_p1_larger_than_p2"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.is_p1_larger_than_p2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcoo.html#StarV.set.sparseimagestar2dcoo.SparseImageStar2DCOO.inf_attack"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCOO.inf_attack()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html">StarV.set.sparseimagestar2dcsr module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.clone"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.clone()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.nbytes_generator"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.nbytes_generator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.nbytes_constraints"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.nbytes_constraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.nbytes"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.nbytes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.density"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.density()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRow"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.resetRow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRows"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.resetRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRow_V"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.resetRow_V()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRows_V_orig"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.resetRows_V_orig()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRows_V"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.resetRows_V()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.resetRows_V2"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.resetRows_V2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.affineMap"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.flatten_affineMap"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.flatten_affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.flatten_affineMap_sparse"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.flatten_affineMap_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.estimateRange"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.estimateRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.estimateRanges"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.estimateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMin"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.getMin()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMax"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.getMax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMins"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.getMins()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMaxs"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.getMaxs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMins_all"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.getMins_all()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getMaxs_all"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.getMaxs_all()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getRange"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.getRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.getRanges"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.getRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.isEmptySet"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.isEmptySet()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.geNumAttackedPixels"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.geNumAttackedPixels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.get_max_point_cadidates"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.get_max_point_cadidates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.is_p1_larger_than_p2"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.is_p1_larger_than_p2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.SparseImageStar2DCSR.inf_attack"><code class="docutils literal notranslate"><span class="pre">SparseImageStar2DCSR.inf_attack()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.sparseimagestar2dcsr.html#StarV.set.sparseimagestar2dcsr.shift"><code class="docutils literal notranslate"><span class="pre">shift()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.sparsestar.html">StarV.set.sparsestar module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar"><code class="docutils literal notranslate"><span class="pre">SparseStar</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.c"><code class="docutils literal notranslate"><span class="pre">SparseStar.c()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.X"><code class="docutils literal notranslate"><span class="pre">SparseStar.X()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.V"><code class="docutils literal notranslate"><span class="pre">SparseStar.V()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.translation"><code class="docutils literal notranslate"><span class="pre">SparseStar.translation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.affineMap"><code class="docutils literal notranslate"><span class="pre">SparseStar.affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMin"><code class="docutils literal notranslate"><span class="pre">SparseStar.getMin()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMax"><code class="docutils literal notranslate"><span class="pre">SparseStar.getMax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMins"><code class="docutils literal notranslate"><span class="pre">SparseStar.getMins()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getMaxs"><code class="docutils literal notranslate"><span class="pre">SparseStar.getMaxs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.estimateRange"><code class="docutils literal notranslate"><span class="pre">SparseStar.estimateRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.estimateRanges"><code class="docutils literal notranslate"><span class="pre">SparseStar.estimateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getRange"><code class="docutils literal notranslate"><span class="pre">SparseStar.getRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.getRanges"><code class="docutils literal notranslate"><span class="pre">SparseStar.getRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.predReduction"><code class="docutils literal notranslate"><span class="pre">SparseStar.predReduction()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.depthReduction"><code class="docutils literal notranslate"><span class="pre">SparseStar.depthReduction()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.resetRows"><code class="docutils literal notranslate"><span class="pre">SparseStar.resetRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.isEmptySet"><code class="docutils literal notranslate"><span class="pre">SparseStar.isEmptySet()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.minKowskiSum"><code class="docutils literal notranslate"><span class="pre">SparseStar.minKowskiSum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.concatenate"><code class="docutils literal notranslate"><span class="pre">SparseStar.concatenate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.sample"><code class="docutils literal notranslate"><span class="pre">SparseStar.sample()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.toStar"><code class="docutils literal notranslate"><span class="pre">SparseStar.toStar()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.contains"><code class="docutils literal notranslate"><span class="pre">SparseStar.contains()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.get_max_point_cadidates"><code class="docutils literal notranslate"><span class="pre">SparseStar.get_max_point_cadidates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.is_p1_larger_than_p2"><code class="docutils literal notranslate"><span class="pre">SparseStar.is_p1_larger_than_p2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.inf_attack"><code class="docutils literal notranslate"><span class="pre">SparseStar.inf_attack()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.inf_attack_sequence"><code class="docutils literal notranslate"><span class="pre">SparseStar.inf_attack_sequence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.rand"><code class="docutils literal notranslate"><span class="pre">SparseStar.rand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.sparsestar.html#StarV.set.sparsestar.SparseStar.rand_bounds"><code class="docutils literal notranslate"><span class="pre">SparseStar.rand_bounds()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.star.html">StarV.set.star module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star"><code class="docutils literal notranslate"><span class="pre">Star</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.clone"><code class="docutils literal notranslate"><span class="pre">Star.clone()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.getMinimizedConstraints"><code class="docutils literal notranslate"><span class="pre">Star.getMinimizedConstraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.estimateRange"><code class="docutils literal notranslate"><span class="pre">Star.estimateRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.estimateRanges"><code class="docutils literal notranslate"><span class="pre">Star.estimateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.getMin"><code class="docutils literal notranslate"><span class="pre">Star.getMin()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.getMax"><code class="docutils literal notranslate"><span class="pre">Star.getMax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.getMins"><code class="docutils literal notranslate"><span class="pre">Star.getMins()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.getMaxs"><code class="docutils literal notranslate"><span class="pre">Star.getMaxs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.getRanges"><code class="docutils literal notranslate"><span class="pre">Star.getRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.affineMap"><code class="docutils literal notranslate"><span class="pre">Star.affineMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.intersectStar"><code class="docutils literal notranslate"><span class="pre">Star.intersectStar()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.intersectHalfSpace"><code class="docutils literal notranslate"><span class="pre">Star.intersectHalfSpace()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.minKowskiSum"><code class="docutils literal notranslate"><span class="pre">Star.minKowskiSum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.isEmptySet"><code class="docutils literal notranslate"><span class="pre">Star.isEmptySet()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.updatePredicateRanges"><code class="docutils literal notranslate"><span class="pre">Star.updatePredicateRanges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.addConstraint"><code class="docutils literal notranslate"><span class="pre">Star.addConstraint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.addMultipleConstraints"><code class="docutils literal notranslate"><span class="pre">Star.addMultipleConstraints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.resetRow"><code class="docutils literal notranslate"><span class="pre">Star.resetRow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.resetRows"><code class="docutils literal notranslate"><span class="pre">Star.resetRows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.resetRowWithFactor"><code class="docutils literal notranslate"><span class="pre">Star.resetRowWithFactor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.resetRowWithUpdatedCenter"><code class="docutils literal notranslate"><span class="pre">Star.resetRowWithUpdatedCenter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.sample"><code class="docutils literal notranslate"><span class="pre">Star.sample()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.contains"><code class="docutils literal notranslate"><span class="pre">Star.contains()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.get_max_point_cadidates"><code class="docutils literal notranslate"><span class="pre">Star.get_max_point_cadidates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.is_p1_larger_than_p2"><code class="docutils literal notranslate"><span class="pre">Star.is_p1_larger_than_p2()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.inf_attack"><code class="docutils literal notranslate"><span class="pre">Star.inf_attack()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.rand"><code class="docutils literal notranslate"><span class="pre">Star.rand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.rand_polytope"><code class="docutils literal notranslate"><span class="pre">Star.rand_polytope()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.star.html#StarV.set.star.Star.toPolytope"><code class="docutils literal notranslate"><span class="pre">Star.toPolytope()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="StarV.set.startree.html">StarV.set.startree module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="StarV.set.startree.html#StarV.set.startree.StarNode"><code class="docutils literal notranslate"><span class="pre">StarNode</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.startree.html#StarV.set.startree.StarNode.add_child"><code class="docutils literal notranslate"><span class="pre">StarNode.add_child()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.startree.html#StarV.set.startree.StarNode.get_child"><code class="docutils literal notranslate"><span class="pre">StarNode.get_child()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.startree.html#StarV.set.startree.StarNode.get_data"><code class="docutils literal notranslate"><span class="pre">StarNode.get_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="StarV.set.startree.html#StarV.set.startree.StarNode.get_childs"><code class="docutils literal notranslate"><span class="pre">StarNode.get_childs()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="StarV.nncs.nncs.html" class="btn btn-neutral float-left" title="StarV.nncs.nncs module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="StarV.set.imagestar.html" class="btn btn-neutral float-right" title="StarV.set.imagestar module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, V2A2 (BSD 3-Clause License).</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
