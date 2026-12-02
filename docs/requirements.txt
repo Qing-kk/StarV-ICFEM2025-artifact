@@ -1,5 +1,5 @@
-# Packages needed to build the documentation. Use Python 3.11, the same version as the
-# artifact (newer Python versions have no pre-built wheels for the pinned NumPy/SciPy).
+# Packages needed to build the documentation. Use Python 3.11 or 3.12: the pinned NumPy/SciPy
+# versions have no pre-built wheels for Python 3.13 and newer.
 # Heavy or licensed dependencies (gurobipy, torch, onnx, ...) are mocked in docs/conf.py.
 sphinx>=7,<8
 sphinx-rtd-theme>=2
