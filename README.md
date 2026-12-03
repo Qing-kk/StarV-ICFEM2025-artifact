@@ -90,7 +90,7 @@ StarV (root directory)
 │       │   ICFEM2025_Run_All_Benchmarks.py  (Tables 3 and 4)
 │       └───results/                        (raw results, created when the scripts run)
 └───examples/linear_systems      (JSON descriptions: harmonic_oscillator.json, mna5.json)
-└───docs                         (Sphinx documentation sources; build with sphinx-build)
+└───docs                         (Sphinx documentation sources)
 └───tests                        (unit tests and the artifact smoke test)
 └───tutorials                    (scripts matching the user manual)
 ```
@@ -286,22 +286,9 @@ rod is `tutorials/probstar_temporal_logic/tutorial_verify_your_own_system.py`.
 
 * **Sphinx documentation**, online at <https://qing-kk.github.io/StarV-ICFEM2025-artifact/> (sources in `docs/`): installation, a quick-start
   tutorial, the architecture of the tool, a guide to reproducing the ICFEM 2025 results, and the
-  **API reference** generated from the docstrings of every module. Build it locally from the StarV root directory (the folder that contains
-  this README) with Python 3.11 or 3.12, e.g. in the `starv` Conda environment of Option C or in a new one:
-
-  ```bash
-  conda create -n starv-docs python=3.11 && conda activate starv-docs   # skip if `starv` is active
-  pip install -r docs/requirements.txt
-  sphinx-build -b html docs docs/_build/html
-  xdg-open docs/_build/html/index.html      # macOS: open docs/_build/html/index.html
-  ```
-
-  Python 3.13 and newer do not work: NumPy 1.26 and SciPy 1.13, which the artifact pins, have no
-  pre-built packages for them, and newer SciPy versions removed `scipy.integrate.simps`, which StarV uses.
-
-  A pre-built copy (`StarV-ICFEM2025-artifact-docs.zip`) is distributed next to the source archive on
-  Zenodo. The online site is served by GitHub Pages from the `gh-pages` branch of the repository; the
-  sources also include a `.readthedocs.yaml` for Read the Docs.
+  **API reference** generated from the docstrings of every module. Nothing needs to be built: the
+  site is ready to read online, and a pre-built offline copy (`StarV-ICFEM2025-artifact-docs.zip`)
+  is distributed next to the source archive on Zenodo.
 * **User manual** (`manual.pdf`): the supported set representations, layers, networks and the
   ProbStarTL verification workflow, with code examples that match the scripts in `tutorials/`.
 * **Paper**: the algorithms are described in the ICFEM 2025 paper included in the root directory.

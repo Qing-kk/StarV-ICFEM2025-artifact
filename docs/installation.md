@@ -110,15 +110,3 @@ module used by the reproduction scripts, checks that the package contains no two
 differ only by capitalisation (the cause of the installation failure of the first submitted version of the artifact on
 case-insensitive file systems), and re-verifies specification $\varphi_1$ of the harmonic
 oscillator example.
-
-## Building this documentation
-
-From the StarV root directory, with Python 3.11 or 3.12 (for example the `starv` Conda environment above):
-
-```bash
-pip install -r docs/requirements.txt
-sphinx-build -b html docs docs/_build/html
-```
-
-Python 3.13 and newer do not work: NumPy 1.26 and SciPy 1.13, which the artifact pins, have no
-pre-built packages for them, and newer SciPy versions removed `scipy.integrate.simps`, which StarV uses.
