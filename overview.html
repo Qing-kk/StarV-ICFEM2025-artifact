@@ -14,7 +14,7 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -179,12 +179,18 @@ normal form of ProbStars whose probability follows from the inclusion–exclusio
 </section>
 <section id="relation-to-earlier-starv-releases">
 <h2>Relation to earlier StarV releases<a class="headerlink" href="#relation-to-earlier-starv-releases" title="Link to this heading"></a></h2>
-<p>StarV was presented at CAV 2025 as a verification tool for learning-enabled systems (deep neural
-networks and neural-network control systems). This artifact contributes the linear-system
-reachability engine (<code class="docutils literal notranslate"><span class="pre">StarV.verifier.krylov_func</span></code>), the benchmark loaders for large-scale linear
-systems, the ProbStarTL verification workflow for linear systems and the experiments of the
-ICFEM 2025 paper, together with their tests and documentation; see <a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a> for the
-module map.</p>
+<p>This artifact builds on <strong>StarV</strong>, the qualitative and quantitative verification tool for learning-enabled
+systems presented at CAV 2025 (<em>StarV: A Qualitative and Quantitative Verification Tool for Learning-enabled
+Systems</em>, Tran et al.). StarV provides the foundation this artifact relies on: the set representations
+(Star, ProbStar, ImageStar, SparseStar), the reachability engines for deep neural networks and
+neural-network control systems, and ProbStar temporal logic (ProbStarTL) with its quantitative
+verification of closed-loop systems such as adaptive cruise control and emergency braking. On top of
+that foundation, this artifact adds the components developed for the ICFEM 2025 paper, which extend
+StarV from learning-enabled systems to linear systems with thousands of state variables: the
+linear-system reachability engine (<code class="docutils literal notranslate"><span class="pre">StarV.verifier.krylov_func</span></code>), the benchmark loaders for
+large-scale linear systems, the ProbStarTL verification workflow for linear systems and the
+experiments of the ICFEM 2025 paper, together with their tests and documentation; see
+<a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a> for the module map.</p>
 <p>The artifact evaluated with the ICFEM 2025 paper was a reproduction package: scripts that
 regenerate the paper’s tables and figures. StarV-ICFEM2025-artifact turns it into reusable software: a general
 entry point that verifies user-supplied systems from a JSON file or from Python

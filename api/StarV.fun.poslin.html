@@ -14,7 +14,7 @@
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -147,14 +147,14 @@ Dung Tran, 8/29/2022
 Update: 12/20/2024 (Sung Woo Choi, merging)</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.fun.poslin.</span></span><span class="sig-name descname"><span class="pre">PosLin</span></span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.fun.poslin.</span></span><span class="sig-name descname"><span class="pre">PosLin</span></span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>PosLin Class for qualitative and quantitative reachability
 Author: Dung Tran
 Date: 8/29/2022</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin.evaluate">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.evaluate" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.evaluate" title="Link to this definition"></a></dt>
 <dd><p>Evaluate method
 Args: &#64;x = np.array()
 :returns: 0, if x &lt; 0</p>
@@ -165,7 +165,7 @@ Args: &#64;x = np.array()
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin.multiStepReach">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">multiStepReach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">I</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.multiStepReach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.multiStepReach" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">multiStepReach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">I</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.multiStepReach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.multiStepReach" title="Link to this definition"></a></dt>
 <dd><p>multiStepReach method, compute reachable set for a multiple steps</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -176,7 +176,7 @@ Args: &#64;x = np.array()
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin.stepReach">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.stepReach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.stepReach" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.stepReach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.stepReach" title="Link to this definition"></a></dt>
 <dd><p>stepReach method, compute reachable set for a single step</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -196,7 +196,7 @@ Args: &#64;x = np.array()
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin.stepReachMultiInputs">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReachMultiInputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.stepReachMultiInputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.stepReachMultiInputs" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReachMultiInputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.stepReachMultiInputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.stepReachMultiInputs" title="Link to this definition"></a></dt>
 <dd><p>stepReach with multiple inputs
 :param &#64;I: a list of input set
 :param &#64;lp_solver: lp_solver</p>
@@ -213,7 +213,7 @@ Args: &#64;x = np.array()
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin.reachExactSingleInput">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reachExactSingleInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.reachExactSingleInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.reachExactSingleInput" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reachExactSingleInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.reachExactSingleInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.reachExactSingleInput" title="Link to this definition"></a></dt>
 <dd><p>Exact reachability using stepReach
 :param &#64;I: a single input set
 :param &#64;lp_solver: lp_solver</p>
@@ -302,7 +302,7 @@ Work with bread-first-search verification</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin.reachApproxSingleInput">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reachApproxSingleInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">In</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">RF</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DR</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.reachApproxSingleInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.reachApproxSingleInput" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reachApproxSingleInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">In</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">RF</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DR</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.reachApproxSingleInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.reachApproxSingleInput" title="Link to this definition"></a></dt>
 <dd><p>Approx reachability using stepReach
 :param &#64;In: a single input set
 :param &#64;lp_solver: lp_solver</p>
@@ -316,7 +316,7 @@ Work with bread-first-search verification</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin.stepReachStarApprox">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReachStarApprox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">In</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.stepReachStarApprox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.stepReachStarApprox" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReachStarApprox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">In</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.stepReachStarApprox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.stepReachStarApprox" title="Link to this definition"></a></dt>
 <dd><p>Approx reachability using stepReach
 :param &#64;In: a single input set
 :param &#64;index: index of a neuron
@@ -331,7 +331,7 @@ Work with bread-first-search verification</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.poslin.PosLin.reachApprox">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reachApprox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">In</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.reachApprox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.reachApprox" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reachApprox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">In</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lp_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gurobi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/poslin.html#PosLin.reachApprox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.poslin.PosLin.reachApprox" title="Link to this definition"></a></dt>
 <dd><p>Approximate reachability for Star set
 :param &#64;In: a single input set
 :param &#64;lp_solver: lp_solver</p>

@@ -14,7 +14,7 @@
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -146,13 +146,13 @@
 Yuntao Li, 1/10/2024</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="StarV.fun.leakyrelu.LeakyReLU">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.fun.leakyrelu.</span></span><span class="sig-name descname"><span class="pre">LeakyReLU</span></span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">StarV.fun.leakyrelu.</span></span><span class="sig-name descname"><span class="pre">LeakyReLU</span></span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>LeakyReLU Class contains method for reachability analysis for Layer with LeakyReLU activation function
 Yuntao Li, 1/10/2024</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.leakyrelu.LeakyReLU.evaluate">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU.evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU.evaluate" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU.evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU.evaluate" title="Link to this definition"></a></dt>
 <dd><p>Evaluate method for LeakyReLU
 :param &#64;x: input array
 :param &#64;gamma: leaking factor</p>
@@ -166,7 +166,7 @@ Yuntao Li, 1/10/2024</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.leakyrelu.LeakyReLU.stepReach">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU.stepReach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU.stepReach" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU.stepReach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU.stepReach" title="Link to this definition"></a></dt>
 <dd><p>StepReach method, compute reachable set for a single step
 :param &#64;I: single star set input
 :param &#64;index: index of the neuron performing stepLeakyReLU
@@ -185,7 +185,7 @@ Yuntao Li, 1/10/2024</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.leakyrelu.LeakyReLU.stepReachMultipleInputs">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReachMultipleInputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU.stepReachMultipleInputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU.stepReachMultipleInputs" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepReachMultipleInputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU.stepReachMultipleInputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU.stepReachMultipleInputs" title="Link to this definition"></a></dt>
 <dd><p>StepReach with multiple inputs
 :param &#64;I: an array of stars
 :param &#64;index: index where stepReach is performed
@@ -205,7 +205,7 @@ Yuntao Li, 1/10/2024</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="StarV.fun.leakyrelu.LeakyReLU.reachExactSingleInput">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reachExactSingleInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU.reachExactSingleInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU.reachExactSingleInput" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reachExactSingleInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/StarV/fun/leakyrelu.html#LeakyReLU.reachExactSingleInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#StarV.fun.leakyrelu.LeakyReLU.reachExactSingleInput" title="Link to this definition"></a></dt>
 <dd><p>Exact reachability using stepReach
 :param &#64;I: a single input set
 :param &#64;lp_solver: lp_solver</p>

@@ -14,7 +14,7 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -174,7 +174,7 @@ directory. On a first terminal:</p>
 docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span><span class="s2">".:/work"</span><span class="w"> </span>-it<span class="w"> </span>starv-artifact:latest<span class="w"> </span>bash
 </pre></div>
 </div>
-<p>The image contains every Python dependency but no Gurobi licence. Request a WLS licence at
+<p>The image contains Python 3.11 and Gurobi but no Gurobi licence. Request a WLS licence at
 <a class="reference external" href="https://portal.gurobi.com/iam/licenses/">https://portal.gurobi.com/iam/licenses/</a> and copy it into the running container from a second
 terminal:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>ps<span class="w">                                   </span><span class="c1"># CONTAINER ID of starv-artifact:latest</span>
@@ -182,7 +182,9 @@ docker<span class="w"> </span>cp<span class="w"> </span>/path/to/gurobi.lic<span
 </pre></div>
 </div>
 <p>The container mounts the root directory at <code class="docutils literal notranslate"><span class="pre">/work</span></code> and runs <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> on start-up, so the
-code on the host is the code that runs inside the container.</p>
+code on the host is the code that runs inside the container. This start-up step also downloads and
+installs the Python dependencies of <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>, so the container needs internet access when it
+starts (a few minutes).</p>
 </section>
 <section id="option-b-build-the-docker-image">
 <h2>Option B: build the Docker image<a class="headerlink" href="#option-b-build-the-docker-image" title="Link to this heading"></a></h2>

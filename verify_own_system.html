@@ -14,7 +14,7 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -162,8 +162,10 @@ ADNF → CDNF → probability for each specification.</p>
 <section id="the-system">
 <h2>The system<a class="headerlink" href="#the-system" title="Link to this heading"></a></h2>
 <div class="math notranslate nohighlight">
-\[\dot x = A x + B u, \qquad y = C x, \qquad x(0) \in [\underline{x}_0, \overline{x}_0],\quad
-u \in [\underline{u}, \overline{u}]\]</div>
+\[
+\dot x = A x + B u, \qquad y = C x, \qquad x(0) \in [\underline{x}_0, \overline{x}_0],\quad
+u \in [\underline{u}, \overline{u}]
+\]</div>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(A\)</span> (<span class="math notranslate nohighlight">\(n \times n\)</span>) is required; <span class="math notranslate nohighlight">\(B\)</span> (<span class="math notranslate nohighlight">\(n \times k\)</span>) is optional. Inputs are constant over each
 step (they are folded into the state, giving a system of dimension <span class="math notranslate nohighlight">\(n + k\)</span>).</p></li>
