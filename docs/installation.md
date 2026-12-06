@@ -20,7 +20,7 @@ docker load -i icfem_artifact_image.tar
 docker run --rm -v ".:/work" -it starv-artifact:latest bash
 ```
 
-The image contains every Python dependency but no Gurobi licence. Request a WLS licence at
+The image contains Python 3.11 and Gurobi but no Gurobi licence. Request a WLS licence at
 <https://portal.gurobi.com/iam/licenses/> and copy it into the running container from a second
 terminal:
 
@@ -30,7 +30,9 @@ docker cp /path/to/gurobi.lic CONTAINER_ID:/opt/gurobi/gurobi.lic
 ```
 
 The container mounts the root directory at `/work` and runs `pip install -e .` on start-up, so the
-code on the host is the code that runs inside the container.
+code on the host is the code that runs inside the container. This start-up step also downloads and
+installs the Python dependencies of `requirements.txt`, so the container needs internet access when it
+starts (a few minutes).
 
 ## Option B: build the Docker image
 

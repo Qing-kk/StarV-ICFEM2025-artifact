@@ -37,12 +37,18 @@ nine benchmarks with up to 10,922 state variables) by
 
 ## Relation to earlier StarV releases
 
-StarV was presented at CAV 2025 as a verification tool for learning-enabled systems (deep neural
-networks and neural-network control systems). This artifact contributes the linear-system
-reachability engine (`StarV.verifier.krylov_func`), the benchmark loaders for large-scale linear
-systems, the ProbStarTL verification workflow for linear systems and the experiments of the
-ICFEM 2025 paper, together with their tests and documentation; see {doc}`architecture` for the
-module map.
+This artifact builds on **StarV**, the qualitative and quantitative verification tool for learning-enabled
+systems presented at CAV 2025 (*StarV: A Qualitative and Quantitative Verification Tool for Learning-enabled
+Systems*, Tran et al.). StarV provides the foundation this artifact relies on: the set representations
+(Star, ProbStar, ImageStar, SparseStar), the reachability engines for deep neural networks and
+neural-network control systems, and ProbStar temporal logic (ProbStarTL) with its quantitative
+verification of closed-loop systems such as adaptive cruise control and emergency braking. On top of
+that foundation, this artifact adds the components developed for the ICFEM 2025 paper, which extend
+StarV from learning-enabled systems to linear systems with thousands of state variables: the
+linear-system reachability engine (`StarV.verifier.krylov_func`), the benchmark loaders for
+large-scale linear systems, the ProbStarTL verification workflow for linear systems and the
+experiments of the ICFEM 2025 paper, together with their tests and documentation; see
+{doc}`architecture` for the module map.
 
 The artifact evaluated with the ICFEM 2025 paper was a reproduction package: scripts that
 regenerate the paper's tables and figures. StarV-ICFEM2025-artifact turns it into reusable software: a general

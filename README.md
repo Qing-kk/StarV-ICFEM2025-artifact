@@ -38,11 +38,14 @@ systems with up to ~10,000 state variables, using
 
 ## What is new in this artifact (relation to earlier StarV releases)
 
-StarV was presented as a tool for learning-enabled systems at CAV 2025
-(*StarV: A Qualitative and Quantitative Verification Tool for Learning-enabled Systems*, Tran et al.).
-That release and its artifact target deep neural networks and neural-network control systems with
-Star/ProbStar/ImageStar reachability. The present artifact adds, documents and evaluates the capabilities
-developed for the ICFEM 2025 paper, which the CAV 2025 paper and artifact neither describe nor evaluate:
+This artifact builds on **StarV**, the qualitative and quantitative verification tool for learning-enabled
+systems presented at CAV 2025 (*StarV: A Qualitative and Quantitative Verification Tool for Learning-enabled
+Systems*, Tran et al.). StarV provides the foundation this artifact relies on: the set representations
+(Star, ProbStar, ImageStar, SparseStar), the reachability engines for deep neural networks and
+neural-network control systems, and ProbStar temporal logic (ProbStarTL) with its quantitative
+verification of closed-loop systems such as adaptive cruise control and emergency braking. On top of
+that foundation, this artifact adds the components developed for the ICFEM 2025 paper, which extend
+StarV from learning-enabled systems to linear systems with thousands of state variables:
 
 | Component | Where | Purpose |
 |---|---|---|
@@ -52,17 +55,31 @@ developed for the ICFEM 2025 paper, which the CAV 2025 paper and artifact neithe
 | Probabilistic safety verification of linear systems | `StarV/verifier/krylov_func/LCS_verifier.py` | `quantiVerifier_LCS`: probability of reaching an unsafe set along the signal |
 | ProbStarTL for linear systems | `StarV/spec/dProbStarTL.py` | abstract DNF, realisation to computable DNF on a ProbStar signal, exact / approximate satisfaction probability (Algorithm 2) |
 | Large-scale benchmarks | `StarV/util/load.py`, `StarV/util/data/lodes/` | loaders for Motor (MCS), Building, PDE, ISS, Beam, MNA1, FOM, MNA5 and Heat3D |
-| Visualisation | `StarV/util/plot.py` | `plot_probstar_signal_contour` and related plots of ProbStar signals |
 | Reproduction scripts | `artifacts/ICFEM2025_Massive_LS_ProbStarTL/` | regenerate Table 1, Figure 1, Table 3 and Table 4 of the paper |
 | Tutorials | `tutorials/probstar_temporal_logic/` | step-by-step ProbStarTL verification of a linear system and of a learning-enabled system |
 | **General entry point (new)** | `verify_linear_system.py`, `StarV/verifier/krylov_func/linear_system_verifier.py`, `examples/linear_systems/` | verify **any** linear system (not only the paper's benchmarks) from a JSON file or from Python; specifications written as text, e.g. `EVENTUALLY[0,200] y1 >= 0.1 OR y2 >= 0.15` (see [Verifying your own system](#verifying-your-own-system)) |
 | Tests | `tests/test_icfem2025_artifact.py`, `tests/test_linear_system_verifier.py` | smoke test of the whole pipeline (imports, package layout, harmonic example); tests of the general entry point |
 
 StarV-ICFEM2025-artifact turns the reproduction package of the ICFEM 2025 paper into reusable software: it adds the
-general entry point for verifying user-supplied systems, the Sphinx documentation in `docs/`, tests and a
-packaging script, and fixes an installation failure on case-insensitive file systems.
+general entry point for verifying user-supplied systems, the Sphinx documentation in `docs/` and tests,
+and fixes an installation failure on case-insensitive file systems.
 
 ## File structure
+
+The Zenodo record consists of four files:
+
+| File | Content |
+|---|---|
+| `StarV-ICFEM2025-artifact.zip` | the artifact: source code, benchmark models, scripts, tests, tutorials, documentation sources, user manual (unpacks to the `StarV` directory below) |
+| `icfem_artifact_image.tar` | pre-built Docker image (see [Installation](#installation)) |
+| `README.md` | this file |
+| `Quantitative_Verification_for_Temporal_Properties_of_Massive_Linear_Systems.pdf` | the ICFEM 2025 paper |
+
+The README and the paper are uploaded separately so that they can be read on Zenodo without
+downloading the archive; both are also included in the archive. The Docker image is not
+in the archive: download it and place it in the `StarV` directory if you want to use it.
+
+The archive unpacks to:
 
 ```
 StarV (root directory)
@@ -72,9 +89,8 @@ StarV (root directory)
 │    requirements.txt, setup.py
 │    toy_example.sh              (Phase I quick check: Table 1)
 │    verify_linear_system.py     (verify your own linear system from a JSON file)
-│    make_artifact_zip.sh        (packaging script)
-│    icfem_artifact_image.tar    (pre-built Docker image; distributed as a separate file on Zenodo)
-│    gurobi.lic                  (your Gurobi WLS licence, only for building the Docker image)
+│    icfem_artifact_image.tar    (not in the archive: the Docker image downloaded from Zenodo goes here)
+│    gurobi.lic                  (not in the archive: your Gurobi WLS licence, only for building the Docker image)
 └───.devcontainer                (Dockerfile, build_docker.sh, launch_docker.sh)
 └───StarV                        (the Python package)
 │   └───set        Star, ProbStar, SparseStar, ImageStar ...
@@ -119,7 +135,7 @@ docker load -i icfem_artifact_image.tar
 docker run --rm -v ".:/work" -it starv-artifact:latest bash
 ```
 
-The image contains all Python dependencies but **no Gurobi licence**. Request a Gurobi *Web License
+The image contains Python 3.11 and Gurobi but **no Gurobi licence**. Request a Gurobi *Web License
 Service (WLS)* licence (<https://portal.gurobi.com/iam/licenses/>) and copy it into the running container
 from a second terminal:
 
@@ -130,7 +146,8 @@ docker cp {PATH_TO_YOUR}/gurobi.lic {CONTAINER_ID}:/opt/gurobi/gurobi.lic
 
 Continue in the first terminal. The container mounts the StarV root directory at `/work` and installs
 it as an editable package (`pip install -e .`) on start-up, so the code you see on the host is the code
-that runs.
+that runs. This start-up step also downloads and installs the Python dependencies of `requirements.txt`,
+so the container needs internet access when it starts (a few minutes).
 
 ### Option B: build the Docker image
 
@@ -287,8 +304,8 @@ rod is `tutorials/probstar_temporal_logic/tutorial_verify_your_own_system.py`.
 * **Sphinx documentation**, online at <https://qing-kk.github.io/StarV-ICFEM2025-artifact/> (sources in `docs/`): installation, a quick-start
   tutorial, the architecture of the tool, a guide to reproducing the ICFEM 2025 results, and the
   **API reference** generated from the docstrings of every module. Nothing needs to be built: the
-  site is ready to read online, and a pre-built offline copy (`StarV-ICFEM2025-artifact-docs.zip`)
-  is distributed next to the source archive on Zenodo.
+  site is ready to read online (to build it locally, `pip install -r docs/requirements.txt` and
+  `make -C docs html`).
 * **User manual** (`manual.pdf`): the supported set representations, layers, networks and the
   ProbStarTL verification workflow, with code examples that match the scripts in `tutorials/`.
 * **Paper**: the algorithms are described in the ICFEM 2025 paper included in the root directory.
