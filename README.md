@@ -11,7 +11,7 @@ Properties of Massive Linear Systems.* ICFEM 2025, LNCS 16229, pp. 305–328.
 (a copy is included: `Quantitative_Verification_for_Temporal_Properties_of_Massive_Linear_Systems.pdf`)
 **Documentation:** online at <https://qing-kk.github.io/StarV-ICFEM2025-artifact/> (user guide + API reference, built with Sphinx from `docs/`;
 see [Documentation](#documentation)) and the user manual `manual.pdf`
-**Source code:** <https://github.com/V2A2/StarV> · **Archive:** <https://doi.org/10.5281/zenodo.20127281>
+**Source code:** <https://github.com/V2A2/StarV> · **Archive:** <https://doi.org/10.5281/zenodo.24880844>
 
 This artifact is a snapshot of the **StarV** verification tool together with the scripts, benchmark
 models, Docker image and documentation needed to reproduce every table and figure of the ICFEM 2025 paper.
